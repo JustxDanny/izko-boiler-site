@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.bak
+*.bak_*
+*.backup_*
+*.archived
+*.swp
+.vscode/
+.idea/
+.claude/
+node_modules/

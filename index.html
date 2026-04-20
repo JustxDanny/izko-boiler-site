@@ -1,0 +1,3842 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ИЗКО — Ижевский завод коммунального оборудования. Котельное оборудование, металлоконструкции, коммунальное оборудование. Ижевск, с 2013 года." />
+  <title>ИЗКО — Ижевский завод коммунального оборудования</title>
+  <link rel="canonical" href="https://test.izko18.ru/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://test.izko18.ru/" />
+  <meta property="og:title" content="ИЗКО — Ижевский завод коммунального оборудования" />
+  <meta property="og:description" content="Котельное оборудование, металлоконструкции, коммунальное оборудование. Ижевск, с 2013 года." />
+  <meta property="og:image" content="https://test.izko18.ru/img/hero-slide2.jpg" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#13161D" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #13161D;
+      --bg2:        #191C26;
+      --card:       #1D2130;
+      --card-h:     #242A3C;
+      --gold:       #C9A435;
+      --gold-lt:    #E8C45A;
+      --gold-dp:    #8F7520;
+      --gold-dim:   rgba(201, 164, 53, 0.12);
+      --gold-glow:  rgba(201, 164, 53, 0.18);
+      --ember:      #D97B3C;
+      --steel:      #6080A8;
+      --text:       #ECF0FF;
+      --muted:      #6A7A9A;
+      --muted-lt:   #9AAAC8;
+      --border:     rgba(255, 255, 255, 0.07);
+      --border-g:   rgba(201, 164, 53, 0.22);
+
+      --font-display: 'Oswald', sans-serif;
+      --font-body:    'Manrope', 'PT Sans', sans-serif;
+      --font-serif:   'Cormorant Garamond', Georgia, serif;
+      --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    html {
+      font-size: 18.5px;
+      scroll-behavior: smooth;
+    }
+    @media (min-width: 1280px) { html { font-size: 19px; } }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      overflow-x: hidden;
+      font-feature-settings: "kern", "liga", "calt", "ss01";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Keyboard focus ring — accessibility */
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+    button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── SCROLLBAR ─────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-g); border-radius: 10px; }
+
+    /* ─── GRAIN OVERLAY ─────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* ═══ NAV ═══════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4rem; height: 70px;
+      background: rgba(16, 19, 28, 0.97);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid rgba(201, 164, 53, 0.18);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      transition: border-color 0.5s ease, background 0.5s ease, box-shadow 0.5s;
+    }
+    nav.gilt {
+      border-bottom-color: rgba(201, 164, 53, 0.35);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.5), 0 0 40px rgba(201,164,53,0.05);
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 0.1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.25s;
+    }
+    .logo:hover { opacity: 0.85; }
+    .logo:hover .logo-mark em { color: var(--gold-lt); }
+    .logo-mark {
+      font-family: var(--font-display);
+      font-size: 3rem; letter-spacing: 0.12em;
+      color: var(--text); line-height: 1;
+    }
+    .logo-mark em { font-style: normal; color: var(--gold); }
+
+    .nav-links {
+      display: flex; gap: 2.4rem; list-style: none;
+    }
+    .nav-links a {
+      position: relative;
+      font-family: var(--font-body);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted-lt);
+      padding: 0.5rem 0;
+      transition: color 0.3s;
+    }
+    .nav-links a::before {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.42s var(--ease-out);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::before,
+    .nav-links a.nav-active::before {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+    .nav-links a.nav-active { color: var(--text); }
+    .nav-links a .nav-num {
+      font-family: var(--font-display);
+      font-size: 0.56rem;
+      color: var(--gold); opacity: 0.6;
+      margin-right: 0.45rem;
+      letter-spacing: 0.14em;
+      vertical-align: top;
+    }
+
+    .nav-r { display: flex; align-items: center; gap: 1.75rem; }
+    .nav-ph {
+      font-family: var(--font-body);
+      font-size: 0.9rem; color: var(--muted-lt);
+    }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 0.55rem 1.6rem;
+      background: var(--gold); color: #0B0D12;
+      border: none; border-radius: 40px;
+      cursor: pointer; transition: all 0.3s ease;
+    }
+    .cta:hover {
+      background: var(--gold-lt);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(201, 164, 53, 0.35);
+    }
+    .cta-ghost {
+      background: transparent; color: var(--muted-lt);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+    }
+    .cta-ghost:hover {
+      border-color: var(--border-g); color: var(--text);
+      background: var(--gold-dim); box-shadow: none;
+    }
+
+    /* ═══ HERO ════════════════════════════════════════ */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 9rem 4rem 7rem;
+      overflow: hidden;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 100% 80% at 80% 60%, rgba(12, 28, 70, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 0% 100%, rgba(201, 164, 53, 0.06) 0%, transparent 50%),
+        rgba(11, 13, 18, 0.60);
+    }
+
+    /* Blueprint grid — very subtle */
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(100, 130, 180, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 130, 180, 0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 70% 40%, black 10%, transparent 70%);
+    }
+
+    /* Giant ghost "ИЗКО" watermark */
+    .hero-watermark {
+      position: absolute;
+      right: -2rem; top: 50%;
+      transform: translateY(-52%);
+      font-family: var(--font-display);
+      font-size: clamp(16rem, 32vw, 28rem);
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(201, 164, 53, 0.07);
+      line-height: 1; user-select: none; pointer-events: none;
+      opacity: 0; animation: wm-in 1.6s ease 0.2s forwards;
+    }
+    @keyframes wm-in {
+      from { opacity: 0; transform: translateY(-50%) translateX(60px); }
+      to   { opacity: 1; transform: translateY(-52%) translateX(0); }
+    }
+
+    .hero-content { position: relative; z-index: 6; max-width: 660px; }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0; animation: up 0.8s ease 0.3s forwards;
+    }
+    .hero-eyebrow-line { flex: 0 0 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+    .hero-eyebrow-text {
+      font-family: var(--font-body);
+      font-size: 0.74rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      line-height: 0.95; letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+      opacity: 0; animation: up 0.8s ease 0.5s forwards;
+    }
+    .hero-title .gilt { color: var(--gold); }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-style: italic; font-weight: 500;
+      color: var(--muted-lt); letter-spacing: 0.01em;
+      margin-bottom: 2rem;
+      opacity: 0; animation: up 0.8s ease 0.65s forwards;
+    }
+    .hero-tagline .amp {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--gold);
+      padding: 0 0.2em;
+      font-weight: 400;
+    }
+
+    .hero-desc {
+      font-size: 1rem; color: var(--muted);
+      max-width: 500px; line-height: 1.85;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: up 0.8s ease 0.8s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: up 0.4s ease 0.18s forwards;
+    }
+    .hero-actions .cta { padding: 0.85rem 2.4rem; font-size: 0.88rem; border-radius: 40px; }
+
+    /* ═══ STATS ════════════════════════════════════════ */
+    #stats {
+      position: relative;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2.25rem 1rem; text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      transition: background 0.4s;
+    }
+    .stat:last-child { border-right: none; }
+    .stat::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transition: width 0.5s ease;
+    }
+    .stat:hover { background: rgba(201, 164, 53, 0.03); }
+    .stat:hover::after { width: 80%; }
+
+    .stat-n {
+      font-family: var(--font-display);
+      font-size: 3.4rem; font-weight: 600;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-unit { font-size: 1.8rem; }
+    .stat-label {
+      font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted);
+      margin-top: 0.35rem; max-width: 130px;
+      font-family: var(--font-body);
+    }
+
+    /* ═══ CHAPTER HEADER (THE NEW SECTION HEADER DESIGN) ═════ */
+    .chapter {
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      margin-bottom: 4rem;
+    }
+    .chapter-rule {
+      display: flex; align-items: center;
+      width: 100%; gap: 0; margin-bottom: 1.5rem;
+    }
+    .chapter-rule-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-g) 40%, var(--border-g) 60%, transparent);
+    }
+    .chapter-tag {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0 1.5rem;
+      white-space: nowrap;
+    }
+    .chapter-tag .diamond {
+      width: 5px; height: 5px;
+      background: var(--gold); opacity: 0.5;
+      transform: rotate(45deg); flex-shrink: 0;
+    }
+    .chapter-tag .label {
+      font-family: var(--font-body);
+      font-size: 1.4rem; font-weight: 700;
+      letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .chapter-num {
+      font-family: var(--font-display);
+      font-size: 0.82rem; font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--gold); opacity: 0.55;
+      margin-bottom: 0.9rem;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+    }
+    .chapter-num::before {
+      content: '';
+      width: 22px; height: 1px;
+      background: var(--gold); opacity: 0.55;
+    }
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      letter-spacing: 0.04em; color: var(--text);
+      line-height: 1.05;
+    }
+    .chapter-sub {
+      font-family: var(--font-serif);
+      font-style: italic; font-weight: 500;
+      font-size: 1.5rem; color: var(--muted-lt);
+      margin-top: 0.85rem; letter-spacing: 0.005em;
+      max-width: 640px;
+    }
+
+    /* ═══ SECTION WRAPPER ══════════════════════════════ */
+    .sec { padding: 7rem 4rem; }
+
+    /* ═══ PRODUCTS ═════════════════════════════════════ */
+    #products {
+      background: var(--bg);
+      position: relative; overflow: hidden;
+    }
+    .prod-ghost {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(10rem, 22vw, 20rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201, 164, 53, 0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap; pointer-events: none; user-select: none;
+      letter-spacing: 0.1em;
+    }
+
+    .prod-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem; max-width: 1200px; margin: 0 auto;
+    }
+
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem 1.75rem;
+      cursor: pointer; position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(24px);
+      transition:
+        opacity 0.55s ease, transform 0.55s ease,
+        border-color 0.4s, background 0.4s, box-shadow 0.4s;
+    }
+    .prod-card.vis { opacity: 1; transform: translateY(0); }
+
+    .prod-card:hover {
+      border-color: var(--border-g);
+      background: var(--card-h);
+      transform: translateY(-6px);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(201, 164, 53, 0.08),
+        0 0 60px rgba(201, 164, 53, 0.05);
+    }
+
+    /* Top gold bar on hover */
+    .prod-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 20px; right: 20px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .prod-card:hover::before { opacity: 1; }
+
+    .prod-ic {
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--gold-dim); border-radius: 10px;
+      margin-bottom: 1.25rem;
+      font-size: 1.2rem; color: var(--gold);
+      transition: all 0.35s ease;
+    }
+    .prod-card:hover .prod-ic {
+      background: rgba(201, 164, 53, 0.22);
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .prod-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem; letter-spacing: 0.04em;
+      color: var(--text); margin-bottom: 0.9rem;
+    }
+
+    .prod-list { list-style: none; }
+    .prod-list li {
+      font-size: 0.83rem; color: var(--muted);
+      padding: 0.22rem 0 0.22rem 1rem; position: relative;
+      line-height: 1.4;
+    }
+    .prod-list li::before {
+      content: '';
+      position: absolute; left: 0; top: 0.6rem;
+      width: 5px; height: 1px; background: var(--gold); opacity: 0.45;
+    }
+
+
+    /* Stretch link — entire card clickable */
+    .prod-link { position: relative; z-index: 1; }
+    .prod-link::after {
+      content: ''; position: absolute;
+      top: -500px; right: -500px; bottom: -500px; left: -500px;
+    }
+    .prod-img, .prod-ic { position: relative; z-index: 2; }
+
+    .prod-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 1.25rem;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.55;
+      font-family: var(--font-body); font-weight: 700;
+      transition: opacity 0.3s, gap 0.3s;
+    }
+    .prod-card:hover .prod-link { opacity: 1; gap: 0.85rem; }
+
+    /* Stagger */
+    .prod-card:nth-child(1) { transition-delay: 0s; }
+    .prod-card:nth-child(2) { transition-delay: 0.07s; }
+    .prod-card:nth-child(3) { transition-delay: 0.14s; }
+    .prod-card:nth-child(4) { transition-delay: 0.21s; }
+    .prod-card:nth-child(5) { transition-delay: 0.28s; }
+    .prod-card:nth-child(6) { transition-delay: 0.35s; }
+
+    /* ═══ ABOUT ══════════════════════════════════════════ */
+    #about {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .about-ghost {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 16rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201, 164, 53, 0.035);
+      bottom: -2rem; right: 2rem;
+      pointer-events: none; user-select: none; letter-spacing: 0.1em;
+    }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .about-text .chapter { align-items: flex-start; text-align: left; }
+    .about-text .chapter-rule-line:first-child { flex: 0 0 60px; }
+    .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1.1rem; }
+    .about-pull {
+      font-family: var(--font-serif);
+      font-style: italic; font-size: 1.55rem; font-weight: 500;
+      color: var(--text);
+      border-left: 2px solid var(--gold);
+      padding: 0.8rem 0 0.8rem 1.6rem;
+      margin: 2rem 0; line-height: 1.55;
+      position: relative;
+    }
+    .about-pull::before {
+      content: '\201C';
+      position: absolute;
+      font-family: var(--font-serif);
+      font-size: 4.5rem;
+      color: var(--gold);
+      opacity: 0.35;
+      top: -1.2rem; left: 1.4rem;
+      line-height: 1; pointer-events: none;
+    }
+    .about-pull cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold); opacity: 0.75;
+      margin-top: 0.75rem;
+      font-weight: 700;
+    }
+
+    .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .feat {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.35s, box-shadow 0.35s;
+    }
+    .feat:hover {
+      border-color: var(--border-g);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 30px var(--gold-dim);
+    }
+    .feat-ic {
+      font-size: 1.3rem; color: var(--gold);
+      margin-bottom: 0.65rem; opacity: 0.85;
+    }
+    .feat h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; letter-spacing: 0.04em;
+      color: var(--text); margin-bottom: 0.4rem;
+    }
+    .feat p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin: 0; }
+
+    /* ═══ PROJECTS SLIDER ══════════════════════════════════════ */
+    .proj-slider-outer {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; align-items: center;
+      gap: 1rem; position: relative; z-index: 2;
+    }
+    .proj-nav-btn {
+      flex-shrink: 0;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border-g);
+      color: var(--gold);
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      flex-shrink: 0;
+    }
+    .proj-nav-btn:hover {
+      background: var(--gold-dim);
+      transform: scale(1.08);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+    .proj-slider-viewport {
+      flex: 1; overflow: hidden; border-radius: 14px;
+    }
+    .proj-slider-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .proj-slide {
+      flex: 0 0 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.35s;
+    }
+    .proj-slide:hover { border-color: var(--border-g); }
+    .proj-slide-img {
+      width: 100%;
+      height: 340px;
+      overflow: hidden;
+      position: relative;
+    }
+    .proj-slide-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.65) saturate(0.85);
+      transition: transform 0.65s ease, filter 0.4s;
+      display: block;
+    }
+    .proj-slide:hover .proj-slide-img img {
+      transform: scale(1.04);
+      filter: brightness(0.78) saturate(1);
+    }
+    .proj-slide-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 55%, rgba(11,13,18,0.85) 100%);
+      pointer-events: none;
+    }
+    .proj-slide-body {
+      padding: 1.5rem 2rem 2rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .proj-slide-body .proj-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.75;
+    }
+    .proj-slide-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem; letter-spacing: 0.04em; color: var(--text);
+    }
+    .proj-slide-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+    .proj-expand-btn {
+      align-self: flex-start;
+      margin-top: 0.5rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.65;
+      background: none; border: none; cursor: pointer;
+      transition: opacity 0.25s, gap 0.25s;
+      padding: 0;
+    }
+    .proj-expand-btn:hover { opacity: 1; gap: 0.8rem; }
+    .proj-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--card-h), var(--card));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.85rem;
+      border: 2px dashed var(--border-g);
+    }
+    .proj-placeholder i { font-size: 2.5rem; color: var(--gold); opacity: 0.3; }
+    .proj-placeholder span {
+      font-family: var(--font-body);
+      font-size: 0.75rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .proj-slider-dots {
+      display: flex; justify-content: center; gap: 0.5rem;
+      margin-top: 1.5rem; position: relative; z-index: 2;
+    }
+    .proj-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .proj-dot.active { background: var(--gold); transform: scale(1.35); }
+    @media (max-width: 768px) {
+      .proj-nav-btn { width: 38px; height: 38px; font-size: 0.9rem; }
+      .proj-slide-img { height: 220px; }
+      .proj-slide-body { padding: 1.2rem; }
+    }
+
+    /* ═══ CONTACT ════════════════════════════════════════ */
+    #contact {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .contact-ghost {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 16rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201, 164, 53, 0.035);
+      top: 50%; right: -1rem;
+      transform: translateY(-50%);
+      pointer-events: none; user-select: none;
+    }
+    .contact-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+      position: relative; z-index: 2;
+    }
+    .contact-info .chapter { align-items: flex-start; text-align: left; }
+    .contact-info .chapter-rule-line:first-child { flex: 0 0 60px; }
+    .contact-info > p { color: var(--muted); line-height: 1.85; margin-bottom: 2.25rem; }
+
+    .cinfo { display: flex; flex-direction: column; gap: 1.2rem; }
+    .ci { display: flex; align-items: flex-start; gap: 1rem; }
+    .ci-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--gold-dim); border-radius: 10px;
+      color: var(--gold); font-size: 0.9rem;
+      border: 1px solid var(--border-g);
+    }
+    .ci-lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .ci-val { font-size: 0.96rem; color: var(--text); margin-top: 0.12rem; line-height: 1.5; }
+    .ci-val a { color: var(--text); transition: color 0.25s; }
+    .ci-val a:hover { color: var(--gold); }
+
+    /* Form */
+    .form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { display: flex; flex-direction: column; gap: 0.35rem; }
+    .fg label {
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .fg input, .fg textarea, .fg select {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.8rem 1rem;
+      color: var(--text); font-family: var(--font-body); font-size: 0.95rem;
+      outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+      appearance: none;
+      box-sizing: border-box; width: 100%; min-width: 0;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus {
+      border-color: var(--border-g);
+      box-shadow: 0 0 0 3px rgba(201, 164, 53, 0.08);
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: var(--muted); opacity: 0.6; }
+    .fg textarea { min-height: 130px; resize: vertical; }
+    .fg select option { background: var(--card); }
+    .submit-btn {
+      width: 100%; padding: 1rem; font-size: 0.88rem;
+      border-radius: 40px; justify-content: center;
+      letter-spacing: 0.1em;
+    }
+
+
+    /* ═══ CONTACT MOBILE FIX ══════════════════════════════ */
+    @media (max-width: 480px) {
+      #contact { overflow: hidden; }
+      .contact-inner { width: 100%; box-sizing: border-box; overflow: hidden; gap: 2rem; }
+      .form { width: 100%; box-sizing: border-box; }
+      .form-row { grid-template-columns: 1fr; gap: 0.75rem; }
+      .fg { width: 100%; box-sizing: border-box; }
+      .fg input, .fg textarea, .fg select {
+        width: 100%; box-sizing: border-box; min-width: 0;
+        font-size: 16px;
+      }
+      .submit-btn { width: 100%; box-sizing: border-box; }
+      .cinfo { gap: 1rem; }
+      .ci-val { font-size: 0.88rem; word-break: break-word; }
+    }
+    /* ═══ FOOTER ═════════════════════════════════════════ */
+    footer {
+      background: #070910;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ft-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem; letter-spacing: 0.12em;
+    }
+    .ft-logo em { font-style: normal; color: var(--gold); }
+    .ft-mid { font-size: 0.85rem; color: var(--muted); text-align: center; line-height: 1.8; }
+    .ft-rt { font-size: 0.85rem; color: var(--muted); text-align: right; line-height: 1.8; }
+
+    /* ═══ ANIMATIONS ═════════════════════════════════════ */
+    @keyframes up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══ RESPONSIVE ═════════════════════════════════════ */
+    @media (max-width: 1060px) {
+      nav { padding: 0 1.75rem; }
+      .nav-links { display: none; }
+      .sec { padding: 5rem 1.75rem; }
+      #hero { padding: 8rem 1.75rem 5rem; }
+      .prod-grid { grid-template-columns: 1fr 1fr; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      #contact { overflow: hidden; }
+      .contact-inner { width: 100%; max-width: 100%; box-sizing: border-box; }
+      .contact-info { width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box; }
+      .contact-info .chapter { width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+      .contact-info .chapter-rule { width: 100%; max-width: 100%; box-sizing: border-box; }
+      .contact-info > p { max-width: 100%; word-wrap: break-word; overflow-wrap: break-word; }
+      .contact-ghost { display: none; }
+      .contact-info .chapter-rule-line:first-child { flex: 0 0 24px; }
+      .contact-info .chapter-tag { padding: 0 0.6rem; }
+      .contact-info .chapter-tag .label { font-size: 0.82rem; letter-spacing: 0.14em; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-top: 1px solid var(--border); }
+      .stat:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .ft-rt { text-align: center; }
+      .hero-watermark { opacity: 0.4 !important; font-size: 14rem; }
+    }
+    @media (max-width: 600px) {
+      .prod-grid { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .hero-watermark { display: none; }
+      .prod-ghost, .about-ghost, .tech-ghost, .contact-ghost { display: none; }
+    }
+
+    /* ═══ PHOTO IMAGES ══════════════════════════════════════ */
+
+    /* Hero real-photo layer */
+    .hero-photo { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+    .hero-slide {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      opacity: 0;
+      filter: brightness(0.45) saturate(0.65);
+      transition: opacity 1.8s ease-in-out;
+    }
+    .hero-slide.active { opacity: 0.58; }
+
+    /* re-ensure hero content is above photo */
+    .hero-bg   { z-index: 2; }
+    .hero-grid { z-index: 3; }
+    .hero-watermark { z-index: 4; }
+    .hero-content   { z-index: 5; }
+
+    /* ═══ HERO GALLERY SLIDER ══════════════════════════════════ */
+    .hero-gallery {
+      position: relative; z-index: 6;
+      flex-shrink: 0;
+      width: min(621px, 54%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hg-slider-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 513px;
+      cursor: pointer;
+    }
+    .hg-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .hg-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      position: relative;
+    }
+    .hg-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.68) saturate(0.85);
+      display: block;
+      transition: filter 0.4s;
+    }
+    .hg-slider-wrap:hover .hg-slide.hg-cur img { filter: brightness(0.8) saturate(1); }
+    .hg-slide::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(11,13,18,0.75) 100%);
+      pointer-events: none;
+    }
+    .hg-caption {
+      position: absolute; bottom: 0.9rem; left: 1rem; z-index: 2;
+      font-family: var(--font-body);
+      font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.65);
+    }
+    .hg-expand-hint {
+      position: absolute; top: 0.8rem; right: 0.85rem; z-index: 2;
+      background: rgba(0,0,0,0.45); border-radius: 6px;
+      padding: 0.3rem 0.55rem;
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.55);
+      display: flex; align-items: center; gap: 0.35rem;
+      pointer-events: none;
+    }
+    .hg-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 3;
+      background: rgba(11,13,18,0.6);
+      border: 1px solid rgba(201,164,53,0.25);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer; font-size: 0.8rem;
+      transition: background 0.25s, color 0.25s;
+    }
+    .hg-nav:hover { background: rgba(201,164,53,0.22); color: var(--gold); }
+    .hg-prev { left: 0.6rem; }
+    .hg-next { right: 0.6rem; }
+    .hg-dots {
+      display: flex; gap: 0.4rem;
+    }
+    .hg-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border); cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .hg-dot.active { background: var(--gold); transform: scale(1.3); }
+    @media (max-width: 960px) { .hero-gallery { display: none; } }
+
+    /* Product card image header */
+    .prod-img {
+      width: calc(100% + 3.5rem);
+      height: 170px;
+      margin: -2rem -1.75rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 11px 11px 0 0;
+    }
+    .prod-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.62) saturate(0.78);
+      transition: transform 0.65s ease, filter 0.4s;
+      display: block;
+    }
+    .prod-card:hover .prod-img img {
+      transform: scale(1.07);
+      filter: brightness(0.75) saturate(1.0);
+    }
+    .prod-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11,13,18,0.15) 0%,
+        rgba(19,22,33,0.92) 100%
+      );
+    }
+
+    /* ═══ ABOUT PHOTO SLIDER ══════════════════════════════════ */
+    .about-photo-slider {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 260px;
+      flex-shrink: 0;
+    }
+    .about-slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .about-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%;
+      filter: brightness(0.72) saturate(0.8);
+      display: block;
+    }
+    .about-ph {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--card-h), var(--card));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.75rem;
+      border: 2px dashed var(--border-g);
+    }
+    .about-ph i { font-size: 2rem; color: var(--gold); opacity: 0.3; }
+    .about-ph span {
+      font-size: 0.7rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+      text-align: center; padding: 0 1rem;
+    }
+    .about-photo-slider::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,164,53,0.07) 0%, transparent 55%);
+      border: 1px solid rgba(201,164,53,0.15);
+      border-radius: 12px;
+      pointer-events: none; z-index: 2;
+    }
+    .about-sl-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 3;
+      background: rgba(11,13,18,0.55);
+      border: 1px solid rgba(201,164,53,0.22);
+      border-radius: 50%;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.65);
+      cursor: pointer; font-size: 0.75rem;
+      transition: background 0.25s;
+    }
+    .about-sl-nav:hover { background: rgba(201,164,53,0.22); color: var(--gold); }
+    .about-sl-prev { left: 0.5rem; }
+    .about-sl-next { right: 0.5rem; }
+    .about-sl-dots {
+      position: absolute; bottom: 0.6rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 0.35rem; z-index: 3;
+    }
+    .about-sl-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer; transition: background 0.3s, transform 0.3s;
+    }
+    .about-sl-dot.active { background: var(--gold); transform: scale(1.4); }
+
+    /* About section – photo above feature grid */
+    .about-right {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+
+    .map-wrap {
+      max-width: 1200px; margin: 3rem auto 0;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border-g);
+      position: relative; z-index: 2;
+    }
+    .map-wrap iframe {
+      display: block; width: 100%; height: 420px; border: none;
+    }
+    @media (max-width: 768px) { .map-wrap iframe { height: 280px; } }
+
+    /* ═══ FEATURED PRODUCT (Теплоснабжение) ═══════════════════ */
+    .prod-featured {
+      display: flex;
+      align-items: stretch;
+      max-width: 1200px;
+      margin: 0 auto 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border-g);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 320px;
+      cursor: pointer;
+      transition: border-color 0.4s, box-shadow 0.4s, transform 0.35s;
+      position: relative; z-index: 2;
+    }
+    .prod-featured:hover {
+      border-color: var(--gold);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 60px rgba(201,164,53,0.08);
+      transform: translateY(-3px);
+    }
+    .prod-featured::before {
+      content: '★ ОСНОВНОЕ НАПРАВЛЕНИЕ';
+      position: absolute; top: 0; left: 0;
+      background: var(--gold);
+      color: #0B0D12;
+      font-family: var(--font-body);
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.28rem 1rem;
+      border-radius: 0 0 8px 0;
+      z-index: 2;
+    }
+    .prod-feat-img {
+      position: relative; overflow: hidden;
+      flex: 0 0 280px;
+      max-width: 280px;
+      min-height: 320px;
+    }
+    .prod-feat-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.65) saturate(0.88);
+      transition: transform 0.7s ease, filter 0.4s;
+      display: block;
+    }
+    .prod-featured:hover .prod-feat-img img {
+      transform: scale(1.06);
+      filter: brightness(0.8) saturate(1);
+    }
+    .prod-feat-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, rgba(19,22,33,0.6) 100%);
+    }
+    .prod-feat-body {
+      padding: 2.25rem 2.75rem;
+      display: flex; flex-direction: column; justify-content: center;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .prod-feat-body .prod-list {
+      list-style: none;
+      padding: 0; margin: 0.5rem 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 1.25rem;
+    }
+    .prod-feat-body .prod-list li {
+      font-size: 0.82rem;
+      color: var(--muted-lt);
+      padding-left: 0.9rem;
+      position: relative;
+      line-height: 1.5;
+    }
+    .prod-feat-body .prod-list li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.62em;
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+    @media (max-width: 780px) {
+      .prod-feat-body .prod-list { grid-template-columns: 1fr; }
+    }
+    .prod-feat-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-body);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .prod-feat-body .prod-ic {
+      width: 50px; height: 50px; margin-bottom: 1rem;
+    }
+    .prod-feat-body .prod-title { font-size: 1.7rem; margin-bottom: 0.75rem; }
+    .prod-feat-desc {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+
+    .prod-feat-stats {
+      display: flex; gap: 1.25rem; margin: 1.25rem 0 0.25rem; flex-wrap: wrap;
+    }
+    .prod-feat-stat {
+      display: flex; flex-direction: column; align-items: flex-start;
+      border-left: 2px solid var(--gold); padding-left: 0.75rem;
+      min-width: 5rem;
+    }
+    .pfs-val {
+      font-size: 1.3rem; font-weight: 800; color: var(--gold);
+      line-height: 1.1; letter-spacing: -0.01em;
+    }
+    .pfs-lbl {
+      font-size: 0.72rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.06em; margin-top: 0.15rem;
+    }
+    @media(max-width:520px){
+      .prod-feat-stats { gap: 0.9rem; }
+      .pfs-val { font-size: 1.1rem; }
+    }
+    @media (max-width: 680px) {
+      .prod-featured { flex-direction: column; }
+      .prod-feat-img { flex: 0 0 auto; max-width: 100%; height: 220px; min-height: 220px; }
+      .prod-feat-body { padding: 1.5rem; }
+      .prod-feat-body .prod-title { font-size: 1.35rem; }
+    }
+
+    /* ═══ GLOBAL LIGHTBOX ══════════════════════════════════════ */
+    .g-lb {
+      display: none;
+      position: fixed; inset: 0; z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .g-lb.open { display: flex; }
+    .g-lb-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.92);
+      cursor: pointer;
+    }
+    .g-lb-box {
+      position: relative; z-index: 2;
+      background: var(--card);
+      border: 1px solid var(--border-g);
+      border-radius: 14px;
+      max-width: min(920px, 92vw);
+      max-height: 92vh;
+      overflow: auto;
+      display: flex; flex-direction: column;
+      animation: lbIn 0.25s ease;
+    }
+    .g-lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 56px; height: 56px;
+      display: none;
+      align-items: center; justify-content: center;
+      background: rgba(11,13,18,0.75);
+      border: 1px solid var(--border-g);
+      border-radius: 50%;
+      color: var(--gold);
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(8px);
+      transition: background 0.25s, transform 0.25s, color 0.25s;
+    }
+    .g-lb-arrow.show { display: flex; }
+    .g-lb-arrow:hover {
+      background: var(--gold);
+      color: #0B0D12;
+      transform: translateY(-50%) scale(1.06);
+    }
+    .g-lb-prev { left: 1.25rem; }
+    .g-lb-next { right: 1.25rem; }
+    .g-lb-counter {
+      position: absolute;
+      top: 1rem; left: 1.1rem; z-index: 4;
+      font-family: var(--font-display);
+      font-size: 0.66rem; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold); opacity: 0.85;
+      background: rgba(11,13,18,0.7);
+      border: 1px solid var(--border-g);
+      border-radius: 4px;
+      padding: 0.32rem 0.7rem;
+      backdrop-filter: blur(6px);
+    }
+    @media (max-width: 700px) {
+      .g-lb-arrow { width: 44px; height: 44px; font-size: 0.9rem; }
+      .g-lb-prev { left: 0.5rem; }
+      .g-lb-next { right: 0.5rem; }
+      .g-lb-close { width: 40px; height: 40px; font-size: 1rem; }
+    }
+    @keyframes lbIn {
+      from { opacity:0; transform: scale(0.95); }
+      to   { opacity:1; transform: scale(1); }
+    }
+    .g-lb-close {
+      position: absolute; top: 0.8rem; right: 0.9rem; z-index: 3;
+      background: var(--card-h); border: 1px solid var(--border);
+      border-radius: 8px; width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted-lt); cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .g-lb-close:hover { background: var(--gold-dim); color: var(--gold); }
+    .g-lb-media {
+      width: 100%;
+      max-height: 60vh;
+      overflow: hidden;
+      border-radius: 12px 12px 0 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg);
+      min-height: 200px;
+    }
+    .g-lb-media img {
+      width: 100%; max-height: 60vh;
+      object-fit: contain;
+      display: block;
+    }
+    .g-lb-ph {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem; padding: 4rem;
+      color: var(--muted);
+    }
+    .g-lb-ph i { font-size: 3rem; opacity: 0.3; color: var(--gold); }
+    .g-lb-ph span { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .g-lb-info {
+      padding: 1.5rem 1.75rem 1.75rem;
+    }
+    .g-lb-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem; color: var(--text); margin: 0.4rem 0 0.6rem;
+    }
+    .g-lb-info p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ═══ LIGHT THEME ═══════════════════════════════════════════════════════ */
+    [data-theme="light"] {
+      --bg:        #F6F3EE;
+      --bg2:       #EDE9E2;
+      --card:      #FFFFFF;
+      --card-h:    #F8F4EE;
+      --gold:      #9A7710;
+      --gold-lt:   #C9A435;
+      --gold-dim:  rgba(154,119,16,0.10);
+      --gold-glow: rgba(154,119,16,0.16);
+      --steel:     #4A6080;
+      --text:      #18191E;
+      --muted:     #57636E;
+      --muted-lt:  #374252;
+      --border:    rgba(0,0,0,0.09);
+      --border-g:  rgba(154,119,16,0.22);
+    }
+    [data-theme="light"] body { background: var(--bg); color: var(--text); }
+    [data-theme="light"] body::before { opacity: 0; }
+    [data-theme="light"] nav {
+      background: rgba(246,243,238,0.92);
+      border-bottom-color: rgba(0,0,0,0.09);
+    }
+    [data-theme="light"] nav.gilt { border-bottom-color: rgba(154,119,16,0.20); }
+    [data-theme="light"] .hero-bg {
+      background:
+        radial-gradient(ellipse 100% 80% at 80% 60%, rgba(180,210,250,0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 0% 100%, rgba(201,164,53,0.06) 0%, transparent 50%),
+        rgba(246,243,238,0.62);
+    }
+    [data-theme="light"] .hero-grid {
+      background-image:
+        linear-gradient(rgba(50,70,130,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(50,70,130,0.05) 1px, transparent 1px);
+    }
+    [data-theme="light"] .hero-slide {
+      opacity: 0.28; filter: brightness(0.85) saturate(0.68);
+    }
+    [data-theme="light"] .hero-watermark {
+      -webkit-text-stroke: 1.5px rgba(154,119,16,0.07);
+    }
+    [data-theme="light"] .prod-card { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    [data-theme="light"] .feat { background: var(--bg); }
+    [data-theme="light"] .fg input,
+    [data-theme="light"] .fg textarea,
+    [data-theme="light"] .fg select {
+      background: #fff; border-color: rgba(0,0,0,0.14); color: var(--text);
+    }
+    [data-theme="light"] .fg input::placeholder,
+    [data-theme="light"] .fg textarea::placeholder { color: var(--muted); opacity:0.7; }
+    [data-theme="light"] .fg select option { background: #fff; }
+    [data-theme="light"] footer { background: #E2DED7; }
+    [data-theme="light"] .prod-img img,
+    [data-theme="light"] .about-photo img { filter: brightness(0.78) saturate(0.80); }
+    [data-theme="light"] .nav-mobile-menu { background: rgba(246,243,238,0.97); }
+    [data-theme="light"] .nav-mobile-menu a { color: var(--muted); border-color: rgba(0,0,0,0.08); }
+    /* product page light overrides */
+    [data-theme="light"] .pg-header {
+      background: linear-gradient(180deg, rgba(154,119,16,0.05) 0%, transparent 100%);
+    }
+    [data-theme="light"] .pd-card { background: var(--card); }
+    [data-theme="light"] .pd-card:hover { background: var(--card-h); }
+    [data-theme="light"] .cta-strip {
+      background: linear-gradient(135deg, rgba(154,119,16,0.07) 0%, transparent 60%);
+    }
+    [data-theme="light"] .back-bar { background: var(--bg2); }
+    [data-theme="light"] .cta-strip-actions a:last-child {
+      border-color: rgba(154,119,16,0.28) !important;
+      color: var(--muted-lt) !important;
+    }
+
+    /* ═══ THEME TOGGLE BUTTON ═══════════════════════════════════════════════ */
+    .theme-toggle {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-g);
+      border-radius: 30px;
+      padding: 0.28rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.75rem; font-family: var(--font-body);
+      color: var(--muted-lt); letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--gold); color: var(--text); }
+    .theme-toggle-icon { font-size: 0.9rem; line-height: 1; }
+    .theme-toggle-lbl { display: none; }
+    @media (min-width: 520px) { .theme-toggle-lbl { display: inline; } }
+
+    /* ═══ HAMBURGER & MOBILE NAV ════════════════════════════════════════════ */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; width: 36px; height: 36px;
+      background: var(--gold-dim); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    }
+    .nav-hamburger span {
+      display: block; width: 18px; height: 1.5px;
+      background: var(--muted-lt); border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.8px,4.8px); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.8px,-4.8px); }
+
+    .nav-mobile-menu {
+      display: none; position: fixed;
+      top: 70px; left: 0; right: 0; z-index: 199;
+      background: rgba(11,13,18,0.97);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid var(--border-g);
+      padding: 0.4rem 1.5rem 1.25rem;
+      flex-direction: column;
+    }
+    .nav-mobile-menu.open { display: flex; }
+    .nav-mobile-menu a {
+      font-family: var(--font-body);
+      font-size: 0.92rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .nav-mobile-menu a:last-child { border-bottom: none; }
+    .nav-mobile-menu a:hover,
+    .nav-mobile-menu a:active { color: var(--text); }
+    .nav-mobile-menu .mob-cta {
+      margin-top: 0.75rem; text-align: center;
+      color: #0B0D12 !important; border: none !important;
+      background: var(--gold);
+      padding: 0.75rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 700;
+    }
+
+    /* ═══ PHONE ≤ 768px ═════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      nav { padding: 0 1.25rem; }
+      .nav-ph { display: none; }
+      /* Hide nav CTA on mobile — mobile menu has its own "Заказать" */
+      nav .cta { display: none; }
+      .nav-r { gap: 0.75rem; }
+
+      #hero { padding: 5.5rem 1.25rem 3.5rem; min-height: auto; }
+      .hero-title { font-size: clamp(2rem,9vw,3rem); line-height: 1.05; }
+      .hero-tagline { font-size: clamp(0.9rem,3.5vw,1.1rem); }
+      .hero-desc { font-size: 0.9rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 0.65rem; }
+      .hero-actions .cta { justify-content: center; max-width: 300px; width: 100%; }
+
+      .sec { padding: 3.5rem 1.25rem; }
+
+      /* Stats 2×2 */
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat { border-right: none; border-top: none; border-bottom: 1px solid var(--border); }
+      .stat:nth-child(odd)  { border-right: 1px solid var(--border); }
+      .stat:last-child,
+      .stat:nth-last-child(2) { border-bottom: none; }
+
+      /* Products 2-col */
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+      /* Featured product — stack vertically */
+      .prod-featured { flex-direction: column; min-height: auto; }
+      .prod-feat-img { flex: none; max-width: none; min-height: 180px; height: 200px; }
+      .prod-feat-body { padding: 1.5rem 1.25rem; }
+      .prod-feat-body .prod-list { grid-template-columns: 1fr; }
+
+      /* About */
+      .about-inner { gap: 2rem; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .about-photo-slider { height: 210px; }
+
+      /* Contact */
+      .contact-inner { gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+
+      /* Map */
+      .map-wrap { margin: 2rem 0 0; border-radius: 8px; }
+
+      /* Tick rule */
+      .tick-rule { padding: 0 1.25rem; }
+
+      /* Footer */
+      footer { flex-direction: column; text-align: center; gap: 0.75rem; padding: 1.75rem 1.25rem; }
+      .ft-rt { text-align: center; }
+
+      .chapter-title { font-size: clamp(1.6rem,5.5vw,2.5rem); }
+      .chapter-sub   { font-size: 0.9rem; }
+    }
+
+    /* ═══ SCROLL PROGRESS BAR ═══════════════════════════════════════════════ */
+    #progressBar {
+      position: fixed; top: 0; left: 0; z-index: 9998;
+      height: 2px; width: 0%;
+      background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-lt) 50%, var(--gold) 80%, transparent);
+      box-shadow: 0 0 12px rgba(201, 164, 53, 0.5);
+      transition: width 0.1s linear;
+      pointer-events: none;
+    }
+
+    /* ═══ CHAPTER INDICATOR (sticky N° badge) ══════════════════════════════ */
+    #chapterIndicator {
+      position: fixed;
+      top: 50%;
+      right: 1.4rem;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex; flex-direction: column; gap: 0.85rem;
+      align-items: flex-end;
+      opacity: 0;
+      transition: opacity 0.5s var(--ease-out);
+      pointer-events: none;
+    }
+    #chapterIndicator.visible { opacity: 1; pointer-events: auto; }
+    #chapterIndicator .ci-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 0.62rem; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted); opacity: 0.55;
+      transition: all 0.35s var(--ease-out);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    #chapterIndicator .ci-item::after {
+      content: '';
+      width: 18px; height: 1px;
+      background: currentColor;
+      transition: width 0.35s var(--ease-out);
+    }
+    #chapterIndicator .ci-item.ci-active {
+      color: var(--gold); opacity: 1;
+    }
+    #chapterIndicator .ci-item.ci-active::after { width: 32px; }
+    #chapterIndicator .ci-item:hover { color: var(--gold-lt); opacity: 0.9; }
+    @media (max-width: 1060px) { #chapterIndicator { display: none; } }
+
+    /* ═══ UNIVERSAL SCROLL REVEAL ══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+      will-change: opacity, transform;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+    }
+    .reveal-l.in { opacity: 1; transform: none; }
+    .reveal-r {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+    }
+    .reveal-r.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+    .d5 { transition-delay: 0.40s; }
+    .d6 { transition-delay: 0.48s; }
+    .d7 { transition-delay: 0.56s; }
+    .d8 { transition-delay: 0.64s; }
+
+    /* Animated chapter rule — lines draw in when revealed */
+    .chapter.reveal .chapter-rule-line {
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 1.1s var(--ease-out) 0.15s;
+    }
+    .chapter.reveal.in .chapter-rule-line { transform: scaleX(1); }
+    .chapter.reveal .chapter-rule-line:first-child { transform-origin: right center; }
+    .chapter.reveal .chapter-rule-line:last-child { transform-origin: left center; }
+
+    /* ═══ MARQUEE TICKER BAND ══════════════════════════════════════════════ */
+    .marquee {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.35rem 0;
+    }
+    .marquee::before,
+    .marquee::after {
+      content: ''; position: absolute;
+      top: 0; bottom: 0; width: 140px; z-index: 2;
+      pointer-events: none;
+    }
+    .marquee::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg), transparent);
+    }
+    .marquee::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--bg), transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 4rem;
+      width: max-content;
+      animation: marquee 55s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item {
+      display: flex; align-items: center; gap: 1.1rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem; font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.3s;
+    }
+    .marquee-item:hover { color: var(--gold); }
+    .marquee-item .mq-dot {
+      width: 6px; height: 6px; flex-shrink: 0;
+      background: var(--gold); opacity: 0.55;
+      transform: rotate(45deg);
+    }
+    .marquee-item .mq-num {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      color: var(--gold); opacity: 0.65;
+      letter-spacing: 0.2em;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @media (max-width: 768px) {
+      .marquee-item { font-size: 1rem; }
+      .marquee-track { gap: 2.5rem; }
+      .marquee { padding: 1rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .hero-slide    { transition: none; }
+      .hg-track, .about-slider-track { transition: none; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ═══ ТЕПЛОСНАБЖЕНИЕ SHOWCASE — THE FLAGSHIP ═══════════════════════════ */
+    .teplo-showcase {
+      position: relative;
+      margin-top: 5rem;
+      padding: 5rem 0 2rem;
+      isolation: isolate;
+    }
+    .teplo-showcase::before {
+      content: '';
+      position: absolute;
+      inset: 0 -4rem;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(217, 123, 60, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(201, 164, 53, 0.04) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(25, 28, 38, 0.6), transparent 30%, transparent 70%, rgba(25, 28, 38, 0.6));
+      z-index: -1;
+      border-top: 1px solid rgba(201, 164, 53, 0.12);
+      border-bottom: 1px solid rgba(201, 164, 53, 0.12);
+    }
+    .teplo-showcase-head {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 2.5rem;
+    }
+    .teplo-head-left {
+      display: flex; flex-direction: column; gap: 0.9rem;
+    }
+    .teplo-kicker {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem; font-weight: 400;
+      letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .teplo-kicker::before {
+      content: '';
+      width: 26px; height: 1px;
+      background: var(--gold);
+    }
+    .teplo-kicker .k-flame {
+      font-size: 0.85rem;
+    }
+    .teplo-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: var(--text);
+    }
+    .teplo-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .teplo-head-rule {
+      height: 1px; align-self: center;
+      background: linear-gradient(90deg, var(--border-g), transparent);
+      margin-bottom: 0.6rem;
+    }
+    .teplo-head-right {
+      text-align: right;
+      max-width: 280px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--muted-lt);
+      padding-bottom: 0.2rem;
+    }
+    .teplo-head-right span {
+      display: block;
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold); opacity: 0.8;
+      margin-top: 0.55rem;
+      font-weight: 700;
+    }
+
+    .teplo-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .teplo-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition:
+        border-color 0.45s var(--ease-out),
+        box-shadow 0.45s var(--ease-out),
+        transform 0.25s var(--ease-out);
+    }
+    .teplo-card:hover {
+      border-color: rgba(201, 164, 53, 0.5);
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(201, 164, 53, 0.15),
+        0 0 80px rgba(201, 164, 53, 0.08);
+    }
+    .teplo-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(217, 123, 60, 0.08) 0%, transparent 40%);
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-out);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .teplo-card:hover::after { opacity: 1; }
+
+    .teplo-num { display: none; }
+    .teplo-fuel {
+      position: absolute;
+      top: 0.9rem; right: 1rem;
+      z-index: 4;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(11, 13, 18, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(201, 164, 53, 0.28);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .teplo-img {
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+      position: relative;
+      background: #0A0C12;
+    }
+    .teplo-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.64) saturate(0.78) contrast(1.05);
+      transition: transform 0.9s var(--ease-out), filter 0.45s var(--ease-out);
+      display: block;
+    }
+    .teplo-card:hover .teplo-img img {
+      transform: scale(1.08);
+      filter: brightness(0.82) saturate(1.0) contrast(1.08);
+    }
+    .teplo-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11, 13, 18, 0.2) 0%, transparent 30%, transparent 55%, rgba(19, 22, 30, 0.95) 100%);
+      pointer-events: none;
+    }
+
+    /* Tick ruler at bottom of image */
+    .teplo-img::before {
+      content: '';
+      position: absolute;
+      left: 1rem; right: 1rem; bottom: 0.75rem;
+      height: 10px;
+      background-image: repeating-linear-gradient(90deg,
+        rgba(201, 164, 53, 0.25) 0 1px,
+        transparent 1px 14px);
+      mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+      z-index: 2; pointer-events: none;
+    }
+
+    .teplo-body {
+      padding: 1.3rem 1.4rem 1.4rem;
+      display: flex; flex-direction: column;
+      gap: 0.4rem;
+      position: relative; z-index: 2;
+    }
+    .teplo-body h4 {
+      font-family: var(--font-display);
+      font-size: 1.12rem; font-weight: 500;
+      letter-spacing: 0.025em;
+      color: var(--text);
+      line-height: 1.25;
+      margin: 0 0 0.2rem;
+    }
+    .teplo-raw {
+      font-size: 0.78rem; line-height: 1.55;
+      color: var(--muted-lt); opacity: 0.85;
+    }
+    .teplo-details {
+      display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem;
+      margin-top: 0.25rem;
+    }
+    .teplo-detail {
+      display: flex; align-items: center; gap: 0.3rem;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold); opacity: 0.8;
+    }
+    .teplo-detail-label {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); opacity: 0.7;
+    }
+    .teplo-detail-val {
+      font-family: var(--font-display);
+      font-weight: 400;
+    }
+    .teplo-link {
+      margin-top: 0.45rem;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: var(--font-body);
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted-lt);
+      transition: color 0.35s, gap 0.35s;
+    }
+    .teplo-link i {
+      font-size: 0.58rem;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .teplo-card:hover .teplo-link {
+      color: var(--gold);
+      gap: 0.85rem;
+    }
+    .teplo-card:hover .teplo-link i {
+      transform: translateX(2px);
+    }
+
+    /* ═══ TEPLO PRODUCT MODAL ═════════════════════════════════════ */
+    .teplo-modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+    .teplo-modal-overlay.open { display: flex; }
+    .teplo-modal {
+      background: var(--card);
+      border: 1px solid var(--border-g);
+      border-radius: 16px;
+      max-width: 720px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      animation: modalIn 0.3s ease-out;
+      position: relative;
+    }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: none; } }
+    .teplo-modal-close {
+      position: absolute; top: 1rem; right: 1rem; z-index: 10;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(0,0,0,0.5); border: 1px solid var(--border);
+      color: var(--muted-lt); font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.25s;
+    }
+    .teplo-modal-close:hover { background: rgba(201,164,53,0.2); color: var(--gold); }
+    .teplo-modal-img {
+      width: 100%; height: 280px; object-fit: cover; object-position: center;
+      border-radius: 16px 16px 0 0; display: block;
+      filter: brightness(0.75) saturate(0.9);
+    }
+    .teplo-modal-content { padding: 2rem 2.25rem 2.5rem; }
+    .teplo-modal-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem; font-weight: 600;
+      letter-spacing: 0.02em; color: var(--text);
+      margin: 0 0 0.5rem; line-height: 1.15;
+    }
+    .teplo-modal-fuel-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+    .teplo-modal-fuel-badge i { font-size: 0.8rem; }
+    .teplo-modal-sections { display: flex; flex-direction: column; gap: 1.5rem; }
+    .teplo-modal-section {}
+    .teplo-modal-section-label {
+      font-family: var(--font-display);
+      font-size: 0.68rem; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.7;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .teplo-modal-desc {
+      font-size: 0.95rem; line-height: 1.75;
+      color: var(--muted-lt);
+    }
+    .teplo-modal-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem;
+    }
+    .teplo-spec-item {
+      display: flex; flex-direction: column; gap: 0.15rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .teplo-spec-label {
+      font-size: 0.66rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .teplo-spec-value {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--gold);
+    }
+    .teplo-modal-cta {
+      margin-top: 1.5rem; text-align: center;
+    }
+    @media (max-width: 600px) {
+      .teplo-modal-content { padding: 1.5rem 1.25rem 2rem; }
+      .teplo-modal-title { font-size: 1.4rem; }
+      .teplo-modal-specs { grid-template-columns: 1fr; }
+      .teplo-modal-img { height: 200px; }
+      .teplo-modal-overlay { padding: 1rem; }
+    }
+
+    /* Final CTA row under the grid */
+    .teplo-cta-row {
+      max-width: 1200px; margin: 3rem auto 0;
+      padding: 2rem 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .teplo-cta-row p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--muted-lt);
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .teplo-cta-row .cta {
+      padding: 0.9rem 2.2rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 960px) {
+      .teplo-showcase-head {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .teplo-head-rule { display: none; }
+      .teplo-head-right { text-align: left; max-width: none; }
+      .teplo-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+      .teplo-img { height: 180px; }
+    }
+    @media (max-width: 560px) {
+      .teplo-grid { grid-template-columns: 1fr; }
+      .teplo-img { height: 200px; }
+      .teplo-cta-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ═══ BLUEPRINT TICK RULER (section dividers) ═════════════════════════ */
+    .tick-rule {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 4rem;
+      position: relative;
+      height: 40px;
+      display: flex;
+      align-items: center;
+    }
+    .tick-rule-bar {
+      flex: 1;
+      height: 12px;
+      background-image: repeating-linear-gradient(90deg,
+        rgba(201, 164, 53, 0.28) 0 1px,
+        transparent 1px 16px);
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    }
+    .tick-rule-label {
+      font-family: var(--font-display);
+      font-size: 0.66rem; font-weight: 300;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold); opacity: 0.55;
+      padding: 0 1.2rem;
+      white-space: nowrap;
+    }
+
+    /* ═══ HERO BLUEPRINT TICK OVERLAY (enhancements) ══════════════════════ */
+    .hero-tick-frame {
+      position: absolute;
+      left: 4rem; right: 4rem; bottom: 2.2rem;
+      z-index: 5;
+      display: flex; align-items: center; gap: 1.25rem;
+      pointer-events: none;
+      opacity: 0;
+      animation: up 1s ease 1.2s forwards;
+    }
+    .hero-tick-frame .tf-num {
+      font-family: var(--font-display);
+      font-size: 0.65rem; font-weight: 300;
+      letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.85;
+    }
+    .hero-tick-frame .tf-bar {
+      flex: 1; height: 10px;
+      background-image: repeating-linear-gradient(90deg,
+        rgba(201, 164, 53, 0.22) 0 1px,
+        transparent 1px 18px);
+      mask-image: linear-gradient(90deg, black 0%, black 80%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, black 0%, black 80%, transparent);
+    }
+    .hero-tick-frame .tf-lbl {
+      font-family: var(--font-body);
+      font-size: 0.64rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); opacity: 0.75;
+    }
+    @media (max-width: 960px) {
+      .hero-tick-frame { left: 1.75rem; right: 1.75rem; }
+    }
+    @media (max-width: 768px) {
+      .hero-tick-frame { display: none; }
+    }
+
+    /* Hero diagonal tracer sweep */
+    .hero-tracer {
+      position: absolute; inset: 0;
+      z-index: 4; pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-tracer::before {
+      content: '';
+      position: absolute;
+      top: -20%; bottom: -20%; left: -10%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(201, 164, 53, 0.35), transparent);
+      transform: rotate(18deg);
+      animation: tracer 18s linear infinite;
+    }
+    @keyframes tracer {
+      0%   { transform: translateX(0) rotate(18deg); opacity: 0; }
+      10%  { opacity: 1; }
+      45%  { opacity: 1; }
+      55%  { opacity: 0; }
+      100% { transform: translateX(130vw) rotate(18deg); opacity: 0; }
+    }
+
+    /* ═══ LIGHT THEME OVERRIDES FOR NEW COMPONENTS ════════════════════════ */
+    [data-theme="light"] .teplo-showcase::before {
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(154, 119, 16, 0.09) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(154, 119, 16, 0.05) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(237, 233, 226, 0.7), transparent 30%, transparent 70%, rgba(237, 233, 226, 0.7));
+      border-top: 1px solid rgba(154, 119, 16, 0.18);
+      border-bottom: 1px solid rgba(154, 119, 16, 0.18);
+    }
+    [data-theme="light"] .teplo-num,
+    [data-theme="light"] .teplo-fuel {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(154, 119, 16, 0.32);
+    }
+    [data-theme="light"] .teplo-img img { filter: brightness(0.85) saturate(0.82); }
+    [data-theme="light"] .teplo-card:hover .teplo-img img { filter: brightness(1) saturate(1); }
+    [data-theme="light"] .marquee { background: var(--bg); }
+    [data-theme="light"] .marquee::before { background: linear-gradient(90deg, var(--bg), transparent); }
+    [data-theme="light"] .marquee::after  { background: linear-gradient(270deg, var(--bg), transparent); }
+    [data-theme="light"] .about-pull::before { color: var(--gold); opacity: 0.5; }
+
+    /* ═══ SMALL PHONE ≤ 480px ═══════════════════════════════════════════════ */
+    @media (max-width: 480px) {
+      nav { padding: 0 0.9rem; }
+      .logo-mark { font-size: 2rem; }
+      .nav-r { gap: 0.5rem; }
+      .theme-toggle { padding: 0.25rem 0.5rem; }
+      .theme-toggle-lbl { display: none; }
+
+      #hero { padding: 5rem 1rem 3rem; }
+      .sec  { padding: 3rem 1rem; }
+
+      .prod-grid { grid-template-columns: 1fr; }
+      .prod-feat-img { height: 160px; min-height: 160px; }
+      .prod-feat-body { padding: 1.25rem 1rem; }
+
+      .stat-n { font-size: 2.4rem; }
+      .stat   { padding: 1.5rem 0.75rem; }
+
+      .map-wrap iframe { height: 240px; }
+
+      footer { padding: 1.5rem 1rem; }
+      .teplo-modal-overlay, .g-lb-overlay { padding: 0.75rem; }
+      .g-lb { padding: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div id="progressBar"></div>
+
+<!-- Floating chapter indicator (desktop only) -->
+<!-- chapter indicator removed — was blocking content -->
+
+<!-- ════ NAV ════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#top" class="logo" id="navLogo" aria-label="Наверх">
+    <span class="logo-mark">ИЗ<em>КО</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Каталог</a></li>
+    <li><a href="#about">О компании</a></li>
+    <li><a href="#tech">Проекты</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+      <span class="theme-toggle-icon">&#9728;&#65039;</span>
+      <span class="theme-toggle-lbl">Светлая</span>
+    </button>
+    <a class="nav-ph" href="tel:+78007078114">+7 (800) 707-81-14</a>
+    <a href="#contact" class="cta"><i class="fas fa-phone"></i> Заказать звонок</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="navMobileMenu">
+  <a href="#products">Каталог</a>
+  <a href="#about">О компании</a>
+  <a href="#tech">Проекты</a>
+  <a href="#contact">Контакты</a>
+  <a href="#contact" class="mob-cta">Заказать</a>
+</div>
+
+<!-- ════ HERO ════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-photo" id="heroSlideshow">
+    <img src="/img/hero-slide2.jpg"  alt="" class="hero-slide active" loading="eager" decoding="async"/>
+    <img src="/img/prod-heat.jpg"    alt="" class="hero-slide" loading="lazy"  decoding="async"/>
+    <img src="/img/about-factory.jpg" alt="" class="hero-slide" loading="lazy"  decoding="async"/>
+    <img src="/img/hero-slide3.jpg"  alt="" class="hero-slide" loading="lazy"  decoding="async"/>
+    <img src="/img/hero-bg.jpg"      alt="" class="hero-slide" loading="lazy"  decoding="async"/>
+  </div>
+  <div class="hero-grid"></div>
+  <div class="hero-tracer"></div>
+  <div class="hero-watermark">ИЗКО</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      <span class="hero-eyebrow-text">г. Ижевск · Основан в 2013 году</span>
+    </div>
+    <h1 class="hero-title">
+      Ижевский завод<br>
+      <span class="gilt">коммунального</span><br>
+      оборудования
+    </h1>
+    <p class="hero-tagline">Производство <span class="amp">&amp;</span> Проектирование <span class="amp">&amp;</span> Поставка</p>
+    <p class="hero-desc">
+      Котельное и коммунальное оборудование, металлоконструкции —
+      по типовым и индивидуальным проектам. Швейцарские лазерные комплексы,
+      аттестация НАКС, прямой диалог с инженерами производства.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="cta"><i class="fas fa-phone"></i> Заказать звонок</a>
+    </div>
+  </div>
+
+  <div class="hero-tick-frame">
+    <span class="tf-num">2013 — 2026</span>
+    <span class="tf-bar"></span>
+    <span class="tf-lbl">Воткинское шоссе 284/4 · Удмуртия</span>
+  </div>
+
+  <div class="hero-gallery">
+    <div class="hg-slider-wrap" id="hgSliderWrap"
+         data-slides='[
+           {"src":"/img/prod-heat.jpg","caption":"Котельное оборудование","title":"Котельное оборудование","desc":"Производство блочно-модульных котельных и котлов на твёрдом и жидком топливе"},
+           {"src":"/img/about-factory.jpg","caption":"Производственный цех","title":"Наш завод","desc":"Собственный производственный комплекс с высокотехнологичным оборудованием"},
+           {"src":"/img/hero-slide2.jpg","caption":"Продукция ИЗКО","title":"Котлы КВ-ГМ","desc":"Котлы на газообразном и жидком топливе мощностью до 7,56 МВт"},
+           {"src":"/img/hero-slide3.jpg","caption":"Вихревая установка","title":"Индукционная установка","desc":"Вихревая индукционная установка для теплоснабжения объектов"},
+           {"src":"/img/prod-metal.jpg","caption":"Металлоконструкции","title":"Металлоконструкции","desc":"Лазерный раскрой и сварка конструкций любой сложности по чертежам заказчика"}
+         ]'>
+      <div class="hg-track" id="hgTrack"></div>
+      <button class="hg-nav hg-prev" id="hgPrev" aria-label="Предыдущий"><i class="fas fa-chevron-left"></i></button>
+      <button class="hg-nav hg-next" id="hgNext" aria-label="Следующий"><i class="fas fa-chevron-right"></i></button>
+      <div class="hg-expand-hint"><i class="fas fa-expand-alt"></i> открыть</div>
+    </div>
+    <div class="hg-dots" id="hgDots"></div>
+  </div>
+</section>
+
+<!-- ════ MARQUEE TICKER ════════════════════════════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Котельное оборудование <span class="mq-dot"></span></span>
+    <span class="marquee-item">Блочные котельные <span class="mq-dot"></span></span>
+    <span class="marquee-item">Индукционные установки <span class="mq-dot"></span></span>
+    <span class="marquee-item">Металлоконструкции <span class="mq-dot"></span></span>
+    <span class="marquee-item">Водоотведение <span class="mq-dot"></span></span>
+    <span class="marquee-item">Водоснабжение <span class="mq-dot"></span></span>
+    <span class="marquee-item">Энергосбережение <span class="mq-dot"></span></span>
+    <span class="marquee-item">Благоустройство <span class="mq-dot"></span></span>
+    <!-- duplicate set for seamless loop -->
+    <span class="marquee-item">Котельное оборудование <span class="mq-dot"></span></span>
+    <span class="marquee-item">Блочные котельные <span class="mq-dot"></span></span>
+    <span class="marquee-item">Индукционные установки <span class="mq-dot"></span></span>
+    <span class="marquee-item">Металлоконструкции <span class="mq-dot"></span></span>
+    <span class="marquee-item">Водоотведение <span class="mq-dot"></span></span>
+    <span class="marquee-item">Водоснабжение <span class="mq-dot"></span></span>
+    <span class="marquee-item">Энергосбережение <span class="mq-dot"></span></span>
+    <span class="marquee-item">Благоустройство <span class="mq-dot"></span></span>
+  </div>
+</div>
+
+<!-- ════ STATS ════════════════════════════════════════════ -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat reveal d1">
+      <div class="stat-n"><span class="cnt" data-to="13">0</span></div>
+      <div class="stat-label">Лет на рынке</div>
+    </div>
+    <div class="stat reveal d2">
+      <div class="stat-n"><span class="cnt" data-to="7">0</span></div>
+      <div class="stat-label">Категорий оборудования</div>
+    </div>
+    <div class="stat reveal d3">
+      <div class="stat-n"><span class="cnt" data-to="200">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Выполненных проектов</div>
+    </div>
+    <div class="stat reveal d4">
+      <div class="stat-n" style="font-size:2.2rem; letter-spacing:0.06em; font-style:italic;">НАКС</div>
+      <div class="stat-label">Аттестация сварочного производства</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ PRODUCTS ════════════════════════════════════════ -->
+<section id="products" class="sec">
+  <div class="prod-ghost">КАТАЛОГ</div>
+
+  <div class="chapter reveal">
+
+    <div class="chapter-rule">
+      <div class="chapter-rule-line"></div>
+      <div class="chapter-tag">
+        <span class="diamond"></span>
+        <span class="label">Каталог</span>
+        <span class="diamond"></span>
+      </div>
+      <div class="chapter-rule-line"></div>
+    </div>
+    <h2 class="chapter-title">Направление нашего производства</h2>
+    <p class="chapter-sub">Коммунальное и котельное оборудование — от проекта до поставки, под вашу задачу</p>
+  </div>
+
+  <!-- FEATURED: Теплоснабжение in its own row -->
+  <div class="prod-featured reveal" onclick="document.querySelector('.teplo-showcase').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;">
+    <div class="prod-feat-img">
+      <img src="/img/prod-heat.jpg" alt="Теплоснабжение" loading="lazy">
+    </div>
+    <div class="prod-feat-body">
+      <div class="prod-ic"><i class="fas fa-fire-flame-curved"></i></div>
+      <h3 class="prod-title">Теплоснабжение</h3>
+      <p class="prod-feat-desc">
+        Флагманское направление ИЗКО с 2013 года.
+        Проектируем и изготавливаем котельное оборудование
+        мощностью от 0,1 до 10 МВт — на твёрдом топливе, газе и
+        индукционном нагреве. Девять линеек собственного производства.
+        Поставки по всей России. Монтаж и пусконаладка под ключ.
+      </p>
+      <div class="prod-feat-stats">
+        <div class="prod-feat-stat">
+          <span class="pfs-val">13+</span>
+          <span class="pfs-lbl">лет в отрасли</span>
+        </div>
+        <div class="prod-feat-stat">
+          <span class="pfs-val">9</span>
+          <span class="pfs-lbl">линеек котлов</span>
+        </div>
+        <div class="prod-feat-stat">
+          <span class="pfs-val">10 МВт</span>
+          <span class="pfs-lbl">макс. мощность</span>
+        </div>
+        <div class="prod-feat-stat">
+          <span class="pfs-val">под ключ</span>
+          <span class="pfs-lbl">полный цикл</span>
+        </div>
+      </div>
+      <span class="prod-link" style="margin-top:1.25rem;display:inline-flex;align-items:center;gap:0.5rem;">
+        Смотреть все модели <i class="fas fa-arrow-right"></i>
+      </span>
+    </div>
+  </div>
+
+  <!-- ═══ ТЕПЛОСНАБЖЕНИЕ SHOWCASE — full product line ═══ -->
+  <div class="teplo-showcase">
+    <div class="teplo-showcase-head reveal">
+      <div class="teplo-head-left">
+        <div class="teplo-kicker">
+          <i class="fas fa-fire-flame-curved k-flame"></i>
+          Коллекция · 9 моделей
+        </div>
+        <h3 class="teplo-title">Линейка <em>котельного</em> оборудования</h3>
+      </div>
+      <div class="teplo-head-rule"></div>
+      <div class="teplo-head-right">
+        Девять моделей — от 0,5 до 7,56 МВт. Твёрдое топливо, газ, индукционный нагрев.
+        <span>От эскиза до пусконаладки</span>
+      </div>
+    </div>
+
+    <div class="teplo-grid">
+
+      <div class="teplo-card reveal d1">
+
+        <div class="teplo-fuel" title="Твёрдое топливо"><i class="fas fa-mountain"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/ttkmz.jpg" alt="Котлы на твёрдом топливе с механической загрузкой" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Котлы на тв. топливе<br>с мех. загрузкой</h4>
+          <div class="teplo-raw">Автоматическая подача топлива и золоудаление для объектов ЖКХ</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,4–4,0 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">80–85%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d2">
+
+        <div class="teplo-fuel" title="Газ / жидкое"><i class="fas fa-fire"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/kg2sh-1.jpg" alt="Котлы КВ-ГМ до 7,56 МВт" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Котлы КВ-ГМ<br>до 7,56 МВт</h4>
+          <div class="teplo-raw">Газомазутные котлы для крупных промышленных и муниципальных объектов</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">1,16–7,56 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">91–93%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d3">
+
+        <div class="teplo-fuel" title="Твёрдое топливо"><i class="fas fa-tree"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/dk.jpg" alt="Котлы дымогарные твёрдое топливо" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Котлы дымогарные<br>ручная загрузка</h4>
+          <div class="teplo-raw">Жаротрубные котлы для небольших котельных с прямым доступом оператора</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,1–1,0 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">78–83%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d1">
+
+        <div class="teplo-fuel" title="Газ"><i class="fas fa-fire"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/%D0%94%D1%8B%D0%BC%D0%BE%D0%B3%D0%B0%D1%80%D0%BD_%D0%BA%D0%BE%D1%82%D0%B5%D0%BB-%D0%B3%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B92.jpg" alt="Котлы дымогарные газ 0,5-1,4 МВт" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Котлы дымогарные<br>газовые</h4>
+          <div class="teplo-raw">Компактные газовые котлы для отопления и ГВС, каскадная установка</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,5–1,4 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">90–92%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d2">
+
+        <div class="teplo-fuel" title="Безнакипные"><i class="fas fa-shield-halved"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/ttkrz.jpg" alt="Котлы безнакипные 2-х шатровые" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Котлы безнакипные<br>двухшатровые</h4>
+          <div class="teplo-raw">Двухшатровая топка для работы с водой повышенной жёсткости</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,4–2,0 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">80–84%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d3">
+
+        <div class="teplo-fuel" title="Индукция"><i class="fas fa-bolt"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/Komplekt-virhrevoj-indukcionnoj-ustanovki-1.jpg" alt="Вихревая индукционная установка" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Вихревая индукционная<br>установка</h4>
+          <div class="teplo-raw">Электромагнитный нагрев без контакта с теплоносителем, ресурс 25+ лет</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">25–500 кВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">97–99%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d1">
+
+        <div class="teplo-fuel" title="Блочно-модульная"><i class="fas fa-cube"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/bku.jpg" alt="Блочные котельные установки" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Блочные котельные<br>установки</h4>
+          <div class="teplo-raw">Модульные котельные заводской готовности, монтаж за 2–5 дней</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,1–10 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">Готовн.</span> <span class="teplo-detail-val">Под ключ</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d2">
+
+        <div class="teplo-fuel" title="Твёрдое топливо"><i class="fas fa-tree"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/kotly-dymogarnye.jpg" alt="Котлы дымогарные ручная загрузка" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Котлы дымогарные<br>компактные</h4>
+          <div class="teplo-raw">Уменьшенные габариты при полных мощностных характеристиках</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,1–0,6 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">78–82%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="teplo-card reveal d3">
+
+        <div class="teplo-fuel" title="Механическая загрузка"><i class="fas fa-gears"></i></div>
+        <div class="teplo-img">
+          <img src="/img/products/teplosnabzhenie/kotly-mex.jpg" alt="Котлы с механической загрузкой" loading="lazy">
+        </div>
+        <div class="teplo-body">
+          <h4>Котлы с механической<br>загрузкой</h4>
+          <div class="teplo-raw">Шнековая подача для непрерывной работы без оператора</div>
+          <div class="teplo-details">
+            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,5–5,0 МВт</span></span>
+            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">82–87%</span></span>
+          </div>
+          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="teplo-cta-row reveal">
+      <p>Нужна консультация по подбору мощности, топлива или конфигурации котельной?</p>
+      <a href="#contact" class="cta"><i class="fas fa-phone"></i> Связаться с инженером</a>
+    </div>
+  </div>
+
+  <!-- Other products: 5 cards in 3-col grid (remove Доп. оборудование) -->
+  <div class="prod-grid" style="margin-top:0">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="/img/prod-water.jpg" alt="Водоотведение" loading="lazy" decoding="async"/>
+      </div>
+      <div class="prod-ic"><i class="fas fa-water"></i></div>
+      <h3 class="prod-title">Водоотведение</h3>
+      <ul class="prod-list">
+        <li>Локальные очистные сооружения</li>
+        <li>Системы отведения сточных вод</li>
+        <li>Оборудование для промышленных объектов</li>
+      </ul>
+      <a href="/products/vodootvedenie.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="/img/prod-supply.jpg" alt="Водоснабжение" loading="lazy" decoding="async"/>
+      </div>
+      <div class="prod-ic"><i class="fas fa-faucet-drip"></i></div>
+      <h3 class="prod-title">Водоснабжение</h3>
+      <ul class="prod-list">
+        <li>Установки водоочистки</li>
+        <li>Поворотная водоразборная колонка</li>
+      </ul>
+      <a href="/products/vodosnabzhenie.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="/img/prod-energy.jpg" alt="Энергосбережение" loading="lazy" decoding="async"/>
+      </div>
+      <div class="prod-ic"><i class="fas fa-bolt"></i></div>
+      <h3 class="prod-title">Энергосбережение</h3>
+      <ul class="prod-list">
+        <li>Вводные распределительные устройства</li>
+        <li>Решения по энергоэффективности</li>
+      </ul>
+      <a href="/products/energosberezhenie.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="/img/prod-metal.jpg" alt="Металлоконструкции" loading="lazy" decoding="async"/>
+      </div>
+      <div class="prod-ic"><i class="fas fa-ruler-combined"></i></div>
+      <h3 class="prod-title">Металлоконструкции</h3>
+      <ul class="prod-list">
+        <li>Конструкции любой сложности</li>
+        <li>Лазерный раскрой Bystronic (Швейцария)</li>
+        <li>Сварка Lincoln Electric (США)</li>
+        <li>По чертежам заказчика</li>
+      </ul>
+      <a href="/products/metallokonstrukcii.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="/img/prod-urban.jpg" alt="Благоустройство" loading="lazy" decoding="async"/>
+      </div>
+      <div class="prod-ic"><i class="fas fa-city"></i></div>
+      <h3 class="prod-title">Благоустройство</h3>
+      <ul class="prod-list">
+        <li>Устройство заграждения переезда (УЗП)</li>
+        <li>Резинокордовый настил</li>
+        <li>Покрытие из резиновой крошки</li>
+        <li>Закрытые контейнерные площадки (ЖБ)</li>
+      </ul>
+      <a href="/products/blagoustrojstvo.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ ABOUT ════════════════════════════════════════════ -->
+<section id="about" class="sec">
+  <div class="about-ghost">КОМПАНИЯ</div>
+
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="chapter reveal-l">
+
+        <div class="chapter-rule" style="width:100%">
+          <div class="chapter-rule-line" style="flex:0 0 60px"></div>
+          <div class="chapter-tag">
+            <span class="diamond"></span>
+            <span class="label">О компании</span>
+            <span class="diamond"></span>
+          </div>
+          <div class="chapter-rule-line"></div>
+        </div>
+        <h2 class="chapter-title" style="text-align:left; align-self:flex-start">
+          Производство<br><span style="color:var(--gold)">под ключ</span>
+        </h2>
+      </div>
+      <p class="reveal d1">
+        ИЗКО основан в 2013 году в Ижевске. Начав с котельного оборудования,
+        сегодня мы выпускаем полный спектр коммунального оборудования для
+        предприятий, муниципальных структур и частных заказчиков по всей России.
+      </p>
+      <blockquote class="about-pull reveal d2">
+        Вы можете поговорить напрямую со специалистом, создающим продукцию —
+        наш принцип работы без посредников и лишних согласований.
+        <cite>— Принцип ИЗКО</cite>
+      </blockquote>
+      <p class="reveal d3">
+        Собственный производственный комплекс с высокотехнологичным оборудованием
+        обеспечивает контроль качества и сроков. Заказы выполняются по типовым
+        и индивидуальным проектам, в том числе по чертежам заказчика.
+        Вся продукция сертифицирована и допущена Ростехнадзором.
+      </p>
+      <a href="#contact" class="cta reveal d4" style="margin-top:2rem; display:inline-flex;">
+        Написать нам <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="about-right">
+      <!-- About photo slider — add factory photos here -->
+      <!-- TO ADD YANDEX MAPS PHOTOS:
+           1. Download photos from https://yandex.com/maps/org/142124901915/gallery/
+           2. Save as factory-1.jpg, factory-2.jpg etc.
+           3. Upload to /var/www/test.izko18.ru/img/ via WinSCP
+           4. Add more <div class="about-slide"> blocks below
+      -->
+      <div class="about-photo-slider" id="aboutPhotoSlider">
+        <div class="about-slider-track" id="aboutSlTrack">
+          <div class="about-slide">
+            <img src="/img/about-factory.jpg" alt="Производственный цех ИЗКО" loading="lazy">
+          </div>
+          <div class="about-slide">
+            <img src="/img/hero-slide2.jpg" alt="Котлы ИЗКО" loading="lazy">
+          </div>
+          <div class="about-slide">
+            <img src="/img/hero-slide3.jpg" alt="Индукционная установка" loading="lazy">
+          </div>
+          <div class="about-slide">
+            <img src="/img/prod-heat.jpg" alt="Котельное оборудование" loading="lazy">
+          </div>
+          <!-- PLACEHOLDER 1: замените на фото с Яндекс.Карт (factory-1.jpg) -->
+          <div class="about-slide">
+            <div class="about-ph">
+              <i class="fas fa-camera"></i>
+              <span>Добавьте фото завода<br>из Яндекс.Карт</span>
+            </div>
+          </div>
+          <!-- PLACEHOLDER 2: замените на фото с Яндекс.Карт (factory-2.jpg) -->
+          <div class="about-slide">
+            <div class="about-ph">
+              <i class="fas fa-camera"></i>
+              <span>Добавьте фото завода<br>из Яндекс.Карт</span>
+            </div>
+          </div>
+          <!-- PLACEHOLDER 3: замените на фото с Яндекс.Карт (factory-3.jpg) -->
+          <div class="about-slide">
+            <div class="about-ph">
+              <i class="fas fa-camera"></i>
+              <span>Добавьте фото завода<br>из Яндекс.Карт</span>
+            </div>
+          </div>
+        </div>
+        <button class="about-sl-nav about-sl-prev" id="aboutSlPrev" aria-label="Предыдущее фото"><i class="fas fa-chevron-left"></i></button>
+        <button class="about-sl-nav about-sl-next" id="aboutSlNext" aria-label="Следующее фото"><i class="fas fa-chevron-right"></i></button>
+        <div class="about-sl-dots" id="aboutSlDots"></div>
+      </div>
+      <div class="feat-grid">
+      <div class="feat reveal d1">
+        <div class="feat-ic"><i class="fas fa-award"></i></div>
+        <h4>Аттестация НАКС</h4>
+        <p>Сварочное производство аттестовано НАКС. Право работ на объектах под надзором Ростехнадзора. Весь инженерный состав аттестован.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="feat-ic"><i class="fas fa-drafting-compass"></i></div>
+        <h4>Собственное КБ</h4>
+        <p>В проектно-конструкторском бюро — доктора наук, лауреаты «Почётный строитель Удмуртии», члены НОИЗ и авторы оригинальных разработок.</p>
+      </div>
+      <div class="feat reveal d3">
+        <div class="feat-ic"><i class="fas fa-industry"></i></div>
+        <h4>Полный цикл</h4>
+        <p>Полный производственный цикл на одном предприятии — от проектирования до отгрузки. Чёткий контроль качества и сроков.</p>
+      </div>
+      <div class="feat reveal d4">
+        <div class="feat-ic"><i class="fas fa-certificate"></i></div>
+        <h4>Сертифицировано</h4>
+        <p>Вся продукция имеет необходимые сертификаты, разрешения и соответствует российским и международным стандартам качества.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROJECTS SLIDER ══════════════════════════════════════ -->
+<section id="tech" class="sec">
+
+  <div class="chapter reveal">
+
+    <div class="chapter-rule">
+      <div class="chapter-rule-line"></div>
+      <div class="chapter-tag">
+        <span class="diamond"></span>
+        <span class="label">Наши проекты</span>
+        <span class="diamond"></span>
+      </div>
+      <div class="chapter-rule-line"></div>
+    </div>
+    <h2 class="chapter-title">Реализованные объекты</h2>
+    <p class="chapter-sub">Котельные, системы ЖКХ и металлоконструкции — по всей России</p>
+  </div>
+
+  <!-- Slider -->
+  <div class="proj-slider-outer">
+    <button class="proj-nav-btn proj-prev" id="projPrev" aria-label="Предыдущий">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <div class="proj-slider-viewport">
+      <div class="proj-slider-track" id="projTrack"
+           data-slides='[
+             {"img":"/img/projects/buran-gas-1431.jpg","tag":"Теплоснабжение","title":"БУРАН-БМК-В-1,431-30-Г","desc":"Газовая водогрейная крышная котельная, тепловая мощность 1,431 МВт."},
+             {"img":"/img/projects/buran-coal-12.jpg","tag":"Теплоснабжение","title":"БУРАН-БМК-В-1,2-2-К","desc":"Угольная котельная, мощностью 1,2 МВт с ручной загрузкой топлива."},
+             {"img":"/img/projects/buran-wood-12.jpg","tag":"Теплоснабжение","title":"БУРАН-БМК-1,2-2-КД","desc":"Твердотопливная котельная 1,2 МВт, основное топливо — дрова. Котлы Богатырь с футерованной топкой из шамотного кирпича."},
+             {"img":"/img/prod-metal.jpg","tag":"Металлоконструкции","title":"Несущие конструкции цеха","desc":"Металлоконструкции для промышленного здания. Лазерный раскрой Bystronic, сварка Lincoln Electric. По чертежам заказчика."},
+             {"img":"/img/prod-urban.jpg","tag":"Благоустройство","title":"Контейнерные площадки ТКО","desc":"Закрытые контейнерные площадки из железобетона для сбора твёрдых коммунальных отходов. 24 объекта по Удмуртии."},
+             {"img":"/img/about-factory.jpg","tag":"Производство","title":"Собственный завод ИЗКО","desc":"Производственный комплекс площадью 3000 м² — полный цикл от проектирования КБ до отгрузки готовой продукции."}
+           ]'>
+      </div>
+    </div>
+    <button class="proj-nav-btn proj-next" id="projNext" aria-label="Следующий">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+  <div class="proj-slider-dots" id="projDots"></div>
+
+</section>
+
+<!-- ════ CONTACT ═══════════════════════════════════════════ -->
+<section id="contact" class="sec">
+  <div class="contact-ghost">КОНТАКТЫ</div>
+
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="chapter reveal-l">
+
+        <div class="chapter-rule" style="width:100%">
+          <div class="chapter-rule-line" style="flex:0 0 60px"></div>
+          <div class="chapter-tag">
+            <span class="diamond"></span>
+            <span class="label">Связаться с нами</span>
+            <span class="diamond"></span>
+          </div>
+          <div class="chapter-rule-line"></div>
+        </div>
+        <h2 class="chapter-title" style="text-align:left; align-self:flex-start">
+          Оставьте<br><span style="color:var(--gold)">заявку</span>
+        </h2>
+      </div>
+      <p class="reveal d1">
+        Заполните форму или позвоните нам. Наши специалисты ответят на вопросы
+        по оборудованию, ценам и срокам поставки в кратчайшие сроки.
+        Работаем по всей России.
+      </p>
+      <div class="cinfo">
+        <div class="ci reveal d2">
+          <div class="ci-icon"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <div class="ci-lbl">Адрес</div>
+            <div class="ci-val">г. Ижевск УР, Воткинское шоссе 284/4</div>
+          </div>
+        </div>
+        <div class="ci reveal d3">
+          <div class="ci-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="ci-lbl">Телефон</div>
+            <div class="ci-val">
+              <a href="tel:+78007078114">+7 (800) 707-81-14</a><br>
+              <a href="tel:+73412330069">+7 (3412) 33-00-69</a>
+            </div>
+          </div>
+        </div>
+        <div class="ci reveal d4">
+          <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="ci-lbl">Email</div>
+            <div class="ci-val"><a href="mailto:info@izko18.ru">info@izko18.ru</a></div>
+          </div>
+        </div>
+        <div class="ci reveal d5">
+          <div class="ci-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <div class="ci-lbl">Режим работы</div>
+            <div class="ci-val">Пн–Пт, 9:00–18:00 (МСК)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="form reveal-r" onsubmit="doSubmit(event)">
+      <div class="form-row">
+        <div class="fg">
+          <label>ФИО *</label>
+          <input type="text" placeholder="" required />
+        </div>
+        <div class="fg">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+7 (___) ___-__-__" />
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email *</label>
+        <input type="email" placeholder="email@company.ru" required />
+      </div>
+      <div class="fg">
+        <label>Интересующая продукция</label>
+        <select>
+          <option value="">Выберите категорию...</option>
+          <option>Теплоснабжение (котлы)</option>
+          <option>Водоотведение</option>
+          <option>Водоснабжение</option>
+          <option>Энергосбережение</option>
+          <option>Металлоконструкции</option>
+          <option>Благоустройство</option>
+          <option>Доп. оборудование</option>
+          <option>Несколько категорий</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Сообщение</label>
+        <textarea placeholder="Опишите ваш запрос, требования или вопрос..."></textarea>
+      </div>
+      <button type="submit" class="cta submit-btn">
+        Отправить заявку <i class="fas fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Yandex Map -->
+  <div class="map-wrap">
+    <iframe
+      src="https://yandex.ru/map-widget/v1/?ll=53.34121%2C56.8934&z=16&l=map&pt=53.34121%2C56.8934%2Cpm2rdm"
+      width="100%"
+      height="400"
+      frameborder="0"
+      allowfullscreen
+      loading="lazy"
+      title="ИЗКО на карте"
+    ></iframe>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="ft-logo">ИЗ<em>КО</em></div>
+  <div class="ft-mid">
+    © 2013–2026 ИЗКО · Ижевский завод коммунального оборудования<br>
+    г. Ижевск УР, Воткинское шоссе 284/4
+  </div>
+  <div class="ft-rt">
+    Продукция сертифицирована<br>
+    Сварочное пр-во аттестовано НАКС
+  </div>
+</footer>
+
+<!-- ═══ GLOBAL LIGHTBOX ═══════════════════════════════════ -->
+<div id="gLightbox" class="g-lb" aria-hidden="true">
+  <div class="g-lb-overlay" id="gLbOverlay"></div>
+  <button class="g-lb-arrow g-lb-prev" id="gLbPrev" aria-label="Предыдущий"><i class="fas fa-chevron-left"></i></button>
+  <button class="g-lb-arrow g-lb-next" id="gLbNext" aria-label="Следующий"><i class="fas fa-chevron-right"></i></button>
+  <div class="g-lb-box">
+    <span class="g-lb-counter" id="gLbCounter" style="display:none"></span>
+    <button class="g-lb-close" id="gLbClose" aria-label="Закрыть"><i class="fas fa-times"></i></button>
+    <div class="g-lb-media">
+      <img id="gLbImg" src="" alt="" style="display:none">
+      <div id="gLbPh" class="g-lb-ph" style="display:none">
+        <i class="fas fa-image"></i>
+        <span>Фото будет добавлено</span>
+      </div>
+    </div>
+    <div class="g-lb-info" id="gLbInfo" style="display:none">
+      <span class="proj-tag" id="gLbTag"></span>
+      <h3 id="gLbTitle"></h3>
+      <p id="gLbDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ════ JS ═════════════════════════════════════════════════ -->
+<script>
+  /* ── Nav gilt on scroll ─────────────────────────────── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('gilt', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Fast smooth scroll ─────────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id = a.getAttribute('href').slice(1);
+      var end;
+      if (id === '' || id === 'top') {
+        end = 0;
+      } else {
+        var el = document.getElementById(id);
+        if (!el) return;
+        end = el.getBoundingClientRect().top + window.scrollY - 70;
+      }
+      e.preventDefault();
+      var start = window.scrollY;
+      var dur = 460;
+      var t0 = performance.now();
+      (function step(t) {
+        var p = Math.min((t - t0) / dur, 1);
+        var ease = p < .5 ? 2*p*p : -1+(4-2*p)*p;
+        window.scrollTo(0, start + (end - start) * ease);
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  });
+
+  /* ── Scroll-reveal for product cards ────────────────── */
+  const cardObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.prod-card').forEach(c => cardObs.observe(c));
+
+  /* ── Smooth counter ──────────────────────────────────── */
+  function countUp(el) {
+    const target = parseInt(el.dataset.to, 10);
+    if (isNaN(target)) return;
+    const dur = 1800, t0 = performance.now();
+    const frame = now => {
+      const p = Math.min((now - t0) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(e * target);
+      if (p < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.querySelectorAll('.cnt').forEach(countUp);
+    });
+  }, { threshold: 0.4 }).observe(document.getElementById('stats'));
+
+  /* ── Form submit ─────────────────────────────────────── */
+  function doSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Заявка отправлена!';
+    btn.style.background = '#3D8B5E';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+
+  /* ── Hamburger mobile nav ────────────────────────────── */
+  (function(){
+    var btn  = document.getElementById('navHamburger');
+    var menu = document.getElementById('navMobileMenu');
+    if(!btn||!menu) return;
+    btn.addEventListener('click',function(){
+      btn.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        btn.classList.remove('open');
+        menu.classList.remove('open');
+      });
+    });
+  })();
+
+  /* ── Theme toggle ────────────────────────────────────── */
+  (function(){
+    var btn  = document.getElementById('themeToggle');
+    if(!btn) return;
+    var root = document.documentElement;
+    var KEY  = 'izko-theme';
+    function apply(t){
+      root.setAttribute('data-theme',t);
+      var icon = btn.querySelector('.theme-toggle-icon');
+      var lbl  = btn.querySelector('.theme-toggle-lbl');
+      if(t==='light'){
+        if(icon) icon.textContent = '\u{1F319}';
+        if(lbl)  lbl.textContent  = '\u0422\u0451\u043c\u043d\u0430\u044f';
+      } else {
+        if(icon) icon.textContent = '\u2600\uFE0F';
+        if(lbl)  lbl.textContent  = '\u0421\u0432\u0435\u0442\u043b\u0430\u044f';
+      }
+      try{ localStorage.setItem(KEY,t); }catch(e){}
+    }
+    var saved='dark';
+    try{ saved=localStorage.getItem(KEY)||'dark'; }catch(e){}
+    apply(saved);
+    btn.addEventListener('click',function(){
+      apply((root.getAttribute('data-theme')||'dark')==='dark'?'light':'dark');
+    });
+  })();
+
+  /* ── Hero background slideshow ───────────────────────── */
+  (function(){
+    var slides = document.querySelectorAll('.hero-slide');
+    if(!slides.length) return;
+    var cur = 0;
+    setInterval(function(){
+      slides[cur].classList.remove('active');
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add('active');
+    }, 6000);
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     GLOBAL LIGHTBOX (collection-aware, prev/next, kbd, swipe)
+  ═══════════════════════════════════════════════════════ */
+  var gLb = (function(){
+    var lb = document.getElementById('gLightbox');
+    var img = document.getElementById('gLbImg');
+    var ph  = document.getElementById('gLbPh');
+    var info = document.getElementById('gLbInfo');
+    var tag  = document.getElementById('gLbTag');
+    var ttl  = document.getElementById('gLbTitle');
+    var dsc  = document.getElementById('gLbDesc');
+    var overlay = document.getElementById('gLbOverlay');
+    var closeBtn = document.getElementById('gLbClose');
+    var prevBtn = document.getElementById('gLbPrev');
+    var nextBtn = document.getElementById('gLbNext');
+    var counter = document.getElementById('gLbCounter');
+    var box = lb ? lb.querySelector('.g-lb-box') : null;
+
+    var collection = [];
+    var cur = 0;
+
+    function render(){
+      if(!collection.length) return;
+      var data = collection[cur];
+      if(data.src || data.img){
+        img.src = data.src || data.img;
+        img.style.display = '';
+        ph.style.display = 'none';
+      } else {
+        img.src = '';
+        img.style.display = 'none';
+        ph.style.display = '';
+      }
+      if(data.title || data.desc || data.tag){
+        tag.textContent  = data.tag  || '';
+        ttl.textContent  = data.title || '';
+        dsc.textContent  = data.desc  || '';
+        info.style.display = '';
+      } else {
+        info.style.display = 'none';
+      }
+      var multi = collection.length > 1;
+      prevBtn.classList.toggle('show', multi);
+      nextBtn.classList.toggle('show', multi);
+      if(multi){
+        counter.style.display = '';
+        counter.textContent = String(cur+1) + ' / ' + String(collection.length);
+      } else {
+        counter.style.display = 'none';
+      }
+      if(box) box.scrollTop = 0;
+    }
+
+    function open(data){
+      // Accept either single object or {items:[...], index:N}
+      if(data && Array.isArray(data.items)){
+        collection = data.items;
+        cur = Math.max(0, Math.min(data.index||0, collection.length-1));
+      } else {
+        collection = [data];
+        cur = 0;
+      }
+      render();
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function close(){
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      img.src = '';
+      collection = [];
+    }
+    function step(delta){
+      if(collection.length < 2) return;
+      cur = (cur + delta + collection.length) % collection.length;
+      render();
+    }
+
+    if(overlay) overlay.addEventListener('click', close);
+    if(closeBtn) closeBtn.addEventListener('click', function(e){ e.stopPropagation(); close(); });
+    if(prevBtn) prevBtn.addEventListener('click', function(e){ e.stopPropagation(); step(-1); });
+    if(nextBtn) nextBtn.addEventListener('click', function(e){ e.stopPropagation(); step(+1); });
+    document.addEventListener('keydown', function(e){
+      if(!lb.classList.contains('open')) return;
+      if(e.key==='Escape') close();
+      else if(e.key==='ArrowLeft')  step(-1);
+      else if(e.key==='ArrowRight') step(+1);
+    });
+    // swipe on the media box
+    if(box){
+      var sx = 0, sy = 0;
+      box.addEventListener('touchstart', function(e){
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, {passive:true});
+      box.addEventListener('touchend', function(e){
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? +1 : -1);
+      });
+    }
+    return { open: open, close: close };
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     HERO GALLERY SLIDER
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var wrap = document.getElementById('hgSliderWrap');
+    if(!wrap) return;
+    var slidesData = JSON.parse(wrap.dataset.slides || '[]');
+    var track = document.getElementById('hgTrack');
+    var dotsWrap = document.getElementById('hgDots');
+    var prev = document.getElementById('hgPrev');
+    var next = document.getElementById('hgNext');
+    var cur = 0;
+    var autoTimer;
+
+    // Build slides
+    slidesData.forEach(function(s, i){
+      var div = document.createElement('div');
+      div.className = 'hg-slide' + (i===0?' hg-cur':'');
+      var img = document.createElement('img');
+      img.src = s.src; img.alt = s.caption || '';
+      img.loading = i===0?'eager':'lazy';
+      div.appendChild(img);
+      if(s.caption){
+        var cap = document.createElement('div');
+        cap.className = 'hg-caption';
+        cap.textContent = s.caption;
+        div.appendChild(cap);
+      }
+      track.appendChild(div);
+
+      var dot = document.createElement('div');
+      dot.className = 'hg-dot' + (i===0?' active':'');
+      dot.addEventListener('click', function(){ goTo(i); resetAuto(); });
+      dotsWrap.appendChild(dot);
+    });
+
+    function goTo(n){
+      var slides = track.querySelectorAll('.hg-slide');
+      slides[cur].classList.remove('hg-cur');
+      cur = (n + slidesData.length) % slidesData.length;
+      slides[cur].classList.add('hg-cur');
+      track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+      dotsWrap.querySelectorAll('.hg-dot').forEach(function(d,i){
+        d.classList.toggle('active', i===cur);
+      });
+    }
+
+    function resetAuto(){
+      clearInterval(autoTimer);
+      autoTimer = setInterval(function(){ goTo(cur+1); }, 5000);
+    }
+
+    if(prev) prev.addEventListener('click', function(){ goTo(cur-1); resetAuto(); });
+    if(next) next.addEventListener('click', function(){ goTo(cur+1); resetAuto(); });
+    wrap.addEventListener('click', function(){
+      var items = slidesData.map(function(s){
+        return { src: s.src, title: s.title||'', desc: s.desc||'', tag: s.caption||'' };
+      });
+      gLb.open({ items: items, index: cur });
+    });
+
+    resetAuto();
+    wrap.addEventListener('mouseenter', function(){ clearInterval(autoTimer); });
+    wrap.addEventListener('mouseleave', resetAuto);
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     PROJECTS SLIDER
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var trackEl = document.getElementById('projTrack');
+    if(!trackEl) return;
+    var slidesData = JSON.parse(trackEl.dataset.slides || '[]');
+    var dotsWrap = document.getElementById('projDots');
+    var prev = document.getElementById('projPrev');
+    var next = document.getElementById('projNext');
+    var cur = 0;
+
+    slidesData.forEach(function(s, i){
+      var slide = document.createElement('div');
+      slide.className = 'proj-slide';
+
+      var imgWrap = document.createElement('div');
+      imgWrap.className = 'proj-slide-img';
+      if(s.img){
+        var img = document.createElement('img');
+        img.src = s.img; img.alt = s.title || ''; img.loading = 'lazy';
+        imgWrap.appendChild(img);
+      } else {
+        var ph = document.createElement('div');
+        ph.className = 'proj-placeholder';
+        ph.innerHTML = '<i class="fas fa-image"></i><span>Добавьте фото проекта</span>';
+        imgWrap.appendChild(ph);
+      }
+      slide.appendChild(imgWrap);
+
+      var body = document.createElement('div');
+      body.className = 'proj-slide-body';
+      body.innerHTML = '<span class="proj-tag">' + (s.tag||'') + '</span>' +
+        '<h3>' + (s.title||'') + '</h3>' +
+        '<p>' + (s.desc||'') + '</p>' +
+        '<button class="proj-expand-btn">Подробнее <i class="fas fa-expand-alt"></i></button>';
+      slide.appendChild(body);
+
+      slide.addEventListener('click', function(){
+        var items = slidesData.map(function(x){
+          return { src: x.img||null, title: x.title||'', desc: x.desc||'', tag: x.tag||'' };
+        });
+        gLb.open({ items: items, index: i });
+      });
+
+      trackEl.appendChild(slide);
+
+      var dot = document.createElement('div');
+      dot.className = 'proj-dot' + (i===0?' active':'');
+      dot.addEventListener('click', function(){ goTo(i); });
+      dotsWrap.appendChild(dot);
+    });
+
+    function goTo(n){
+      cur = (n + slidesData.length) % slidesData.length;
+      trackEl.style.transform = 'translateX(-' + (cur * 100) + '%)';
+      dotsWrap.querySelectorAll('.proj-dot').forEach(function(d,i){
+        d.classList.toggle('active', i===cur);
+      });
+    }
+
+    if(prev) prev.addEventListener('click', function(){ goTo(cur-1); });
+    if(next) next.addEventListener('click', function(){ goTo(cur+1); });
+
+    // Touch/swipe support
+    var startX = 0;
+    trackEl.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+    trackEl.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - startX;
+      if(Math.abs(dx) > 50) goTo(dx < 0 ? cur+1 : cur-1);
+    });
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     SCROLL PROGRESS BAR
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var bar = document.getElementById('progressBar');
+    if(!bar) return;
+    var ticking = false;
+    function update(){
+      var h = document.documentElement;
+      var total = (h.scrollHeight - h.clientHeight) || 1;
+      var pct = (h.scrollTop / total) * 100;
+      bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     UNIVERSAL SCROLL REVEAL (for .reveal, .reveal-l, .reveal-r)
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var items = document.querySelectorAll('.reveal, .reveal-l, .reveal-r');
+    if(!items.length || !('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     ACTIVE NAV + CHAPTER INDICATOR
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var sections = ['products','about','tech','contact']
+      .map(function(id){ return document.getElementById(id); })
+      .filter(Boolean);
+    var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    var ciBox = document.getElementById('chapterIndicator');
+    var ciItems = ciBox ? ciBox.querySelectorAll('.ci-item') : [];
+    if(!sections.length) return;
+
+    function setActive(id){
+      navLinks.forEach(function(a){
+        a.classList.toggle('nav-active', a.getAttribute('href') === '#' + id);
+      });
+      ciItems.forEach(function(a){
+        a.classList.toggle('ci-active', a.getAttribute('href') === '#' + id);
+      });
+    }
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) setActive(e.target.id);
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ io.observe(s); });
+
+    // Show chapter indicator once user scrolls past hero
+    var hero = document.getElementById('hero');
+    function toggleCi(){
+      if(!ciBox) return;
+      var shouldShow = window.scrollY > (hero ? hero.offsetHeight * 0.6 : 300);
+      ciBox.classList.toggle('visible', shouldShow);
+    }
+    toggleCi();
+    window.addEventListener('scroll', toggleCi, { passive: true });
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     HERO MOUSE PARALLAX (desktop only)
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    if(window.matchMedia('(pointer: coarse)').matches) return;
+    var hero = document.getElementById('hero');
+    var photo = document.getElementById('heroSlideshow');
+    var watermark = document.querySelector('.hero-watermark');
+    if(!hero || !photo) return;
+    var raf = null, tx = 0, ty = 0;
+    function apply(){
+      photo.style.transform = 'scale(1.06) translate(' + tx + 'px,' + ty + 'px)';
+      if(watermark) watermark.style.transform = 'translateY(-52%) translateX(' + (tx * -1.8) + 'px)';
+      raf = null;
+    }
+    hero.addEventListener('mousemove', function(e){
+      var r = hero.getBoundingClientRect();
+      var mx = ((e.clientX - r.left) / r.width - 0.5);
+      var my = ((e.clientY - r.top) / r.height - 0.5);
+      tx = mx * -14;
+      ty = my * -10;
+      if(!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+    hero.addEventListener('mouseleave', function(){
+      photo.style.transition = 'transform 1.1s cubic-bezier(0.22,1,0.36,1)';
+      if(watermark) watermark.style.transition = 'transform 1.1s cubic-bezier(0.22,1,0.36,1)';
+      tx = 0; ty = 0; apply();
+      setTimeout(function(){
+        photo.style.transition = '';
+        if(watermark) watermark.style.transition = '';
+      }, 1200);
+    });
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     3D TILT on Теплоснабжение cards (desktop only, restrained)
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    if(window.matchMedia('(pointer: coarse)').matches) return;
+    var cards = document.querySelectorAll('.teplo-card');
+    cards.forEach(function(card){
+      var raf = null, rx = 0, ry = 0;
+      function render(){
+        card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
+        raf = null;
+      }
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        ry = x * 6;
+        rx = y * -5;
+        if(!raf) raf = requestAnimationFrame(render);
+      });
+      card.addEventListener('mouseleave', function(){
+        card.style.transition = 'transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+        rx = 0; ry = 0;
+        card.style.transform = '';
+        setTimeout(function(){ card.style.transition = ''; }, 650);
+      });
+    });
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     ABOUT PHOTO SLIDER
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var track = document.getElementById('aboutSlTrack');
+    if(!track) return;
+    var slides = track.querySelectorAll('.about-slide');
+    var total = slides.length;
+    var dotsWrap = document.getElementById('aboutSlDots');
+    var prev = document.getElementById('aboutSlPrev');
+    var next = document.getElementById('aboutSlNext');
+    var cur = 0;
+
+    // Build dots
+    for(var i=0; i<total; i++){
+      var d = document.createElement('div');
+      d.className = 'about-sl-dot' + (i===0?' active':'');
+      (function(idx){ d.addEventListener('click', function(){ goTo(idx); }); })(i);
+      dotsWrap.appendChild(d);
+    }
+
+    function goTo(n){
+      cur = (n + total) % total;
+      track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+      dotsWrap.querySelectorAll('.about-sl-dot').forEach(function(d,i){
+        d.classList.toggle('active', i===cur);
+      });
+    }
+
+    if(prev) prev.addEventListener('click', function(){ goTo(cur-1); });
+    if(next) next.addEventListener('click', function(){ goTo(cur+1); });
+
+    // Auto-advance every 7 seconds
+    var auto = setInterval(function(){ goTo(cur+1); }, 7000);
+    var sliderEl = document.getElementById('aboutPhotoSlider');
+    if(sliderEl){
+      sliderEl.addEventListener('mouseenter', function(){ clearInterval(auto); });
+      sliderEl.addEventListener('mouseleave', function(){
+        auto = setInterval(function(){ goTo(cur+1); }, 7000);
+      });
+    }
+
+    // Touch swipe
+    var startX = 0;
+    track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+    track.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - startX;
+      if(Math.abs(dx) > 40) goTo(dx < 0 ? cur+1 : cur-1);
+    });
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     TEPLO PRODUCT MODAL — click card → full detail popup
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var teploData = [
+      {
+        title: 'Котлы на твёрдом топливе с механической загрузкой',
+        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-mountain',
+        img: '/img/products/teplosnabzhenie/ttkmz.jpg',
+        desc: 'Водогрейные котлы с механизированной подачей топлива для объектов ЖКХ и промышленных предприятий. Автоматическая система подачи и золоудаления снижает трудозатраты на обслуживание и обеспечивает стабильное горение.',
+        specs: [
+          ['Топливо', 'Уголь, торф, пеллеты'],
+          ['Мощность', '0,4 — 4,0 МВт'],
+          ['КПД', '80 — 85%'],
+          ['Загрузка', 'Механическая (автомат.)'],
+          ['Давление', 'до 0,6 МПа'],
+          ['Применение', 'ЖКХ, промышленность']
+        ]
+      },
+      {
+        title: 'Котлы КВ-ГМ газовые до 7,56 МВт',
+        fuel: 'Газ / жидкое топливо', fuelIcon: 'fas fa-fire',
+        img: '/img/products/teplosnabzhenie/kg2sh-1.jpg',
+        desc: 'Водогрейные газомазутные котлы серии КВ-ГМ для крупных промышленных и муниципальных объектов. Двухходовая конструкция обеспечивает эффективный теплосъём. Работают на природном газе или дизельном топливе.',
+        specs: [
+          ['Топливо', 'Газ / дизель'],
+          ['Мощность', '1,16 — 7,56 МВт'],
+          ['КПД', '91 — 93%'],
+          ['Температура', 'до 150 °C'],
+          ['Давление', 'до 1,0 МПа'],
+          ['Применение', 'Котельные, ТЭЦ']
+        ]
+      },
+      {
+        title: 'Котлы дымогарные — ручная загрузка',
+        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-tree',
+        img: '/img/products/teplosnabzhenie/dk.jpg',
+        desc: 'Дымогарные жаротрубные котлы на твёрдом топливе с ручной загрузкой. Простая и надёжная конструкция для небольших котельных с прямым доступом оператора к топочной камере.',
+        specs: [
+          ['Топливо', 'Дрова, уголь, брикеты'],
+          ['Мощность', '0,1 — 1,0 МВт'],
+          ['КПД', '78 — 83%'],
+          ['Загрузка', 'Ручная'],
+          ['Конструкция', 'Жаротрубная'],
+          ['Применение', 'Малые котельные']
+        ]
+      },
+      {
+        title: 'Котлы дымогарные газовые',
+        fuel: 'Газ', fuelIcon: 'fas fa-fire',
+        img: '/img/products/teplosnabzhenie/' + encodeURIComponent('Дымогарн_котел-газовый2.jpg'),
+        desc: 'Газовые дымогарные котлы средней мощности для отопления и горячего водоснабжения. Компактное исполнение, возможность каскадной установки. Подходят для встраивания в существующие котельные.',
+        specs: [
+          ['Топливо', 'Природный газ'],
+          ['Мощность', '0,5 — 1,4 МВт'],
+          ['КПД', '90 — 92%'],
+          ['Температура', 'до 115 °C'],
+          ['Конструкция', 'Дымогарная'],
+          ['Применение', 'ЖКХ, коммерческие']
+        ]
+      },
+      {
+        title: 'Котлы безнакипные двухшатровые',
+        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-shield-halved',
+        img: '/img/products/teplosnabzhenie/ttkrz.jpg',
+        desc: 'Безнакипные котлы с двухшатровой конструкцией топки. Специальная конфигурация водяных контуров предотвращает образование накипи, что критично при работе с водой повышенной жёсткости.',
+        specs: [
+          ['Топливо', 'Уголь, торф'],
+          ['Мощность', '0,4 — 2,0 МВт'],
+          ['КПД', '80 — 84%'],
+          ['Особенность', 'Безнакипная схема'],
+          ['Конструкция', 'Двухшатровая'],
+          ['Применение', 'Районы с жёсткой водой']
+        ]
+      },
+      {
+        title: 'Вихревая индукционная установка',
+        fuel: 'Электричество (индукция)', fuelIcon: 'fas fa-bolt',
+        img: '/img/products/teplosnabzhenie/Komplekt-virhrevoj-indukcionnoj-ustanovki-1.jpg',
+        desc: 'Индукционная нагревательная установка вихревого типа. Электромагнитный нагрев без контакта с теплоносителем — минимум обслуживания, отсутствие продуктов сгорания, моментальный выход на режим.',
+        specs: [
+          ['Энергия', 'Электричество'],
+          ['Мощность', '25 — 500 кВт'],
+          ['КПД', '97 — 99%'],
+          ['Ресурс', '25+ лет (нет износа)'],
+          ['Нагрев', 'Вихревой индукционный'],
+          ['Применение', 'ЖКХ, промышленность']
+        ]
+      },
+      {
+        title: 'Блочные котельные установки',
+        fuel: 'Под ключ', fuelIcon: 'fas fa-cube',
+        img: '/img/products/teplosnabzhenie/bku.jpg',
+        desc: 'Блочно-модульные котельные заводской готовности. Поставляются полностью укомплектованными — котёл, автоматика, насосы, дымоход, обвязка. Монтаж на объекте за 2–5 дней.',
+        specs: [
+          ['Топливо', 'Газ / дизель / твёрдое'],
+          ['Мощность', '0,1 — 10,0 МВт'],
+          ['Комплектация', 'Под ключ'],
+          ['Монтаж', '2 — 5 дней'],
+          ['Исполнение', 'Контейнерное'],
+          ['Применение', 'Любые объекты']
+        ]
+      },
+      {
+        title: 'Котлы дымогарные компактные',
+        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-tree',
+        img: '/img/products/teplosnabzhenie/kotly-dymogarnye.jpg',
+        desc: 'Компактные дымогарные котлы для стеснённых условий установки. Уменьшенные габариты при сохранении мощностных характеристик. Удобная ручная загрузка топлива.',
+        specs: [
+          ['Топливо', 'Дрова, уголь'],
+          ['Мощность', '0,1 — 0,6 МВт'],
+          ['КПД', '78 — 82%'],
+          ['Загрузка', 'Ручная'],
+          ['Габариты', 'Компактные'],
+          ['Применение', 'Малые помещения']
+        ]
+      },
+      {
+        title: 'Котлы с механической загрузкой',
+        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-gears',
+        img: '/img/products/teplosnabzhenie/kotly-mex.jpg',
+        desc: 'Промышленные котлы с механизированной системой топливоподачи. Шнековая или транспортёрная подача обеспечивает непрерывную работу без постоянного присутствия оператора.',
+        specs: [
+          ['Топливо', 'Уголь, щепа, пеллеты'],
+          ['Мощность', '0,5 — 5,0 МВт'],
+          ['КПД', '82 — 87%'],
+          ['Загрузка', 'Шнековая / транспортёр'],
+          ['Автоматика', 'Полная'],
+          ['Применение', 'Промышленность, ЖКХ']
+        ]
+      }
+    ];
+
+    // Build modal overlay
+    var overlay = document.createElement('div');
+    overlay.className = 'teplo-modal-overlay';
+    overlay.innerHTML = '<div class="teplo-modal">' +
+      '<button class="teplo-modal-close"><i class="fas fa-times"></i></button>' +
+      '<img class="teplo-modal-img" src="" alt="">' +
+      '<div class="teplo-modal-content">' +
+        '<h3 class="teplo-modal-title"></h3>' +
+        '<div class="teplo-modal-fuel-badge"><i></i> <span></span></div>' +
+        '<div class="teplo-modal-sections">' +
+          '<div class="teplo-modal-section">' +
+            '<div class="teplo-modal-section-label">Описание</div>' +
+            '<p class="teplo-modal-desc"></p>' +
+          '</div>' +
+          '<div class="teplo-modal-section">' +
+            '<div class="teplo-modal-section-label">Характеристики</div>' +
+            '<div class="teplo-modal-specs"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="teplo-modal-cta">' +
+          '<a href="#contact" class="cta" onclick="document.querySelector(\'.teplo-modal-overlay\').classList.remove(\'open\');document.body.style.overflow=\'\';"><i class="fas fa-phone"></i> Запросить расчёт</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+    document.body.appendChild(overlay);
+
+    var modal = overlay.querySelector('.teplo-modal');
+    overlay.addEventListener('click', function(e){ if(e.target === overlay) closeTeploModal(); });
+    overlay.querySelector('.teplo-modal-close').addEventListener('click', closeTeploModal);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeTeploModal(); });
+
+    function closeTeploModal(){
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openTeploModal(idx){
+      var d = teploData[idx];
+      if(!d) return;
+      modal.querySelector('.teplo-modal-img').src = d.img;
+      modal.querySelector('.teplo-modal-img').alt = d.title;
+      modal.querySelector('.teplo-modal-title').textContent = d.title;
+      modal.querySelector('.teplo-modal-fuel-badge i').className = d.fuelIcon;
+      modal.querySelector('.teplo-modal-fuel-badge span').textContent = d.fuel;
+      modal.querySelector('.teplo-modal-desc').textContent = d.desc;
+      var specsEl = modal.querySelector('.teplo-modal-specs');
+      specsEl.innerHTML = d.specs.map(function(s){
+        return '<div class="teplo-spec-item">' +
+          '<div class="teplo-spec-label">' + s[0] + '</div>' +
+          '<div class="teplo-spec-value">' + s[1] + '</div>' +
+        '</div>';
+      }).join('');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Attach click handlers to teplo cards (prevent default link navigation)
+    var cards = document.querySelectorAll('.teplo-card');
+    cards.forEach(function(card, i){
+      card.addEventListener('click', function(e){
+        e.preventDefault();
+        openTeploModal(i);
+      });
+    });
+  })();
+
+  /* ═══════════════════════════════════════════════════════
+     PROD CARD MODAL — click any catalog card → detail popup
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    var prodData = [
+      {
+        title: 'Водоотведение',
+        badge: 'Коммунальная инфраструктура', badgeIcon: 'fas fa-water',
+        img: '/img/prod-water.jpg',
+        desc: 'Локальные очистные сооружения и системы отведения сточных вод для промышленных и коммунальных объектов. Полный цикл: проектирование, производство, поставка и монтаж под ключ. Соответствуют требованиям природоохранного законодательства РФ.',
+        specs: [
+          ['Оборудование', 'Локальные очистные сооружения'],
+          ['Производительность', 'По проекту заказчика'],
+          ['Тип сточных вод', 'Промышленные, бытовые'],
+          ['Материалы', 'Нержавеющая сталь, HDPE'],
+          ['Монтаж', 'Под ключ'],
+          ['Применение', 'ЖКХ, промышленность']
+        ]
+      },
+      {
+        title: 'Водоснабжение',
+        badge: 'Водоподготовка', badgeIcon: 'fas fa-faucet-drip',
+        img: '/img/prod-supply.jpg',
+        desc: 'Установки водоочистки и водоразборные колонки для коммунальных объектов. Надёжное водоснабжение в любых климатических условиях. Поворотные водоразборные колонки собственного производства из морозостойких материалов.',
+        specs: [
+          ['Оборудование', 'Установки водоочистки, колонки'],
+          ['Колонки', 'Поворотные, антивандальные'],
+          ['Температура', 'до -50 °C'],
+          ['Производительность', 'По проекту'],
+          ['Монтаж', 'Под ключ'],
+          ['Применение', 'ЖКХ, дачные посёлки, промзоны']
+        ]
+      },
+      {
+        title: 'Энергосбережение',
+        badge: 'Электрооборудование', badgeIcon: 'fas fa-bolt',
+        img: '/img/prod-energy.jpg',
+        desc: 'Вводные распределительные устройства (ВРУ) и комплексные решения по энергоэффективности. Снижение потерь в электросетях, автоматизация учёта потребления. Разработка и поставка для промышленных предприятий и объектов ЖКХ.',
+        specs: [
+          ['Оборудование', 'ВРУ, щиты учёта'],
+          ['Напряжение', '0,4 — 10 кВ'],
+          ['Исполнение', 'Напольное, навесное'],
+          ['Степень защиты', 'IP31 — IP54'],
+          ['Монтаж', 'Собственными бригадами'],
+          ['Применение', 'Промышленность, ЖКХ']
+        ]
+      },
+      {
+        title: 'Металлоконструкции',
+        badge: 'Собственное производство', badgeIcon: 'fas fa-ruler-combined',
+        img: '/img/prod-metal.jpg',
+        desc: 'Металлоконструкции любой сложности по чертежам заказчика. Собственный участок лазерного раскроя Bystronic (Швейцария) и сварки Lincoln Electric (США). Точность изготовления ±0,1 мм. Серийное и единичное производство.',
+        specs: [
+          ['Производство', 'Собственный завод, Ижевск'],
+          ['Раскрой', 'Лазерный — Bystronic (Швейцария)'],
+          ['Сварка', 'Lincoln Electric (США)'],
+          ['Точность', '±0,1 мм'],
+          ['Сталь', 'Ст3, 09Г2С, нержавейка'],
+          ['Применение', 'Любые отрасли']
+        ]
+      },
+      {
+        title: 'Благоустройство',
+        badge: 'Городская среда', badgeIcon: 'fas fa-city',
+        img: '/img/prod-urban.jpg',
+        desc: 'Оборудование для городского благоустройства: заграждения железнодорожных переездов (УЗП), резинокордовый настил, покрытие из резиновой крошки для детских и спортивных площадок, закрытые контейнерные площадки из железобетона.',
+        specs: [
+          ['УЗП', 'Заграждения переездов (ЖД)'],
+          ['Настил', 'Резинокордовый'],
+          ['Покрытие', 'Из резиновой крошки'],
+          ['Площадки', 'Закрытые ЖБ контейнерные'],
+          ['Нагрузка', 'По ГОСТ'],
+          ['Применение', 'Города, посёлки, предприятия']
+        ]
+      }
+    ];
+
+    var overlay = document.createElement('div');
+    overlay.id = 'prod-modal-overlay';
+    overlay.className = 'teplo-modal-overlay';
+    overlay.innerHTML = '<div class="teplo-modal">' +
+      '<button class="teplo-modal-close"><i class="fas fa-times"></i></button>' +
+      '<img class="teplo-modal-img" src="" alt="">' +
+      '<div class="teplo-modal-content">' +
+        '<h3 class="teplo-modal-title"></h3>' +
+        '<div class="teplo-modal-fuel-badge"><i></i> <span></span></div>' +
+        '<div class="teplo-modal-sections">' +
+          '<div class="teplo-modal-section">' +
+            '<div class="teplo-modal-section-label">Описание</div>' +
+            '<p class="teplo-modal-desc"></p>' +
+          '</div>' +
+          '<div class="teplo-modal-section">' +
+            '<div class="teplo-modal-section-label">Характеристики</div>' +
+            '<div class="teplo-modal-specs"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="teplo-modal-cta">' +
+          '<a href="#contact" class="cta" onclick="closeProdModal();"><i class="fas fa-phone"></i> Запросить расчёт</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+    document.body.appendChild(overlay);
+
+    var modal = overlay.querySelector('.teplo-modal');
+    overlay.addEventListener('click', function(e){ if(e.target === overlay) closeProdModal(); });
+    overlay.querySelector('.teplo-modal-close').addEventListener('click', closeProdModal);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeProdModal(); });
+
+    function closeProdModal(){
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    window.closeProdModal = closeProdModal;
+
+    function openProdModal(idx){
+      var d = prodData[idx];
+      if(!d) return;
+      modal.querySelector('.teplo-modal-img').src = d.img;
+      modal.querySelector('.teplo-modal-img').alt = d.title;
+      modal.querySelector('.teplo-modal-title').textContent = d.title;
+      modal.querySelector('.teplo-modal-fuel-badge i').className = d.badgeIcon;
+      modal.querySelector('.teplo-modal-fuel-badge span').textContent = d.badge;
+      modal.querySelector('.teplo-modal-desc').textContent = d.desc;
+      var specsEl = modal.querySelector('.teplo-modal-specs');
+      specsEl.innerHTML = d.specs.map(function(s){
+        return '<div class="teplo-spec-item">' +
+          '<div class="teplo-spec-label">' + s[0] + '</div>' +
+          '<div class="teplo-spec-value">' + s[1] + '</div>' +
+        '</div>';
+      }).join('');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    var cards = document.querySelectorAll('.prod-card');
+    cards.forEach(function(card, i){
+      card.addEventListener('click', function(e){
+        e.preventDefault();
+        openProdModal(i);
+      });
+    });
+  })();
+
+</script>
+</body>
+</html>

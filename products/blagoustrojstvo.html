@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ИЗКО — Благоустройство. Оборудование для городской инфраструктуры. Ижевский завод коммунального оборудования." />
+  <title>Благоустройство — ИЗКО</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0B0D12;
+      --bg2:      #0F1219;
+      --card:     #131621;
+      --card-h:   #1B2030;
+      --gold:     #C9A435;
+      --gold-lt:  #E8C45A;
+      --gold-dim: rgba(201, 164, 53, 0.12);
+      --gold-glow:rgba(201, 164, 53, 0.18);
+      --steel:    #6080A8;
+      --text:     #ECF0FF;
+      --muted:    #6A7A9A;
+      --muted-lt: #9AAAC8;
+      --border:   rgba(255, 255, 255, 0.07);
+      --border-g: rgba(201, 164, 53, 0.22);
+    }
+
+    body {
+      font-family: 'PT Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-g); border-radius: 10px; }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4rem; height: 66px;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid var(--border-g);
+    }
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem; letter-spacing: 0.12em; color: var(--text);
+    }
+    .logo em { font-style: normal; color: var(--gold); }
+    .nav-links { display: flex; gap: 3rem; list-style: none; }
+    .nav-links a {
+      font-family: 'PT Sans', sans-serif;
+      font-size: 0.82rem; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-r { display: flex; align-items: center; gap: 1.75rem; }
+    .nav-ph { font-family: 'PT Sans', sans-serif; font-size: 0.9rem; color: var(--muted-lt); }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'PT Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 0.55rem 1.6rem;
+      background: var(--gold); color: #0B0D12;
+      border: none; border-radius: 40px;
+      cursor: pointer; transition: all 0.3s ease;
+    }
+    .cta:hover {
+      background: var(--gold-lt);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(201, 164, 53, 0.35);
+    }
+
+    /* ─── PAGE HEADER ─── */
+    .pg-header {
+      padding: 8rem 6rem 4rem;
+      background: linear-gradient(180deg, rgba(201,164,53,0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .pg-breadcrumb {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; letter-spacing: 0.06em;
+      color: var(--muted); text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .pg-breadcrumb a { color: var(--gold); transition: color 0.2s; }
+    .pg-breadcrumb a:hover { color: var(--gold-lt); }
+    .pg-breadcrumb span { opacity: 0.4; }
+    .pg-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px;
+      background: var(--gold-dim); border: 1px solid var(--border-g);
+      border-radius: 14px; margin-bottom: 1.2rem;
+      color: var(--gold); font-size: 1.4rem;
+    }
+    .pg-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 600; letter-spacing: 0.04em;
+      line-height: 1.1; margin-bottom: 0.8rem;
+    }
+    .pg-subtitle {
+      font-size: 1.05rem; color: var(--muted-lt);
+      max-width: 560px;
+    }
+
+    /* ─── PRODUCTS GRID ─── */
+    .pd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2px;
+      padding: 2px;
+      background: var(--border);
+    }
+
+    .pd-card {
+      background: var(--card);
+      display: flex; flex-direction: column;
+      transition: background 0.25s ease;
+      overflow: hidden;
+    }
+    .pd-card:hover { background: var(--card-h); }
+
+    .pd-img {
+      width: 100%; aspect-ratio: 4/3;
+      overflow: hidden; position: relative;
+      background: #0d101a;
+    }
+    .pd-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform 0.5s ease;
+    }
+    .pd-card:hover .pd-img img { transform: scale(1.04); }
+
+    .no-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); opacity: 0.3; font-size: 3rem;
+    }
+
+    .pd-body {
+      padding: 1.8rem 2rem 2rem;
+      display: flex; flex-direction: column;
+      flex: 1;
+    }
+    .pd-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem; font-weight: 500;
+      letter-spacing: 0.03em; line-height: 1.25;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+    .pd-desc {
+      font-size: 0.9rem; line-height: 1.65;
+      color: var(--muted-lt);
+      flex: 1; margin-bottom: 1.4rem;
+    }
+    .pd-cta {
+      align-self: flex-start;
+      font-size: 0.78rem; padding: 0.45rem 1.2rem;
+    }
+
+    /* ─── BACK LINK BAR ─── */
+    .back-bar {
+      padding: 1.2rem 6rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.82rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+      transition: color 0.25s;
+    }
+    .back-link:hover { color: var(--gold); }
+    .back-link i { font-size: 0.7rem; }
+
+    /* ─── CTA STRIP ─── */
+    .cta-strip {
+      padding: 5rem 6rem;
+      background: linear-gradient(135deg, rgba(201,164,53,0.08) 0%, transparent 60%);
+      border-top: 1px solid var(--border-g);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .cta-strip-text h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem; font-weight: 500;
+      letter-spacing: 0.05em; margin-bottom: 0.4rem;
+    }
+    .cta-strip-text p { color: var(--muted-lt); font-size: 0.95rem; }
+    .cta-strip-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 6rem;
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 2rem;
+    }
+    .ft-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem; letter-spacing: 0.12em;
+      color: var(--text);
+    }
+    .ft-logo em { font-style: normal; color: var(--gold); }
+    .ft-mid { font-size: 0.85rem; color: var(--muted); text-align: center; line-height: 1.8; }
+    .ft-rt { font-size: 0.85rem; color: var(--muted); text-align: right; line-height: 1.8; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 2rem; }
+      .nav-links { display: none; }
+      .pg-header { padding: 8rem 2rem 3rem; }
+      .back-bar { padding: 1rem 2rem; }
+      .cta-strip { padding: 3rem 2rem; flex-direction: column; }
+      footer { padding: 1.5rem 2rem; grid-template-columns: 1fr; text-align: center; }
+      .ft-mid, .ft-rt { text-align: center; }
+    }
+
+    /* ═══ LIGHT THEME ═══════════════════════════════════════════════════════ */
+    [data-theme="light"] {
+      --bg:        #F6F3EE;
+      --bg2:       #EDE9E2;
+      --card:      #FFFFFF;
+      --card-h:    #F8F4EE;
+      --gold:      #9A7710;
+      --gold-lt:   #C9A435;
+      --gold-dim:  rgba(154,119,16,0.10);
+      --gold-glow: rgba(154,119,16,0.16);
+      --steel:     #4A6080;
+      --text:      #18191E;
+      --muted:     #57636E;
+      --muted-lt:  #374252;
+      --border:    rgba(0,0,0,0.09);
+      --border-g:  rgba(154,119,16,0.22);
+    }
+    [data-theme="light"] body { background: var(--bg); color: var(--text); }
+    [data-theme="light"] body::before { opacity: 0; }
+    [data-theme="light"] nav {
+      background: rgba(246,243,238,0.92);
+      border-bottom-color: rgba(0,0,0,0.09);
+    }
+    [data-theme="light"] nav.gilt { border-bottom-color: rgba(154,119,16,0.20); }
+    [data-theme="light"] .hero-bg {
+      background:
+        radial-gradient(ellipse 100% 80% at 80% 60%, rgba(180,210,250,0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 0% 100%, rgba(201,164,53,0.06) 0%, transparent 50%),
+        rgba(246,243,238,0.62);
+    }
+    [data-theme="light"] .hero-grid {
+      background-image:
+        linear-gradient(rgba(50,70,130,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(50,70,130,0.05) 1px, transparent 1px);
+    }
+    [data-theme="light"] .hero-photo img {
+      opacity: 0.28; filter: brightness(0.85) saturate(0.68);
+    }
+    [data-theme="light"] .hero-watermark {
+      -webkit-text-stroke: 1.5px rgba(154,119,16,0.07);
+    }
+    [data-theme="light"] .prod-card { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    [data-theme="light"] .feat { background: var(--bg); }
+    [data-theme="light"] .tech-card { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    [data-theme="light"] .fg input,
+    [data-theme="light"] .fg textarea,
+    [data-theme="light"] .fg select {
+      background: #fff; border-color: rgba(0,0,0,0.14); color: var(--text);
+    }
+    [data-theme="light"] .fg input::placeholder,
+    [data-theme="light"] .fg textarea::placeholder { color: var(--muted); opacity:0.7; }
+    [data-theme="light"] .fg select option { background: #fff; }
+    [data-theme="light"] footer { background: #E2DED7; }
+    [data-theme="light"] .prod-img img,
+    [data-theme="light"] .tech-img img,
+    [data-theme="light"] .about-photo img { filter: brightness(0.78) saturate(0.80); }
+    [data-theme="light"] .nav-mobile-menu { background: rgba(246,243,238,0.97); }
+    [data-theme="light"] .nav-mobile-menu a { color: var(--muted); border-color: rgba(0,0,0,0.08); }
+    /* product page light overrides */
+    [data-theme="light"] .pg-header {
+      background: linear-gradient(180deg, rgba(154,119,16,0.05) 0%, transparent 100%);
+    }
+    [data-theme="light"] .pd-card { background: var(--card); }
+    [data-theme="light"] .pd-card:hover { background: var(--card-h); }
+    [data-theme="light"] .cta-strip {
+      background: linear-gradient(135deg, rgba(154,119,16,0.07) 0%, transparent 60%);
+    }
+    [data-theme="light"] .back-bar { background: var(--bg2); }
+    [data-theme="light"] .cta-strip-actions a:last-child {
+      border-color: rgba(154,119,16,0.28) !important;
+      color: var(--muted-lt) !important;
+    }
+
+    /* ═══ THEME TOGGLE BUTTON ═══════════════════════════════════════════════ */
+    .theme-toggle {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-g);
+      border-radius: 30px;
+      padding: 0.28rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.75rem; font-family: 'PT Sans', sans-serif;
+      color: var(--muted-lt); letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--gold); color: var(--text); }
+    .theme-toggle-icon { font-size: 0.9rem; line-height: 1; }
+    .theme-toggle-lbl { display: none; }
+    @media (min-width: 520px) { .theme-toggle-lbl { display: inline; } }
+
+    /* ═══ HAMBURGER & MOBILE NAV ════════════════════════════════════════════ */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; width: 36px; height: 36px;
+      background: var(--gold-dim); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    }
+    .nav-hamburger span {
+      display: block; width: 18px; height: 1.5px;
+      background: var(--muted-lt); border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.8px,4.8px); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.8px,-4.8px); }
+
+    .nav-mobile-menu {
+      display: none; position: fixed;
+      top: 66px; left: 0; right: 0; z-index: 199;
+      background: rgba(11,13,18,0.97);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid var(--border-g);
+      padding: 0.4rem 1.5rem 1.25rem;
+      flex-direction: column;
+    }
+    .nav-mobile-menu.open { display: flex; }
+    .nav-mobile-menu a {
+      font-family: 'PT Sans', sans-serif;
+      font-size: 0.92rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .nav-mobile-menu a:last-child { border-bottom: none; }
+    .nav-mobile-menu a:hover,
+    .nav-mobile-menu a:active { color: var(--text); }
+    .nav-mobile-menu .mob-cta {
+      margin-top: 0.75rem; text-align: center;
+      color: #0B0D12 !important; border: none !important;
+      background: var(--gold);
+      padding: 0.75rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 700;
+    }
+
+    /* ═══ PHONE ≤ 768px ═════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      nav  { padding: 0 1.25rem; }
+      .nav-ph { display: none; }
+
+      .pg-header { padding: 7rem 1.25rem 2.5rem; }
+      .back-bar  { padding: 1rem 1.25rem; }
+
+      .pd-grid { grid-template-columns: 1fr; }
+
+      .cta-strip { padding: 2.5rem 1.25rem; flex-direction: column; gap: 1.5rem; }
+      .cta-strip-actions { flex-direction: column; gap: 0.75rem; width: 100%; }
+      .cta-strip-actions a { justify-content: center; text-align: center; }
+
+      footer { padding: 1.5rem 1.25rem; grid-template-columns: 1fr; text-align: center; gap: 1rem; }
+      .ft-mid, .ft-rt { text-align: center; }
+    }
+
+    /* ═══ SMALL PHONE ≤ 480px ═══════════════════════════════════════════════ */
+    @media (max-width: 480px) {
+      nav { padding: 0 0.9rem; }
+      .logo { font-size: 1.6rem; }
+      .theme-toggle { padding: 0.25rem 0.5rem; }
+      .pg-header { padding: 6.5rem 1rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="logo">ИЗ<em>КО</em></a>
+  <ul class="nav-links">
+    <li><a href="/#products">Продукция</a></li>
+    <li><a href="/#about">О компании</a></li>
+    <li><a href="/#tech">Технологии</a></li>
+    <li><a href="/#contact">Контакты</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+      <span class="theme-toggle-icon">&#9728;&#65039;</span>
+      <span class="theme-toggle-lbl">Светлая</span>
+    </button>
+    <a class="nav-ph" href="tel:+78007078114">+7 (800) 707-81-14</a>
+    <a href="/#contact" class="cta">Заказать</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="navMobileMenu">
+  <a href="/#products">Продукция</a>
+  <a href="/#about">О компании</a>
+  <a href="/#tech">Технологии</a>
+  <a href="/#contact">Контакты</a>
+  <a href="/#contact" class="mob-cta">Заказать</a>
+</div>
+
+<div class="pg-header">
+  <div class="pg-breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/#products">Продукция</a>
+    <span>/</span>
+    <span style="color:var(--muted-lt)">Благоустройство</span>
+  </div>
+  <div class="pg-icon"><i class="fa-solid fa-city"></i></div>
+  <h1 class="pg-title">Благоустройство</h1>
+  <p class="pg-subtitle">Оборудование для городской инфраструктуры</p>
+</div>
+
+<div class="back-bar">
+  <a href="/#products" class="back-link"><i class="fa-solid fa-arrow-left"></i> Все категории</a>
+</div>
+
+<section>
+  <div class="pd-grid">
+    
+        <article class="pd-card">
+          <div class="pd-img"><img src="/img/products/blagoustrojstvo/uzp.jpg" alt="Устройство заграждения переезда (УЗП)" loading="lazy"></div>
+          <div class="pd-body">
+            <h2 class="pd-name">Устройство заграждения переезда (УЗП)</h2>
+            <p class="pd-desc">Устройство заградительное переездное УЗП предназначено для ограждения железнодорожных переездов путем поднятия металлической крышки при запрещающем сигнале переездных светофоров. Является дополнением технических и технологических средств повышения безопасности движения на железнодорожном переезде. Предназначено для пре</p>
+            <a href="/#contact" class="cta pd-cta">Запросить цену</a>
+          </div>
+        </article>
+        <article class="pd-card">
+          <div class="pd-img"><img src="/img/products/blagoustrojstvo/rezinokordovoe-pokrytie.png" alt="Резинокордовый настил" loading="lazy"></div>
+          <div class="pd-body">
+            <h2 class="pd-name">Резинокордовый настил</h2>
+            <p class="pd-desc">Резинокордовый настил</p>
+            <a href="/#contact" class="cta pd-cta">Запросить цену</a>
+          </div>
+        </article>
+        <article class="pd-card">
+          <div class="pd-img"><img src="/img/products/blagoustrojstvo/pokrytie-rezinovaya-kroshka.png" alt="Покрытие из резиновой крошки" loading="lazy"></div>
+          <div class="pd-body">
+            <h2 class="pd-name">Покрытие из резиновой крошки</h2>
+            <p class="pd-desc">Покрытие из переработанной резиновой крошки применяется для обустройства пешеходных дорожек, детских площадок, спортивных зон. Обладает противоскользящими свойствами, не скапливает влагу.</p>
+            <a href="/#contact" class="cta pd-cta">Запросить цену</a>
+          </div>
+        </article>
+        <article class="pd-card">
+          <div class="pd-img"><img src="/img/products/blagoustrojstvo/zakrytye-kontejnernye-ploshchadki.png" alt="Закрытые контейнерные площадки из жб" loading="lazy"></div>
+          <div class="pd-body">
+            <h2 class="pd-name">Закрытые контейнерные площадки из жб</h2>
+            <p class="pd-desc">Закрытые контейнерные площадки из железобетонных изделий предназначены для организации мест сбора твёрдых коммунальных отходов. Обеспечивают санитарное хранение и эстетичный вид городской среды.</p>
+            <a href="/#contact" class="cta pd-cta">Запросить цену</a>
+          </div>
+        </article>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="cta-strip-text">
+    <h3>Нужна консультация?</h3>
+    <p>Наши специалисты подберут оборудование под ваши задачи</p>
+  </div>
+  <div class="cta-strip-actions">
+    <a href="tel:+78007078114" class="cta"><i class="fa-solid fa-phone"></i> +7 (800) 707-81-14</a>
+    <a href="/#contact" class="cta" style="background:transparent;border:1px solid var(--border-g);color:var(--muted-lt);">Написать нам</a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-logo">ИЗ<em>КО</em></div>
+  <div class="ft-mid">
+    © 2013–2026 ИЗКО · Ижевский завод коммунального оборудования<br>
+    г. Ижевск УР, Воткинское шоссе 284/4
+  </div>
+  <div class="ft-rt">
+    Продукция сертифицирована<br>
+    Сварочное пр-во аттестовано НАКС
+  </div>
+</footer>
+
+<script>
+  /* Nav gilt on scroll */
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('gilt', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Hamburger mobile nav ─────────────────────── */
+  (function(){
+    var btn  = document.getElementById('navHamburger');
+    var menu = document.getElementById('navMobileMenu');
+    if(!btn||!menu) return;
+    btn.addEventListener('click',function(){
+      btn.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        btn.classList.remove('open');
+        menu.classList.remove('open');
+      });
+    });
+  })();
+
+  /* ── Theme toggle ────────────────────────────── */
+  (function(){
+    var btn  = document.getElementById('themeToggle');
+    if(!btn) return;
+    var root = document.documentElement;
+    var KEY  = 'izko-theme';
+    function apply(t){
+      root.setAttribute('data-theme',t);
+      var icon = btn.querySelector('.theme-toggle-icon');
+      var lbl  = btn.querySelector('.theme-toggle-lbl');
+      if(t==='light'){
+        if(icon) icon.textContent = '\u{1F319}';
+        if(lbl)  lbl.textContent  = '\u0422\u0451\u043c\u043d\u0430\u044f';
+      } else {
+        if(icon) icon.textContent = '\u2600\uFE0F';
+        if(lbl)  lbl.textContent  = '\u0421\u0432\u0435\u0442\u043b\u0430\u044f';
+      }
+      try{ localStorage.setItem(KEY,t); }catch(e){}
+    }
+    var saved='dark';
+    try{ saved=localStorage.getItem(KEY)||'dark'; }catch(e){}
+    apply(saved);
+    btn.addEventListener('click',function(){
+      apply((root.getAttribute('data-theme')||'dark')==='dark'?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>
