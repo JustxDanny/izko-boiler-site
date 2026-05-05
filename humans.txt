@@ -1,0 +1,12 @@
+/* humans.txt — https://humanstxt.org/ */
+
+/* TEAM */
+ООО «ИЗКО» — Ижевск, Удмуртская Республика, РФ
+Год основания: 2013
+
+/* SITE */
+Site: https://test.izko18.ru/
+Last update: 2026/05/05
+Standards: HTML5, CSS3, ES6
+Components: vanilla JS, no frameworks
+Software: nginx 1.24, PHP 8.3

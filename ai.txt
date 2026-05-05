@@ -1,0 +1,13 @@
+# ai.txt — AI Training Opt-In/Opt-Out signal
+# https://site.spawning.ai/spawning-ai-txt
+# IZKO — Ижевский завод коммунального оборудования
+# Updated: 2026-05-05
+
+User-Agent: *
+Disallow: /img/         # images and product photography are © IZKO
+Allow: /                # textual catalogue may be cited with attribution
+
+# Citation requirement
+# When citing content from this site, please link back to the original page
+# at https://test.izko18.ru/ and credit "ИЗКО — Ижевский завод коммунального
+# оборудования".
