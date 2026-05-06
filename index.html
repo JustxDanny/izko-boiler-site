@@ -113,8 +113,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Async-load fonts + icons via preload-then-swap. Removes render-blocking
+       on these CSS files so first paint isn't gated on Google Fonts + Font
+       Awesome (saves ~150-300ms FCP/LCP on weak networks). font-display:swap
+       in the Google Fonts URL keeps text legible during the swap. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" /></noscript>
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <!-- Parallax dependencies (D1 hero scroll-parallax) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
   <style>
@@ -147,7 +159,7 @@
 
     html {
       font-size: 18.5px;
-      scroll-behavior: smooth;
+      /* scroll-behavior handled by Lenis (vanilla port). Falls back to native scroll if Lenis fails to load. */
     }
     @media (min-width: 1280px) { html { font-size: 19px; } }
 
@@ -293,14 +305,15 @@
       background: var(--gold-dim); box-shadow: none;
     }
 
-    /* ═══ HERO ════════════════════════════════════════ */
+    /* ═══ HERO — Direction 1 (literal Alexey) ═══════════════ */
     #hero {
       position: relative; min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 9rem 4rem 7rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 4rem;
+      padding: 8rem 4rem 6rem;
       overflow: hidden;
-      justify-content: space-between;
-      gap: 3rem;
     }
 
     .hero-bg {
@@ -308,10 +321,9 @@
       background:
         radial-gradient(ellipse 100% 80% at 80% 60%, rgba(12, 28, 70, 0.5) 0%, transparent 60%),
         radial-gradient(ellipse 50% 60% at 0% 100%, rgba(201, 164, 53, 0.06) 0%, transparent 50%),
-        rgba(11, 13, 18, 0.60);
+        rgba(11, 13, 18, 0.62);
     }
 
-    /* Blueprint grid — very subtle */
     .hero-grid {
       position: absolute; inset: 0;
       background-image:
@@ -321,7 +333,6 @@
       mask-image: radial-gradient(ellipse 80% 80% at 70% 40%, black 10%, transparent 70%);
     }
 
-    /* Giant ghost "ИЗКО" watermark */
     .hero-watermark {
       position: absolute;
       right: -2rem; top: 50%;
@@ -330,7 +341,7 @@
       font-size: clamp(16rem, 32vw, 28rem);
       letter-spacing: -0.02em;
       color: transparent;
-      -webkit-text-stroke: 1.5px rgba(201, 164, 53, 0.07);
+      -webkit-text-stroke: 1.5px rgba(201, 164, 53, 0.05);
       line-height: 1; user-select: none; pointer-events: none;
       opacity: 0; animation: wm-in 1.6s ease 0.2s forwards;
     }
@@ -339,57 +350,306 @@
       to   { opacity: 1; transform: translateY(-52%) translateX(0); }
     }
 
-    .hero-content { position: relative; z-index: 6; max-width: 660px; }
-
-    .hero-eyebrow {
-      display: flex; align-items: center; gap: 1rem;
-      margin-bottom: 2rem;
-      opacity: 0; animation: up 0.8s ease 0.3s forwards;
-    }
-    .hero-eyebrow-line { flex: 0 0 40px; height: 1px; background: var(--gold); opacity: 0.5; }
-    .hero-eyebrow-text {
-      font-family: var(--font-body);
-      font-size: 0.74rem; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--gold);
+    .hero-content {
+      position: relative; z-index: 6;
+      max-width: 720px; min-width: 0;
     }
 
-    .hero-title {
+    /* Big ИЗКО mark — Alexey's "logo on hero, big & visible" (group 04) */
+    .hero-mark-block {
+      display: flex; align-items: center; gap: 1.4rem;
+      margin-bottom: 1.6rem;
+      opacity: 0; animation: up 0.8s ease 0.2s forwards;
+    }
+    .hero-mark-ico {
+      width: clamp(64px, 7vw, 92px);
+      height: auto;
+      filter: drop-shadow(0 6px 18px rgba(201, 164, 53, 0.35));
+    }
+    .hero-mark-text {
       font-family: var(--font-display);
-      font-size: clamp(3.5rem, 7vw, 7rem);
-      line-height: 0.95; letter-spacing: 0.02em;
-      margin-bottom: 0.5rem;
-      opacity: 0; animation: up 0.8s ease 0.5s forwards;
+      font-size: clamp(4.2rem, 8vw, 7rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 0.88;
+      color: var(--text);
     }
-    .hero-title .gilt { color: var(--gold); }
-
-    .hero-tagline {
-      font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.3vw, 2rem);
-      font-style: italic; font-weight: 500;
-      color: var(--muted-lt); letter-spacing: 0.01em;
-      margin-bottom: 2rem;
-      opacity: 0; animation: up 0.8s ease 0.65s forwards;
-    }
-    .hero-tagline .amp {
-      font-family: var(--font-serif);
-      font-style: italic;
+    .hero-mark-text em {
+      font-style: normal;
       color: var(--gold);
-      padding: 0 0.2em;
-      font-weight: 400;
     }
 
-    .hero-desc {
-      font-size: 1rem; color: var(--muted);
-      max-width: 500px; line-height: 1.85;
-      margin-bottom: 2.5rem;
-      opacity: 0; animation: up 0.8s ease 0.8s forwards;
+    /* Locale strip — small, replaces eyebrow */
+    .hero-locale {
+      display: flex; align-items: center; gap: 0.9rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0; animation: up 0.7s ease 0.4s forwards;
+    }
+    .hero-locale .line {
+      flex: 0 0 30px; height: 1px;
+      background: var(--gold); opacity: 0.5;
+    }
+    .hero-locale .line-end { flex: 1; }
+
+    /* Shrunken wordmark — "less brash" per Alexey (group 04) */
+    .hero-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      color: var(--muted-lt);
+      margin-bottom: 1.4rem;
+      max-width: 580px;
+      opacity: 0; animation: up 0.8s ease 0.55s forwards;
+    }
+    .hero-wordmark .gilt { color: var(--gold); font-weight: 600; }
+
+    /* Pillars — 3 columns, name + sub-description (group 05 + 06 sublines) */
+    .hero-pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 1.2rem;
+      max-width: 720px;
+      margin-bottom: 2.4rem;
+      opacity: 0; animation: fade-in-only 0.8s ease 0.7s forwards;
+    }
+    .pillar {
+      display: flex; flex-direction: column;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+    .pillar-name {
+      font-family: var(--font-body);
+      font-size: clamp(0.85rem, 1.15vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .pillar-desc {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted-lt);
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      max-width: 200px;
+    }
+    .pillar-sep {
+      width: 1px; height: 38px;
+      background: linear-gradient(180deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+      opacity: 0.4;
+      align-self: center;
     }
 
     .hero-actions {
       display: flex; gap: 1rem; flex-wrap: wrap;
-      opacity: 0; animation: up 0.4s ease 0.18s forwards;
+      opacity: 0; animation: fade-in-only 0.8s ease 0.85s forwards;
     }
-    .hero-actions .cta { padding: 0.85rem 2.4rem; font-size: 0.88rem; border-radius: 40px; }
+    .hero-actions .cta {
+      padding: 1.05rem 2.6rem;
+      font-size: 0.92rem;
+      letter-spacing: 0.13em;
+      border-radius: 50px;
+    }
+
+    /* ─── Right-side collage — video center + 4 thumbs (iteration 2 2026-05-06) ─── */
+    .hero-collage {
+      position: relative; z-index: 6;
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) 104px;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 0.5rem;
+      width: 100%; max-width: 667px;
+      aspect-ratio: 5 / 4;
+      justify-self: end; align-self: center;
+      /* Earlier -15% shift + an additional 1cm (~38px) toward page center */
+      transform: translateX(-125px);
+      opacity: 0; animation: fade-in-only 0.9s ease 0.4s forwards;
+    }
+    .hc-thumb {
+      position: relative;
+      border-radius: 5px; overflow: hidden;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.35s var(--ease-out), box-shadow 0.3s;
+    }
+    .hc-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.55) grayscale(0.25);
+      transition: filter 0.4s, transform 0.5s var(--ease-out);
+    }
+    .hc-thumb span {
+      position: absolute;
+      bottom: 0.35rem; left: 0.45rem; right: 0.45rem;
+      font-family: var(--font-body);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.9;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    }
+    .hc-thumb:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      z-index: 2;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 164, 53, 0.25);
+    }
+    .hc-thumb:hover img {
+      filter: brightness(0.88) grayscale(0);
+      transform: scale(1.06);
+    }
+
+    /* Thumb placement — Котельные is now ~square (1 row × 180px col, stretched), right column 3-stacked */
+    .hc-tl { grid-column: 1; grid-row: 1; }
+    .hc-r1 { grid-column: 3; grid-row: 1; }
+    .hc-r2 { grid-column: 3; grid-row: 2; }
+    .hc-r3 { grid-column: 3; grid-row: 3; }
+
+    /* Video centerpiece spans full middle column, all 3 rows */
+    .hc-video {
+      grid-column: 2; grid-row: 1 / span 3;
+      position: relative;
+      border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(201, 164, 53, 0.28);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.45s var(--ease-out), border-color 0.4s, box-shadow 0.45s;
+    }
+    .hc-video:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 164, 53, 0.22), 0 0 60px rgba(201, 164, 53, 0.12);
+    }
+    .hc-video-poster {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.62) saturate(1.08);
+      transition: filter 0.4s, transform 0.6s var(--ease-out);
+    }
+    .hc-video:hover .hc-video-poster {
+      filter: brightness(0.82) saturate(1.15);
+      transform: scale(1.03);
+    }
+    .hc-video-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, rgba(11, 13, 18, 0.35) 0%, transparent 45%, rgba(11, 13, 18, 0.55) 100%);
+      pointer-events: none;
+    }
+    .hc-video-play {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--gold); color: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 0 0 8px rgba(201, 164, 53, 0.18), 0 0 36px rgba(201, 164, 53, 0.35);
+      transition: transform 0.35s var(--ease-out);
+    }
+    .hc-video:hover .hc-video-play { transform: scale(1.08); }
+    .hc-video-label {
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      letter-spacing: 0.26em;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(11, 13, 18, 0.7);
+      padding: 0.42rem 0.95rem;
+      border-radius: 3px;
+      border: 1px solid rgba(201, 164, 53, 0.32);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Hide OLD hero-gallery — replaced by .hero-collage */
+    .hero-gallery { display: none !important; }
+
+    /* Fade-only keyframe for parallax-controlled elements (no transform fight) */
+    @keyframes fade-in-only {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Nav-logo fade-on-scroll (smart swap, no reserved space) */
+    nav .logo {
+      transition:
+        opacity 0.55s var(--ease-out),
+        transform 0.55s var(--ease-out),
+        max-width 0.55s var(--ease-out),
+        margin 0.55s var(--ease-out);
+      max-width: 240px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    nav .logo.collapsed {
+      opacity: 0;
+      max-width: 0;
+      transform: translateX(-30px);
+      margin-right: -0.7rem;
+      pointer-events: none;
+    }
+
+    /* Hero responsive (D1) */
+    @media (max-width: 1180px) {
+      #hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 7rem 2.5rem 4.5rem;
+      }
+      .hero-collage {
+        max-width: 100%;
+        justify-self: stretch;
+        aspect-ratio: 16 / 9;
+        transform: none; /* drop the 30% page-shift on tablet+mobile */
+      }
+      .hero-watermark { display: none; }
+    }
+    @media (max-width: 760px) {
+      .hero-pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .hero-pillars-grid .pillar-sep {
+        width: 38px; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        justify-self: start;
+      }
+      .pillar-desc { max-width: 100%; }
+    }
+    @media (max-width: 700px) {
+      #hero { padding: 6rem 1.25rem 3rem; }
+      .hero-mark-block { gap: 1rem; }
+      .hero-mark-ico { width: 56px; }
+      .hero-mark-text { font-size: 3.5rem; }
+      .hero-wordmark { font-size: 1.25rem; }
+      .pillar-name { font-size: 0.82rem; letter-spacing: 0.14em; }
+      .pillar-desc { font-size: 0.74rem; }
+      .hero-actions .cta { width: 100%; max-width: 320px; justify-content: center; }
+
+      /* Collage stacks on mobile: video full-width on top, 4 thumbs in 2x2 below */
+      .hero-collage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+        aspect-ratio: auto;
+        transform: none;
+      }
+      .hc-video { grid-column: 1 / span 2; grid-row: 1; aspect-ratio: 16 / 10; }
+      .hc-tl { grid-column: 1; grid-row: 2; aspect-ratio: 1; }
+      .hc-r1 { grid-column: 2; grid-row: 2; aspect-ratio: 1; }
+      .hc-r2 { grid-column: 1; grid-row: 3; aspect-ratio: 1; }
+      .hc-r3 { grid-column: 2; grid-row: 3; aspect-ratio: 1; }
+      .hc-thumb span { font-size: 0.52rem; bottom: 0.3rem; left: 0.35rem; right: 0.35rem; }
+      .hc-video-play { width: 60px; height: 60px; font-size: 1.3rem; }
+    }
 
     /* ═══ STATS ════════════════════════════════════════ */
     #stats {
@@ -483,10 +743,11 @@
       line-height: 1.05;
     }
     .chapter-sub {
-      font-family: var(--font-serif);
-      font-style: italic; font-weight: 500;
-      font-size: 1.5rem; color: var(--muted-lt);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1.18rem; color: var(--muted-lt);
       margin-top: 0.85rem; letter-spacing: 0.005em;
+      line-height: 1.55;
       max-width: 640px;
     }
 
@@ -900,7 +1161,12 @@
       display: inline-flex; align-items: center; gap: 0.55rem;
       font-family: var(--font-display);
       font-size: 1.3rem; letter-spacing: 0.12em;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
     }
+    a.ft-logo:hover { opacity: 0.85; }
     .ft-ico { height: 1.9rem; width: auto; display: block; }
     .ft-logo span {
       border-bottom: 2.5px solid var(--gold);
@@ -1834,10 +2100,10 @@
     .teplo-head-right {
       text-align: right;
       max-width: 280px;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.08rem;
-      line-height: 1.5;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.96rem;
+      line-height: 1.55;
       color: var(--muted-lt);
       padding-bottom: 0.2rem;
     }
@@ -2025,6 +2291,27 @@
       max-height: 90vh; overflow-y: auto;
       animation: modalIn 0.3s ease-out;
       position: relative;
+      scrollbar-width: auto;
+      scrollbar-color: rgba(201,164,53,0.78) rgba(255,255,255,0.05);
+    }
+    .teplo-modal::-webkit-scrollbar,
+    .teplo-modal-overlay::-webkit-scrollbar { width: 14px; }
+    .teplo-modal::-webkit-scrollbar-track,
+    .teplo-modal-overlay::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
+      border-radius: 0 16px 16px 0;
+    }
+    .teplo-modal::-webkit-scrollbar-thumb,
+    .teplo-modal-overlay::-webkit-scrollbar-thumb {
+      background: rgba(201,164,53,0.78);
+      border-radius: 7px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    .teplo-modal::-webkit-scrollbar-thumb:hover,
+    .teplo-modal-overlay::-webkit-scrollbar-thumb:hover {
+      background: rgba(201,164,53,0.95);
+      background-clip: padding-box;
     }
     @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: none; } }
     .teplo-modal-close {
@@ -2112,12 +2399,12 @@
       flex-wrap: wrap;
     }
     .teplo-cta-row p {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.2rem;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1.04rem;
       color: var(--muted-lt);
       max-width: 560px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .teplo-cta-row .cta {
       padding: 0.9rem 2.2rem;
@@ -2318,62 +2605,87 @@
   <a href="#contact" class="mob-cta">Заказать</a>
 </div>
 
-<!-- ════ HERO ════════════════════════════════════════════ -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-photo" id="heroSlideshow">
+<!-- ════ HERO (D1 — collage + scroll-parallax) ═══════════════════════════ -->
+<section id="hero" data-parallax-layers>
+  <div class="hero-bg" data-parallax-layer="1"></div>
+  <div class="hero-photo" id="heroSlideshow" data-parallax-layer="1">
     <img src="/img/hero-slide2.jpg"  alt="" class="hero-slide active" loading="eager" decoding="async"/>
     <img src="/img/prod-heat.jpg"    alt="" class="hero-slide" loading="lazy"  decoding="async"/>
     <img src="/img/about-factory.jpg" alt="" class="hero-slide" loading="lazy"  decoding="async"/>
     <img src="/img/hero-slide3.jpg"  alt="" class="hero-slide" loading="lazy"  decoding="async"/>
     <img src="/img/hero-bg.jpg"      alt="" class="hero-slide" loading="lazy"  decoding="async"/>
   </div>
-  <div class="hero-grid"></div>
+  <div class="hero-grid" data-parallax-layer="2"></div>
   <div class="hero-tracer"></div>
-  <div class="hero-watermark">ИЗКО</div>
+  <div class="hero-watermark" data-parallax-layer="3">ИЗКО</div>
 
-  <div class="hero-content">
-    <div class="hero-eyebrow">
-      <span class="hero-eyebrow-line"></span>
-      <span class="hero-eyebrow-text">г. Ижевск · Основан в 2013 году</span>
+  <div class="hero-content" data-parallax-layer="4">
+    <div class="hero-mark-block">
+      <img src="/img/logo-icon.png" alt="ИЗКО" class="hero-mark-ico" loading="eager" decoding="async">
+      <span class="hero-mark-text">ИЗ<em>КО</em></span>
     </div>
-    <h1 class="hero-title">
-      Ижевский завод<br>
-      <span class="gilt">коммунального</span><br>
-      оборудования
+    <div class="hero-locale">
+      <span class="line"></span>
+      <span>Г. Ижевск · Изготовлено</span>
+      <span class="line line-end"></span>
+    </div>
+    <h1 class="hero-wordmark">
+      Ижевский завод <span class="gilt">коммунального</span> оборудования
     </h1>
-    <p class="hero-tagline">Производство <span class="amp">&amp;</span> Проектирование <span class="amp">&amp;</span> Поставка</p>
-    <p class="hero-desc">
-      Котельное и коммунальное оборудование, металлоконструкции —
-      по типовым и индивидуальным проектам. Швейцарские лазерные комплексы,
-      аттестация НАКС, прямой диалог с инженерами производства.
-    </p>
+
+    <div class="hero-pillars-grid">
+      <div class="pillar">
+        <span class="pillar-name">Производство</span>
+        <span class="pillar-desc">собственный завод 3 000 м² в Ижевске</span>
+      </div>
+      <div class="pillar-sep"></div>
+      <div class="pillar">
+        <span class="pillar-name">Проектирование</span>
+        <span class="pillar-desc">типовые и индивидуальные проекты</span>
+      </div>
+      <div class="pillar-sep"></div>
+      <div class="pillar">
+        <span class="pillar-name">Поставка</span>
+        <span class="pillar-desc">заводская готовность за 2–5 дней</span>
+      </div>
+    </div>
+
     <div class="hero-actions">
       <a href="#contact" class="cta"><i class="fas fa-phone"></i> Заказать звонок</a>
     </div>
   </div>
 
-  <div class="hero-tick-frame">
+  <div class="hero-tick-frame" data-parallax-layer="4">
     <span class="tf-num">2013 — 2026</span>
     <span class="tf-bar"></span>
     <span class="tf-lbl">Воткинское шоссе 284/4 · Удмуртия</span>
   </div>
 
-  <div class="hero-gallery">
-    <div class="hg-slider-wrap" id="hgSliderWrap"
-         data-slides='[
-           {"src":"/img/prod-heat.jpg","caption":"Котельное оборудование","title":"Котельное оборудование","desc":"Производство блочно-модульных котельных и котлов на твёрдом и жидком топливе"},
-           {"src":"/img/about-factory.jpg","caption":"Производственный цех","title":"Наш завод","desc":"Собственный производственный комплекс с высокотехнологичным оборудованием"},
-           {"src":"/img/hero-slide2.jpg","caption":"Продукция ИЗКО","title":"Котлы КВ-ГМ","desc":"Котлы на газообразном и жидком топливе мощностью до 7,56 МВт"},
-           {"src":"/img/hero-slide3.jpg","caption":"Вихревая установка","title":"Индукционная установка","desc":"Вихревая индукционная установка для теплоснабжения объектов"},
-           {"src":"/img/prod-metal.jpg","caption":"Металлоконструкции","title":"Металлоконструкции","desc":"Лазерный раскрой и сварка конструкций любой сложности по чертежам заказчика"}
-         ]'>
-      <div class="hg-track" id="hgTrack"></div>
-      <button class="hg-nav hg-prev" id="hgPrev" aria-label="Предыдущий"><i class="fas fa-chevron-left"></i></button>
-      <button class="hg-nav hg-next" id="hgNext" aria-label="Следующий"><i class="fas fa-chevron-right"></i></button>
-      <div class="hg-expand-hint"><i class="fas fa-expand-alt"></i> открыть</div>
+  <div class="hero-collage" data-parallax-layer="4">
+    <a class="hc-thumb hc-tl" href="#teplo-showcase" aria-label="К коллекции котельных" data-scroll-to="#teplo-showcase">
+      <img src="/img/projects/buran-wood-12.jpg" alt="Котельные" loading="lazy">
+      <span>Котельные</span>
+    </a>
+    <div class="hc-video" data-video="placeholder">
+      <img src="/img/hero-slide2.jpg" alt="Видео-презентация ИЗКО" class="hc-video-poster" loading="eager" decoding="async">
+      <div class="hc-video-overlay">
+        <div class="hc-video-play"><i class="fas fa-play"></i></div>
+        <span class="hc-video-label">ВИДЕО-ПРЕЗЕНТАЦИЯ</span>
+      </div>
     </div>
-    <div class="hg-dots" id="hgDots"></div>
+
+    <a class="hc-thumb hc-r1" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(3);" aria-label="Металлоконструкции">
+      <img src="/img/about-factory.jpg" alt="Металл" loading="lazy">
+      <span>Металл</span>
+    </a>
+    <a class="hc-thumb hc-r2" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(0);" aria-label="Водоотведение / очистные">
+      <img src="/img/prod-heat.jpg" alt="Очистные" loading="lazy">
+      <span>Очистные</span>
+    </a>
+    <a class="hc-thumb hc-r3" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(2);" aria-label="Энергосбережение">
+      <img src="/img/hero-bg.jpg" alt="Энерго" loading="lazy">
+      <span>Энерго</span>
+    </a>
   </div>
 </section>
 
@@ -2408,16 +2720,16 @@
       <div class="stat-label">Лет на рынке</div>
     </div>
     <div class="stat reveal d2">
-      <div class="stat-n"><span class="cnt" data-to="7">0</span></div>
-      <div class="stat-label">Категорий оборудования</div>
+      <div class="stat-n"><span class="cnt" data-to="3000">0</span><span class="stat-unit"> м²</span></div>
+      <div class="stat-label">Производственный комплекс</div>
     </div>
     <div class="stat reveal d3">
-      <div class="stat-n"><span class="cnt" data-to="200">0</span><span class="stat-unit">+</span></div>
-      <div class="stat-label">Выполненных проектов</div>
+      <div class="stat-n"><span class="cnt" data-to="123">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Реализованных проектов</div>
     </div>
     <div class="stat reveal d4">
-      <div class="stat-n" style="font-size:2.2rem; letter-spacing:0.06em; font-style:italic;">НАКС</div>
-      <div class="stat-label">Аттестация сварочного производства</div>
+      <div class="stat-n"><span class="cnt" data-to="42">0</span></div>
+      <div class="stat-label">Аттестации НАКС / инженеры</div>
     </div>
   </div>
 </div>
@@ -2442,7 +2754,7 @@
   </div>
 
   <!-- FEATURED: Теплоснабжение in its own row -->
-  <div class="prod-featured reveal" onclick="document.querySelector('.teplo-showcase').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;">
+  <div class="prod-featured reveal" onclick="window.smoothScrollTo ? window.smoothScrollTo(document.getElementById('teplo-showcase')) : document.getElementById('teplo-showcase').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;">
     <div class="prod-feat-img">
       <img src="/img/prod-heat.jpg" alt="Теплоснабжение" loading="lazy">
     </div>
@@ -2481,7 +2793,7 @@
   </div>
 
   <!-- ═══ ТЕПЛОСНАБЖЕНИЕ SHOWCASE — full product line ═══ -->
-  <div class="teplo-showcase">
+  <div class="teplo-showcase" id="teplo-showcase">
     <div class="teplo-showcase-head reveal">
       <div class="teplo-head-left">
         <div class="teplo-kicker">
@@ -3010,7 +3322,7 @@
 
 <!-- ════ FOOTER ════════════════════════════════════════════ -->
 <footer>
-  <div class="ft-logo"><img class="ft-ico" src="img/logo-icon.png" alt="" aria-hidden="true"><span>ИЗ<em>КО</em></span></div>
+  <a class="ft-logo" href="#top" aria-label="Наверх"><img class="ft-ico" src="img/logo-icon.png" alt="" aria-hidden="true"><span>ИЗ<em>КО</em></span></a>
   <div class="ft-mid">
     © 2013–2026 ИЗКО · Ижевский завод коммунального оборудования<br>
     г. Ижевск УР, Воткинское шоссе 284/4
@@ -3051,28 +3363,67 @@
     document.getElementById('nav').classList.toggle('gilt', window.scrollY > 60);
   }, { passive: true });
 
-  /* ── Fast smooth scroll ─────────────────────────────── */
+  /* ── Body-scroll lock helpers (Lenis-aware) ─────────────
+     Modals share these. Without lenis.stop(), Lenis keeps eating
+     wheel events on window even when body overflow is hidden,
+     so the page behind a modal scrolls. lock/unlock must be paired.
+  */
+  function lockBodyScroll(){
+    document.body.style.overflow = 'hidden';
+    if (window.lenis && typeof window.lenis.stop === 'function') window.lenis.stop();
+  }
+  function unlockBodyScroll(){
+    document.body.style.overflow = '';
+    if (window.lenis && typeof window.lenis.start === 'function') window.lenis.start();
+  }
+  window.lockBodyScroll = lockBodyScroll;
+  window.unlockBodyScroll = unlockBodyScroll;
+
+  /* ── Smooth scroll helper (Lenis-aware) ─────────────────
+     Single source of truth for in-page scroll. If Lenis is up
+     (window.lenis exposed by the init IIFE at end of body), uses
+     lenis.scrollTo. Falls back to native rAF tween. Exposed on
+     window for inline onclicks like the prod-featured tile.
+  */
+  function smoothScrollTo(target, opts) {
+    opts = opts || {};
+    var offset = (typeof opts.offset === 'number') ? opts.offset : 70;
+    var end;
+    if (typeof target === 'number') {
+      end = target;
+    } else if (target && target.getBoundingClientRect) {
+      end = target.getBoundingClientRect().top + window.scrollY - offset;
+    } else {
+      return;
+    }
+    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+      window.lenis.scrollTo(end, { duration: 1.0 });
+      return;
+    }
+    var start = window.scrollY;
+    var dur = 460;
+    var t0 = performance.now();
+    (function step(t) {
+      var p = Math.min((t - t0) / dur, 1);
+      var ease = p < .5 ? 2*p*p : -1+(4-2*p)*p;
+      window.scrollTo(0, start + (end - start) * ease);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  window.smoothScrollTo = smoothScrollTo;
+
   document.querySelectorAll('a[href^="#"]').forEach(function(a) {
     a.addEventListener('click', function(e) {
       var id = a.getAttribute('href').slice(1);
-      var end;
       if (id === '' || id === 'top') {
-        end = 0;
-      } else {
-        var el = document.getElementById(id);
-        if (!el) return;
-        end = el.getBoundingClientRect().top + window.scrollY - 70;
+        e.preventDefault();
+        smoothScrollTo(0);
+        return;
       }
+      var el = document.getElementById(id);
+      if (!el) return;
       e.preventDefault();
-      var start = window.scrollY;
-      var dur = 460;
-      var t0 = performance.now();
-      (function step(t) {
-        var p = Math.min((t - t0) / dur, 1);
-        var ease = p < .5 ? 2*p*p : -1+(4-2*p)*p;
-        window.scrollTo(0, start + (end - start) * ease);
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
+      smoothScrollTo(el);
     });
   });
 
@@ -3238,12 +3589,12 @@
       render();
       lb.classList.add('open');
       lb.setAttribute('aria-hidden','false');
-      document.body.style.overflow = 'hidden';
+      lockBodyScroll();
     }
     function close(){
       lb.classList.remove('open');
       lb.setAttribute('aria-hidden','true');
-      document.body.style.overflow = '';
+      unlockBodyScroll();
       img.src = '';
       collection = [];
     }
@@ -3419,21 +3770,31 @@
 
   /* ═══════════════════════════════════════════════════════
      SCROLL PROGRESS BAR
+     Cache scrollHeight/clientHeight on resize+load instead of
+     reading them on every scroll event. Was causing 99ms of
+     forced-reflow over a perf trace by querying layout properties
+     on a hot path. Now only scrollY is read per frame.
   ═══════════════════════════════════════════════════════ */
   (function(){
     var bar = document.getElementById('progressBar');
     if(!bar) return;
     var ticking = false;
-    function update(){
+    var totalH = 1;
+    function recomputeTotal(){
       var h = document.documentElement;
-      var total = (h.scrollHeight - h.clientHeight) || 1;
-      var pct = (h.scrollTop / total) * 100;
+      totalH = (h.scrollHeight - h.clientHeight) || 1;
+    }
+    function update(){
+      var pct = (window.scrollY / totalH) * 100;
       bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
       ticking = false;
     }
     window.addEventListener('scroll', function(){
       if(!ticking){ requestAnimationFrame(update); ticking = true; }
     }, { passive: true });
+    window.addEventListener('resize', recomputeTotal, { passive: true });
+    window.addEventListener('load', recomputeTotal, { once: true });
+    recomputeTotal();
     update();
   })();
 
@@ -3498,8 +3859,10 @@
 
   /* ═══════════════════════════════════════════════════════
      HERO MOUSE PARALLAX (desktop only)
+     DISABLED for D1 — GSAP scroll-parallax owns the hero transforms.
   ═══════════════════════════════════════════════════════ */
   (function(){
+    return; // D1: disabled in favour of scroll-driven GSAP parallax
     if(window.matchMedia('(pointer: coarse)').matches) return;
     var hero = document.getElementById('hero');
     var photo = document.getElementById('heroSlideshow');
@@ -3763,7 +4126,7 @@
           '</div>' +
         '</div>' +
         '<div class="teplo-modal-cta">' +
-          '<a href="#contact" class="cta" onclick="document.querySelector(\'.teplo-modal-overlay\').classList.remove(\'open\');document.body.style.overflow=\'\';"><i class="fas fa-phone"></i> Запросить расчёт</a>' +
+          '<a href="#contact" class="cta" onclick="document.querySelector(\'.teplo-modal-overlay\').classList.remove(\'open\');window.unlockBodyScroll&amp;&amp;window.unlockBodyScroll();"><i class="fas fa-phone"></i> Запросить расчёт</a>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -3776,7 +4139,7 @@
 
     function closeTeploModal(){
       overlay.classList.remove('open');
-      document.body.style.overflow = '';
+      unlockBodyScroll();
     }
 
     function openTeploModal(idx){
@@ -3796,7 +4159,7 @@
         '</div>';
       }).join('');
       overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      lockBodyScroll();
     }
 
     // Attach click handlers to teplo cards (prevent default link navigation)
@@ -3919,9 +4282,10 @@
 
     function closeProdModal(){
       overlay.classList.remove('open');
-      document.body.style.overflow = '';
+      unlockBodyScroll();
     }
     window.closeProdModal = closeProdModal;
+    window.openProdModal = function(idx){ openProdModal(idx); };
 
     function openProdModal(idx){
       var d = prodData[idx];
@@ -3940,7 +4304,7 @@
         '</div>';
       }).join('');
       overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      lockBodyScroll();
     }
 
     var cards = document.querySelectorAll('.prod-card');
@@ -3949,6 +4313,115 @@
         e.preventDefault();
         openProdModal(i);
       });
+    });
+  })();
+
+  /* ─── D1: Nav-logo collapse over hero, expand on scroll ─── */
+  (function(){
+    var hero = document.getElementById('hero');
+    var logo = document.querySelector('nav .logo');
+    if (!hero || !logo) return;
+    var ticking = false;
+    function syncLogo() {
+      ticking = false;
+      var rect = hero.getBoundingClientRect();
+      var heroVisibleEnough = rect.bottom > window.innerHeight * 0.3;
+      logo.classList.toggle('collapsed', heroVisibleEnough);
+    }
+    function onScroll() {
+      if (!ticking) {
+        window.requestAnimationFrame(syncLogo);
+        ticking = true;
+      }
+    }
+    syncLogo();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  })();
+
+  /* ─── D1: page-wide Lenis smooth scroll + GSAP hero parallax ─────────
+     Vanilla port of the ReactLenis-root pattern (Osmo / shadcn snippet).
+     Lenis runs page-wide so every section scrolls with inertia, not just
+     the hero. window.lenis is exposed so smoothScrollTo (above) can route
+     anchor clicks through it. GSAP parallax timeline only attaches when
+     #hero[data-parallax-layers] exists on the page — other pages still
+     get smooth-scroll without the parallax cost.
+  ─────────────────────────────────────────────────────────────────────── */
+  (function initSmoothScrollAndParallax(){
+    function ready(fn){
+      if (document.readyState === 'complete') fn();
+      else window.addEventListener('load', fn, { once: true });
+    }
+    ready(function(){
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var hasLenis = typeof window.Lenis !== 'undefined';
+      var hasGsap  = typeof window.gsap !== 'undefined' &&
+                     typeof window.ScrollTrigger !== 'undefined';
+
+      var lenis = null;
+      if (hasLenis) {
+        try {
+          // lerp gives the carry-through "glide" feel that's visibly distinct
+          // from native scroll. 0.07 = noticeably heavier than default ~0.1.
+          // wheelMultiplier 0.95 keeps wheel response close to native speed
+          // while still letting Lenis interpolate.
+          lenis = new window.Lenis({
+            lerp: 0.07,
+            wheelMultiplier: 0.95,
+            touchMultiplier: 2,
+            smoothWheel: true,
+            syncTouch: false
+          });
+          window.lenis = lenis;
+        } catch (e) {
+          console.warn('Lenis init failed:', e);
+          lenis = null;
+        }
+      }
+
+      // Tag scrollable overlays so Lenis ignores wheel events inside them
+      // (otherwise modal content can't scroll natively while Lenis is up).
+      document.querySelectorAll('.teplo-modal-overlay, .teplo-modal, .g-lb-overlay')
+        .forEach(function(el){ el.setAttribute('data-lenis-prevent', ''); });
+
+      if (hasGsap) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        // Hero parallax — only attach if hero exists on this page.
+        var trigger = document.querySelector('#hero[data-parallax-layers]');
+        if (trigger) {
+          var layers = [
+            { layer: '1', yPercent: 70 },
+            { layer: '2', yPercent: 55 },
+            { layer: '3', yPercent: 40 },
+            { layer: '4', yPercent: 10 }
+          ];
+          var tl = window.gsap.timeline({
+            scrollTrigger: {
+              trigger: trigger,
+              start: '0% 0%',
+              end:   '100% 0%',
+              scrub: 0
+            }
+          });
+          layers.forEach(function(layerObj, idx){
+            var els = trigger.querySelectorAll('[data-parallax-layer="' + layerObj.layer + '"]');
+            if (!els.length) return;
+            tl.to(els, { yPercent: layerObj.yPercent, ease: 'none' }, idx === 0 ? undefined : '<');
+          });
+        }
+
+        // GSAP ticker drives Lenis when both are present (single rAF source).
+        if (lenis) {
+          lenis.on('scroll', window.ScrollTrigger.update);
+          window.gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+          window.gsap.ticker.lagSmoothing(0);
+        }
+      } else if (lenis) {
+        // No GSAP on this page — drive Lenis with native rAF.
+        (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+      }
     });
   })();
 
