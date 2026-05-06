@@ -1138,7 +1138,12 @@
       display: inline-flex; align-items: center; gap: 0.55rem;
       font-family: var(--font-display);
       font-size: 1.3rem; letter-spacing: 0.12em;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
     }
+    a.ft-logo:hover { opacity: 0.85; }
     .ft-ico { height: 1.9rem; width: auto; display: block; }
     .ft-logo span {
       border-bottom: 2.5px solid var(--gold);
@@ -2646,15 +2651,15 @@
       </div>
     </div>
 
-    <a class="hc-thumb hc-r1" href="/products/metallokonstrukcii.html" aria-label="Металлоконструкции">
+    <a class="hc-thumb hc-r1" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(3);" aria-label="Металлоконструкции">
       <img src="/img/about-factory.jpg" alt="Металл" loading="lazy">
       <span>Металл</span>
     </a>
-    <a class="hc-thumb hc-r2" href="/products/vodootvedenie.html" aria-label="Очистные сооружения">
+    <a class="hc-thumb hc-r2" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(0);" aria-label="Водоотведение / очистные">
       <img src="/img/prod-heat.jpg" alt="Очистные" loading="lazy">
       <span>Очистные</span>
     </a>
-    <a class="hc-thumb hc-r3" href="/products/energosberezhenie.html" aria-label="Энергосбережение">
+    <a class="hc-thumb hc-r3" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(2);" aria-label="Энергосбережение">
       <img src="/img/hero-bg.jpg" alt="Энерго" loading="lazy">
       <span>Энерго</span>
     </a>
@@ -3295,7 +3300,7 @@
 
 <!-- ════ FOOTER ════════════════════════════════════════════ -->
 <footer>
-  <div class="ft-logo"><img class="ft-ico" src="img/logo-icon.png" alt="" aria-hidden="true"><span>ИЗ<em>КО</em></span></div>
+  <a class="ft-logo" href="#top" aria-label="Наверх"><img class="ft-ico" src="img/logo-icon.png" alt="" aria-hidden="true"><span>ИЗ<em>КО</em></span></a>
   <div class="ft-mid">
     © 2013–2026 ИЗКО · Ижевский завод коммунального оборудования<br>
     г. Ижевск УР, Воткинское шоссе 284/4
@@ -4248,6 +4253,7 @@
       unlockBodyScroll();
     }
     window.closeProdModal = closeProdModal;
+    window.openProdModal = function(idx){ openProdModal(idx); };
 
     function openProdModal(idx){
       var d = prodData[idx];
@@ -4341,6 +4347,11 @@
           lenis = null;
         }
       }
+
+      // Tag scrollable overlays so Lenis ignores wheel events inside them
+      // (otherwise modal content can't scroll natively while Lenis is up).
+      document.querySelectorAll('.teplo-modal-overlay, .teplo-modal, .g-lb-overlay')
+        .forEach(function(el){ el.setAttribute('data-lenis-prevent', ''); });
 
       if (hasGsap) {
         window.gsap.registerPlugin(window.ScrollTrigger);
