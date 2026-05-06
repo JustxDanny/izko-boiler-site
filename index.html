@@ -438,16 +438,18 @@
       border-radius: 50px;
     }
 
-    /* ─── Right-side collage — video center + 5 thumbs (Alexey sketch) ─── */
+    /* ─── Right-side collage — video center + 4 thumbs (post-iteration 2026-05-06) ─── */
     .hero-collage {
       position: relative; z-index: 6;
       display: grid;
-      grid-template-columns: 90px minmax(0, 1fr) 90px;
+      grid-template-columns: 130px minmax(0, 1fr) 90px;
       grid-template-rows: 1fr 1fr 1fr;
       gap: 0.5rem;
       width: 100%; max-width: 580px;
       aspect-ratio: 5 / 4;
       justify-self: end; align-self: center;
+      /* Shift collage ~30% of video width toward page center; gap opens on right */
+      transform: translateX(-15%);
       opacity: 0; animation: fade-in-only 0.9s ease 0.4s forwards;
     }
     .hc-thumb {
@@ -484,9 +486,8 @@
       transform: scale(1.06);
     }
 
-    /* Thumb placement — 2 left (top + bottom), 3 right (vertical column) */
-    .hc-tl { grid-column: 1; grid-row: 1; }
-    .hc-bl { grid-column: 1; grid-row: 3; }
+    /* Thumb placement — Котельные spans 2 rows (bigger ~30%), 3 right column thumbs */
+    .hc-tl { grid-column: 1; grid-row: 1 / span 2; }
     .hc-r1 { grid-column: 3; grid-row: 1; }
     .hc-r2 { grid-column: 3; grid-row: 2; }
     .hc-r3 { grid-column: 3; grid-row: 3; }
@@ -581,7 +582,12 @@
         gap: 2.5rem;
         padding: 7rem 2.5rem 4.5rem;
       }
-      .hero-collage { max-width: 100%; justify-self: stretch; aspect-ratio: 16 / 9; }
+      .hero-collage {
+        max-width: 100%;
+        justify-self: stretch;
+        aspect-ratio: 16 / 9;
+        transform: none; /* drop the 30% page-shift on tablet+mobile */
+      }
       .hero-watermark { display: none; }
     }
     @media (max-width: 760px) {
@@ -606,16 +612,16 @@
       .pillar-desc { font-size: 0.74rem; }
       .hero-actions .cta { width: 100%; max-width: 320px; justify-content: center; }
 
-      /* Collage stacks: video full-width on top, 5 thumbs below in 3-col + extra row */
+      /* Collage stacks on mobile: video full-width on top, 4 thumbs in 2x2 below */
       .hero-collage {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr 1fr;
         grid-template-rows: auto auto auto;
         aspect-ratio: auto;
+        transform: none;
       }
-      .hc-video { grid-column: 1 / span 3; grid-row: 1; aspect-ratio: 16 / 10; }
+      .hc-video { grid-column: 1 / span 2; grid-row: 1; aspect-ratio: 16 / 10; }
       .hc-tl { grid-column: 1; grid-row: 2; aspect-ratio: 1; }
-      .hc-bl { grid-column: 2; grid-row: 2; aspect-ratio: 1; }
-      .hc-r1 { grid-column: 3; grid-row: 2; aspect-ratio: 1; }
+      .hc-r1 { grid-column: 2; grid-row: 2; aspect-ratio: 1; }
       .hc-r2 { grid-column: 1; grid-row: 3; aspect-ratio: 1; }
       .hc-r3 { grid-column: 2; grid-row: 3; aspect-ratio: 1; }
       .hc-thumb span { font-size: 0.52rem; bottom: 0.3rem; left: 0.35rem; right: 0.35rem; }
@@ -2610,11 +2616,6 @@
       <img src="/img/projects/buran-wood-12.jpg" alt="Котельные" loading="lazy">
       <span>Котельные</span>
     </a>
-    <a class="hc-thumb hc-bl" href="/products/metallokonstrukcii.html" aria-label="Металлоконструкции">
-      <img src="/img/about-factory.jpg" alt="Металл" loading="lazy">
-      <span>Металл</span>
-    </a>
-
     <div class="hc-video" data-video="placeholder">
       <img src="/img/hero-slide2.jpg" alt="Видео-презентация ИЗКО" class="hc-video-poster" loading="eager" decoding="async">
       <div class="hc-video-overlay">
@@ -2623,9 +2624,9 @@
       </div>
     </div>
 
-    <a class="hc-thumb hc-r1" href="/products/dop-oborudovanie.html" aria-label="Индукционные установки">
-      <img src="/img/hero-slide3.jpg" alt="Индукция" loading="lazy">
-      <span>Индукция</span>
+    <a class="hc-thumb hc-r1" href="/products/metallokonstrukcii.html" aria-label="Металлоконструкции">
+      <img src="/img/about-factory.jpg" alt="Металл" loading="lazy">
+      <span>Металл</span>
     </a>
     <a class="hc-thumb hc-r2" href="/products/vodootvedenie.html" aria-label="Очистные сооружения">
       <img src="/img/prod-heat.jpg" alt="Очистные" loading="lazy">
