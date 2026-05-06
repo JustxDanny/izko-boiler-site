@@ -438,18 +438,18 @@
       border-radius: 50px;
     }
 
-    /* ─── Right-side collage — video center + 4 thumbs (post-iteration 2026-05-06) ─── */
+    /* ─── Right-side collage — video center + 4 thumbs (iteration 2 2026-05-06) ─── */
     .hero-collage {
       position: relative; z-index: 6;
       display: grid;
-      grid-template-columns: 130px minmax(0, 1fr) 90px;
+      grid-template-columns: 180px minmax(0, 1fr) 104px;
       grid-template-rows: 1fr 1fr 1fr;
       gap: 0.5rem;
-      width: 100%; max-width: 580px;
+      width: 100%; max-width: 667px;
       aspect-ratio: 5 / 4;
       justify-self: end; align-self: center;
-      /* Shift collage ~30% of video width toward page center; gap opens on right */
-      transform: translateX(-15%);
+      /* Earlier -15% shift + an additional 1cm (~38px) toward page center */
+      transform: translateX(-125px);
       opacity: 0; animation: fade-in-only 0.9s ease 0.4s forwards;
     }
     .hc-thumb {
@@ -486,8 +486,8 @@
       transform: scale(1.06);
     }
 
-    /* Thumb placement — Котельные spans 2 rows (bigger ~30%), 3 right column thumbs */
-    .hc-tl { grid-column: 1; grid-row: 1 / span 2; }
+    /* Thumb placement — Котельные is now ~square (1 row × 180px col, stretched), right column 3-stacked */
+    .hc-tl { grid-column: 1; grid-row: 1; }
     .hc-r1 { grid-column: 3; grid-row: 1; }
     .hc-r2 { grid-column: 3; grid-row: 2; }
     .hc-r3 { grid-column: 3; grid-row: 3; }
