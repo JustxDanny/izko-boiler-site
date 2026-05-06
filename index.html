@@ -136,7 +136,7 @@
 
     html {
       font-size: 18.5px;
-      scroll-behavior: smooth;
+      /* scroll-behavior handled by Lenis (vanilla port). Falls back to native scroll if Lenis fails to load. */
     }
     @media (min-width: 1280px) { html { font-size: 19px; } }
 
@@ -720,10 +720,11 @@
       line-height: 1.05;
     }
     .chapter-sub {
-      font-family: var(--font-serif);
-      font-style: italic; font-weight: 500;
-      font-size: 1.5rem; color: var(--muted-lt);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1.18rem; color: var(--muted-lt);
       margin-top: 0.85rem; letter-spacing: 0.005em;
+      line-height: 1.55;
       max-width: 640px;
     }
 
@@ -2071,10 +2072,10 @@
     .teplo-head-right {
       text-align: right;
       max-width: 280px;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.08rem;
-      line-height: 1.5;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.96rem;
+      line-height: 1.55;
       color: var(--muted-lt);
       padding-bottom: 0.2rem;
     }
@@ -2349,12 +2350,12 @@
       flex-wrap: wrap;
     }
     .teplo-cta-row p {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.2rem;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1.04rem;
       color: var(--muted-lt);
       max-width: 560px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .teplo-cta-row .cta {
       padding: 0.9rem 2.2rem;
@@ -2612,7 +2613,7 @@
   </div>
 
   <div class="hero-collage" data-parallax-layer="4">
-    <a class="hc-thumb hc-tl" href="/products/teplosnabzhenie.html" aria-label="Котельные">
+    <a class="hc-thumb hc-tl" href="#teplo-showcase" aria-label="К коллекции котельных" data-scroll-to="#teplo-showcase">
       <img src="/img/projects/buran-wood-12.jpg" alt="Котельные" loading="lazy">
       <span>Котельные</span>
     </a>
@@ -2704,7 +2705,7 @@
   </div>
 
   <!-- FEATURED: Теплоснабжение in its own row -->
-  <div class="prod-featured reveal" onclick="document.querySelector('.teplo-showcase').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;">
+  <div class="prod-featured reveal" onclick="window.smoothScrollTo ? window.smoothScrollTo(document.getElementById('teplo-showcase')) : document.getElementById('teplo-showcase').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;">
     <div class="prod-feat-img">
       <img src="/img/prod-heat.jpg" alt="Теплоснабжение" loading="lazy">
     </div>
@@ -2743,7 +2744,7 @@
   </div>
 
   <!-- ═══ ТЕПЛОСНАБЖЕНИЕ SHOWCASE — full product line ═══ -->
-  <div class="teplo-showcase">
+  <div class="teplo-showcase" id="teplo-showcase">
     <div class="teplo-showcase-head reveal">
       <div class="teplo-head-left">
         <div class="teplo-kicker">
@@ -3314,28 +3315,51 @@
     document.getElementById('nav').classList.toggle('gilt', window.scrollY > 60);
   }, { passive: true });
 
-  /* ── Fast smooth scroll ─────────────────────────────── */
+  /* ── Smooth scroll helper (Lenis-aware) ─────────────────
+     Single source of truth for in-page scroll. If Lenis is up
+     (window.lenis exposed by the init IIFE at end of body), uses
+     lenis.scrollTo. Falls back to native rAF tween. Exposed on
+     window for inline onclicks like the prod-featured tile.
+  */
+  function smoothScrollTo(target, opts) {
+    opts = opts || {};
+    var offset = (typeof opts.offset === 'number') ? opts.offset : 70;
+    var end;
+    if (typeof target === 'number') {
+      end = target;
+    } else if (target && target.getBoundingClientRect) {
+      end = target.getBoundingClientRect().top + window.scrollY - offset;
+    } else {
+      return;
+    }
+    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+      window.lenis.scrollTo(end, { duration: 1.0 });
+      return;
+    }
+    var start = window.scrollY;
+    var dur = 460;
+    var t0 = performance.now();
+    (function step(t) {
+      var p = Math.min((t - t0) / dur, 1);
+      var ease = p < .5 ? 2*p*p : -1+(4-2*p)*p;
+      window.scrollTo(0, start + (end - start) * ease);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  window.smoothScrollTo = smoothScrollTo;
+
   document.querySelectorAll('a[href^="#"]').forEach(function(a) {
     a.addEventListener('click', function(e) {
       var id = a.getAttribute('href').slice(1);
-      var end;
       if (id === '' || id === 'top') {
-        end = 0;
-      } else {
-        var el = document.getElementById(id);
-        if (!el) return;
-        end = el.getBoundingClientRect().top + window.scrollY - 70;
+        e.preventDefault();
+        smoothScrollTo(0);
+        return;
       }
+      var el = document.getElementById(id);
+      if (!el) return;
       e.preventDefault();
-      var start = window.scrollY;
-      var dur = 460;
-      var t0 = performance.now();
-      (function step(t) {
-        var p = Math.min((t - t0) / dur, 1);
-        var ease = p < .5 ? 2*p*p : -1+(4-2*p)*p;
-        window.scrollTo(0, start + (end - start) * ease);
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
+      smoothScrollTo(el);
     });
   });
 
@@ -4240,65 +4264,76 @@
     window.addEventListener('resize', onScroll);
   })();
 
-  /* ─── D1: GSAP layered parallax + Lenis smooth scroll ────────────────
-     Adapted from the React Osmo-style ParallaxComponent spec.
-     4 layers translate at different yPercent rates while user scrolls
-     past the hero, giving depth. Lenis adds smooth-scroll inertia.
+  /* ─── D1: page-wide Lenis smooth scroll + GSAP hero parallax ─────────
+     Vanilla port of the ReactLenis-root pattern (Osmo / shadcn snippet).
+     Lenis runs page-wide so every section scrolls with inertia, not just
+     the hero. window.lenis is exposed so smoothScrollTo (above) can route
+     anchor clicks through it. GSAP parallax timeline only attaches when
+     #hero[data-parallax-layers] exists on the page — other pages still
+     get smooth-scroll without the parallax cost.
   ─────────────────────────────────────────────────────────────────────── */
-  (function initHeroParallax(){
+  (function initSmoothScrollAndParallax(){
     function ready(fn){
       if (document.readyState === 'complete') fn();
       else window.addEventListener('load', fn, { once: true });
     }
     ready(function(){
-      if (typeof window.gsap === 'undefined' ||
-          typeof window.ScrollTrigger === 'undefined' ||
-          typeof window.Lenis === 'undefined') {
-        // Dependencies failed to load (offline / blocked) — fail silent.
-        return;
-      }
-      // Respect users who prefer reduced motion.
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      var trigger = document.querySelector('#hero[data-parallax-layers]');
-      if (!trigger) return;
+      var hasLenis = typeof window.Lenis !== 'undefined';
+      var hasGsap  = typeof window.gsap !== 'undefined' &&
+                     typeof window.ScrollTrigger !== 'undefined';
 
-      window.gsap.registerPlugin(window.ScrollTrigger);
-
-      var layers = [
-        { layer: '1', yPercent: 70 },
-        { layer: '2', yPercent: 55 },
-        { layer: '3', yPercent: 40 },
-        { layer: '4', yPercent: 10 }
-      ];
-
-      var tl = window.gsap.timeline({
-        scrollTrigger: {
-          trigger: trigger,
-          start: '0% 0%',
-          end:   '100% 0%',
-          scrub: 0
+      var lenis = null;
+      if (hasLenis) {
+        try {
+          lenis = new window.Lenis({
+            duration: 1.2,
+            easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }
+          });
+          window.lenis = lenis;
+        } catch (e) {
+          console.warn('Lenis init failed:', e);
+          lenis = null;
         }
-      });
+      }
 
-      layers.forEach(function(layerObj, idx){
-        var els = trigger.querySelectorAll('[data-parallax-layer="' + layerObj.layer + '"]');
-        if (!els.length) return;
-        tl.to(els, { yPercent: layerObj.yPercent, ease: 'none' }, idx === 0 ? undefined : '<');
-      });
+      if (hasGsap) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
 
-      // Lenis smooth scroll — wires its rAF into GSAP's ticker
-      try {
-        var lenis = new window.Lenis({
-          duration: 1.2,
-          easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }
-        });
-        lenis.on('scroll', window.ScrollTrigger.update);
-        window.gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
-        window.gsap.ticker.lagSmoothing(0);
-      } catch (e) {
-        // If Lenis init fails, parallax still works on native scroll.
-        console.warn('Lenis init failed:', e);
+        // Hero parallax — only attach if hero exists on this page.
+        var trigger = document.querySelector('#hero[data-parallax-layers]');
+        if (trigger) {
+          var layers = [
+            { layer: '1', yPercent: 70 },
+            { layer: '2', yPercent: 55 },
+            { layer: '3', yPercent: 40 },
+            { layer: '4', yPercent: 10 }
+          ];
+          var tl = window.gsap.timeline({
+            scrollTrigger: {
+              trigger: trigger,
+              start: '0% 0%',
+              end:   '100% 0%',
+              scrub: 0
+            }
+          });
+          layers.forEach(function(layerObj, idx){
+            var els = trigger.querySelectorAll('[data-parallax-layer="' + layerObj.layer + '"]');
+            if (!els.length) return;
+            tl.to(els, { yPercent: layerObj.yPercent, ease: 'none' }, idx === 0 ? undefined : '<');
+          });
+        }
+
+        // GSAP ticker drives Lenis when both are present (single rAF source).
+        if (lenis) {
+          lenis.on('scroll', window.ScrollTrigger.update);
+          window.gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+          window.gsap.ticker.lagSmoothing(0);
+        }
+      } else if (lenis) {
+        // No GSAP on this page — drive Lenis with native rAF.
+        (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
       }
     });
   })();
