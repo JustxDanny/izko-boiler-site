@@ -1,15 +1,12 @@
 WEBVTT
 
+NOTE
+Only the spoken line that is NOT already shown on the video's burnt-in
+lower-third is subtitled. Name/title/role (9.7–15.6s) are baked into
+the footage as a graphic, so they're intentionally not duplicated.
+Timing is word-accurate from the source audio.
+
 1
-00:00:00.500 --> 00:00:07.500
-Добрый день, меня зовут
-Бердников Дмитрий Владимирович.
-
-2
-00:00:07.500 --> 00:00:16.000
-Я руководитель Ижевского завода
-коммунального оборудования.
-
-3
-00:00:16.000 --> 00:00:21.000
-Наш завод производит блочно-модульные котельные.
+00:00:15.900 --> 00:00:18.600
+Наш завод производит
+блочно-модульные котельные.

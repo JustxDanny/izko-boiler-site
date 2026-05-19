@@ -194,6 +194,12 @@
       opacity: 0.022;
       pointer-events: none; z-index: 9999;
     }
+    /* while the video popup is open, kill the grain layer + heavy hero
+       motion — re-rasterising a full-screen SVG-noise filter over a
+       large playing video was halving the popup framerate */
+    body.hv-open::before { display: none; }
+    body.hv-open .hero-ember-field,
+    body.hv-open .hero-tracer { display: none; }
 
     /* ═══ NAV ═══════════════════════════════════════ */
     nav {
@@ -3127,7 +3133,8 @@
     /* expanded / popup state */
     .hv-backdrop {
       position: fixed; inset: 0; z-index: 1200;
-      background: rgba(6,8,12,0.88); backdrop-filter: blur(4px);
+      background: rgba(6,8,12,0.96);   /* opaque, no blur — blur over a
+                                          playing video tanks framerate */
     }
     .hv-backdrop[hidden] { display: none; }
     .hv-box.hv-expanded {
@@ -3284,6 +3291,7 @@
       box.style.cursor = 'default';
       back.hidden = false;
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('hv-open');   // kills grain/embers over the video
       box.style.top = box.style.height = box.style.width = '';  // let .hv-expanded CSS size it
       expanded = true;
       raiseCues(true);
@@ -3296,6 +3304,7 @@
       if(ph.parentNode) ph.parentNode.replaceChild(box, ph);
       back.hidden = true;
       document.body.style.overflow = '';
+      document.body.classList.remove('hv-open');
       expanded = false;
       raiseCues(false);
       sizeToHero();
