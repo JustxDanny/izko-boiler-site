@@ -3044,9 +3044,12 @@
   <!-- ── Hero video block (4×4cm, click → centred popup) ── -->
   <style>
     .hv-box {
-      position: absolute; top: 50%; right: calc(4rem + 3cm); transform: translateY(-50%);
-      width: 6cm; height: 6cm; z-index: 5;
-      border-radius: 14px; overflow: hidden;
+      position: absolute; right: calc(4rem + 3cm);
+      /* top / height / width set by JS to span the hero text column
+         (top of ИЗКО → bottom of «Заказать звонок»). Values below are
+         only a pre-JS fallback. */
+      top: 16%; height: 66%; width: 38vw; max-width: 60vw;
+      z-index: 5; border-radius: 14px; overflow: hidden;
       background: #000; border: 1px solid var(--border-g);
       box-shadow: 0 16px 48px rgba(0,0,0,0.5);
       cursor: zoom-in;
@@ -3075,11 +3078,29 @@
     .hv-box.is-playing .hv-play-overlay { opacity: 0; pointer-events: none; }
     .hv-ctrls {
       position: absolute; left: 0; right: 0; bottom: 0;
-      display: flex; align-items: center; gap: 0.3rem;
-      padding: 0.35rem 0.45rem;
-      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      display: flex; flex-direction: column; gap: 0.35rem;
+      padding: 0.4rem 0.55rem 0.55rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
       cursor: default;
     }
+    .hv-row { display: flex; align-items: center; gap: 0.3rem; }
+    /* scrub / replay bar (YT-Shorts style) */
+    .hv-seek {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 4px; border-radius: 4px;
+      background: rgba(255,255,255,0.28); cursor: pointer;
+      flex-shrink: 0;
+    }
+    .hv-seek::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--gold); border: 0; cursor: pointer;
+    }
+    .hv-seek::-moz-range-thumb {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--gold); border: 0; cursor: pointer;
+    }
+    .hv-time { font-family: var(--font-body); font-size: 0.6rem;
+               color: rgba(255,255,255,0.7); white-space: nowrap; flex-shrink: 0; }
     .hv-btn {
       background: none; border: 0; cursor: pointer; color: #fff;
       width: 26px; height: 26px; border-radius: 50%;
@@ -3140,12 +3161,16 @@
       <i class="fas fa-play"></i>
     </button>
     <div class="hv-ctrls" id="hvCtrls">
-      <button class="hv-btn" id="vidPlay" type="button" aria-label="Пуск / пауза"><i class="fas fa-play"></i></button>
-      <button class="hv-btn" id="vidMute" type="button" aria-label="Звук" aria-pressed="true"><i class="fas fa-volume-xmark"></i></button>
-      <input class="hv-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Громкость">
-      <span class="hv-spacer"></span>
-      <span class="hv-hint">Звук выключен — нажмите для звука</span>
-      <button class="hv-btn" id="vidFs" type="button" aria-label="Крупно / свернуть"><i class="fas fa-expand"></i></button>
+      <input class="hv-seek" id="vidSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотка видео">
+      <div class="hv-row">
+        <button class="hv-btn" id="vidPlay" type="button" aria-label="Пуск / пауза"><i class="fas fa-play"></i></button>
+        <button class="hv-btn" id="vidMute" type="button" aria-label="Звук" aria-pressed="true"><i class="fas fa-volume-xmark"></i></button>
+        <input class="hv-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Громкость">
+        <span class="hv-time" id="vidTime">0:00 / 0:00</span>
+        <span class="hv-spacer"></span>
+        <span class="hv-hint">Звук выключен — нажмите для звука</span>
+        <button class="hv-btn" id="vidFs" type="button" aria-label="Крупно / свернуть"><i class="fas fa-expand"></i></button>
+      </div>
     </div>
   </div>
   <div class="hv-backdrop" id="hvBackdrop" hidden></div>
@@ -3162,8 +3187,64 @@
     var ctrls= document.getElementById('hvCtrls');
     var back = document.getElementById('hvBackdrop');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seek = document.getElementById('vidSeek');
+    var timeEl = document.getElementById('vidTime');
     var ph = document.createComment('hv-box');     // placeholder for reparent
     var expanded = false;
+    var seeking = false;
+
+    /* size the block to span the hero text column: top of ИЗКО →
+       bottom of «Заказать звонок». Width = height × video aspect so
+       the whole frame fits with no bars/stretch. Desktop only. */
+    function sizeToHero(){
+      if(expanded) return;
+      var hero = document.getElementById('hero');
+      var content = hero && hero.querySelector('.hero-content');
+      if(!hero || !content) return;
+      if(window.matchMedia('(max-width: 1024px)').matches){
+        box.style.top = box.style.height = box.style.width = '';   // CSS handles mobile
+        return;
+      }
+      var hr = hero.getBoundingClientRect();
+      var cr = content.getBoundingClientRect();
+      var h  = Math.round(cr.height);
+      box.style.top    = Math.round(cr.top - hr.top) + 'px';
+      box.style.height = h + 'px';
+      box.style.width  = Math.round(h * (848/624)) + 'px';
+    }
+    window.addEventListener('resize', sizeToHero);
+    window.addEventListener('load', sizeToHero);
+    setTimeout(sizeToHero, 300);  sizeToHero();
+
+    /* raise subtitles ~1cm off the bottom while expanded */
+    function raiseCues(up){
+      try{
+        var tt = v.textTracks && v.textTracks[0]; if(!tt || !tt.cues) return;
+        for(var i=0;i<tt.cues.length;i++){
+          var c = tt.cues[i];
+          if(up){ c.snapToLines = false; c.line = 84; }     /* 84% from top ≈ +1cm up */
+          else  { c.snapToLines = true;  c.line = 'auto'; }
+        }
+      }catch(e){}
+    }
+    v.addEventListener('loadedmetadata', function(){ raiseCues(expanded); });
+
+    /* scrub / replay bar */
+    function fmt(t){ t=Math.max(0,t|0); var m=(t/60)|0, s=t%60; return m+':'+(s<10?'0':'')+s; }
+    function syncSeek(){
+      if(seeking || !v.duration) return;
+      seek.value = (v.currentTime / v.duration) * 100;
+      timeEl.textContent = fmt(v.currentTime)+' / '+fmt(v.duration);
+    }
+    v.addEventListener('timeupdate', syncSeek);
+    v.addEventListener('loadedmetadata', syncSeek);
+    seek.addEventListener('click', function(e){ e.stopPropagation(); });
+    seek.addEventListener('input', function(){
+      seeking = true;
+      if(v.duration) v.currentTime = (parseFloat(seek.value)/100) * v.duration;
+      timeEl.textContent = fmt(v.currentTime)+' / '+fmt(v.duration||0);
+    });
+    seek.addEventListener('change', function(){ seeking = false; });
 
     v.muted = true; v.volume = 0;                  // muted until user acts
     // show subtitles even with custom (non-native) controls
@@ -3203,7 +3284,9 @@
       box.style.cursor = 'default';
       back.hidden = false;
       document.body.style.overflow = 'hidden';
+      box.style.top = box.style.height = box.style.width = '';  // let .hv-expanded CSS size it
       expanded = true;
+      raiseCues(true);
       fs.querySelector('i').className = 'fas fa-compress';
     }
     function collapse(){
@@ -3214,6 +3297,8 @@
       back.hidden = true;
       document.body.style.overflow = '';
       expanded = false;
+      raiseCues(false);
+      sizeToHero();
       fs.querySelector('i').className = 'fas fa-expand';
     }
     box.addEventListener('click', function(){ expanded ? collapse() : expand(); });
