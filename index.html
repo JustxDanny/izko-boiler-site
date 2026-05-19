@@ -199,7 +199,7 @@
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 4rem; height: 70px;
+      padding: 0 3.4rem; height: 60px;
       background: rgba(16, 19, 28, 0.97);
       backdrop-filter: blur(24px) saturate(1.4);
       border-bottom: 1px solid rgba(201, 164, 53, 0.18);
@@ -224,13 +224,13 @@
     .logo:hover { opacity: 0.85; }
     .logo:hover .logo-mark em { color: var(--gold-lt); }
     .logo-ico {
-      height: 3rem; width: auto; display: block;
+      height: 2.55rem; width: auto; display: block;
       transition: transform 0.35s ease;
     }
     .logo:hover .logo-ico { transform: rotate(18deg); }
     .logo-mark {
       font-family: var(--font-display);
-      font-size: 2.4rem; letter-spacing: 0.12em;
+      font-size: 2.05rem; letter-spacing: 0.12em;
       color: var(--text); line-height: 1;
       border-bottom: 4px solid var(--gold);
       padding-bottom: 0.2rem;
@@ -244,7 +244,7 @@
     .nav-links a {
       position: relative;
       font-family: var(--font-body);
-      font-size: 0.78rem; font-weight: 600;
+      font-size: 0.67rem; font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--muted-lt);
       padding: 0.5rem 0;
@@ -277,13 +277,13 @@
     .nav-r { display: flex; align-items: center; gap: 1.75rem; }
     .nav-ph {
       font-family: var(--font-body);
-      font-size: 0.9rem; color: var(--muted-lt);
+      font-size: 0.78rem; color: var(--muted-lt);
     }
 
     .cta {
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: var(--font-body);
-      font-size: 0.82rem; font-weight: 700;
+      font-size: 0.70rem; font-weight: 700;
       letter-spacing: 0.09em; text-transform: uppercase;
       padding: 0.55rem 1.6rem;
       background: var(--gold); color: #0B0D12;
@@ -305,23 +305,22 @@
       background: var(--gold-dim); box-shadow: none;
     }
 
-    /* ═══ HERO — Direction 1 (literal Alexey) ═══════════════ */
+    /* ═══ HERO — Variant A: cinematic single photo ═══════════ */
     #hero {
       position: relative; min-height: 100vh;
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      align-items: center;
-      gap: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       padding: 8rem 4rem 6rem;
-      overflow: hidden;
+      overflow: clip;
     }
 
     .hero-bg {
       position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 100% 80% at 80% 60%, rgba(12, 28, 70, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 100% 80% at 80% 60%, rgba(12, 28, 70, 0.4) 0%, transparent 60%),
         radial-gradient(ellipse 50% 60% at 0% 100%, rgba(201, 164, 53, 0.06) 0%, transparent 50%),
-        rgba(11, 13, 18, 0.62);
+        rgba(11, 13, 18, 0.45);
     }
 
     .hero-grid {
@@ -384,7 +383,7 @@
       display: flex; align-items: center; gap: 0.9rem;
       margin-bottom: 1.5rem;
       font-family: var(--font-body);
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
@@ -436,7 +435,7 @@
     }
     .pillar-desc {
       font-family: var(--font-body);
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       font-weight: 400;
       color: var(--muted-lt);
       line-height: 1.4;
@@ -598,18 +597,10 @@
       pointer-events: none;
     }
 
-    /* Hero responsive (D1) */
+    /* Hero responsive (Variant A — cinematic) */
     @media (max-width: 1180px) {
       #hero {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
         padding: 7rem 2.5rem 4.5rem;
-      }
-      .hero-collage {
-        max-width: 100%;
-        justify-self: stretch;
-        aspect-ratio: 16 / 9;
-        transform: none; /* drop the 30% page-shift on tablet+mobile */
       }
       .hero-watermark { display: none; }
     }
@@ -632,23 +623,9 @@
       .hero-mark-text { font-size: 3.5rem; }
       .hero-wordmark { font-size: 1.25rem; }
       .pillar-name { font-size: 0.82rem; letter-spacing: 0.14em; }
-      .pillar-desc { font-size: 0.74rem; }
+      .pillar-desc { font-size: 0.82rem; }
       .hero-actions .cta { width: 100%; max-width: 320px; justify-content: center; }
 
-      /* Collage stacks on mobile: video full-width on top, 4 thumbs in 2x2 below */
-      .hero-collage {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto auto;
-        aspect-ratio: auto;
-        transform: none;
-      }
-      .hc-video { grid-column: 1 / span 2; grid-row: 1; aspect-ratio: 16 / 10; }
-      .hc-tl { grid-column: 1; grid-row: 2; aspect-ratio: 1; }
-      .hc-r1 { grid-column: 2; grid-row: 2; aspect-ratio: 1; }
-      .hc-r2 { grid-column: 1; grid-row: 3; aspect-ratio: 1; }
-      .hc-r3 { grid-column: 2; grid-row: 3; aspect-ratio: 1; }
-      .hc-thumb span { font-size: 0.52rem; bottom: 0.3rem; left: 0.35rem; right: 0.35rem; }
-      .hc-video-play { width: 60px; height: 60px; font-size: 1.3rem; }
     }
 
     /* ═══ STATS ════════════════════════════════════════ */
@@ -697,7 +674,7 @@
     .chapter {
       display: flex; flex-direction: column;
       align-items: center; text-align: center;
-      margin-bottom: 4rem;
+      margin-bottom: 0.75rem;
     }
     .chapter-rule {
       display: flex; align-items: center;
@@ -752,7 +729,7 @@
     }
 
     /* ═══ SECTION WRAPPER ══════════════════════════════ */
-    .sec { padding: 7rem 4rem; }
+    .sec { padding: 1.5rem 4rem; }
 
     /* ═══ PRODUCTS ═════════════════════════════════════ */
     #products {
@@ -1188,7 +1165,7 @@
     @media (max-width: 1060px) {
       nav { padding: 0 1.75rem; }
       .nav-links { display: none; }
-      .sec { padding: 5rem 1.75rem; }
+      .sec { padding: 1rem 1.75rem; }
       #hero { padding: 8rem 1.75rem 5rem; }
       .prod-grid { grid-template-columns: 1fr 1fr; }
       .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
@@ -1230,16 +1207,18 @@
       width: 100%; height: 100%;
       object-fit: cover; object-position: center;
       opacity: 0;
-      filter: brightness(0.45) saturate(0.65);
+      filter: brightness(0.62) saturate(0.82);
       transition: opacity 1.8s ease-in-out;
     }
-    .hero-slide.active { opacity: 0.58; }
+    .hero-slide.active { opacity: 0.78; }
 
     /* re-ensure hero content is above photo */
-    .hero-bg   { z-index: 2; }
-    .hero-grid { z-index: 3; }
-    .hero-watermark { z-index: 4; }
-    .hero-content   { z-index: 5; }
+    .hero-bg              { z-index: 2; }
+    .hero-photo-gradient  { z-index: 3; }
+    .hero-grid            { z-index: 4; }
+    .hero-watermark       { z-index: 5; }
+    .hero-content         { z-index: 6; }
+    .hero-tick-frame      { z-index: 6; }
 
     /* ═══ HERO GALLERY SLIDER ══════════════════════════════════ */
     .hero-gallery {
@@ -1430,7 +1409,12 @@
     /* About section – photo above feature grid */
     .about-right {
       display: flex; flex-direction: column; gap: 1.25rem;
+      min-width: 0;
     }
+    /* slider was a full-width section (max-width:1000px); inside the
+       2-col about grid it must fill its column, not force it to 1000px */
+    .about-right .proj-slider-outer { max-width: 100%; }
+    .about-text { min-width: 0; }
 
     .map-wrap {
       max-width: 1200px; margin: 3rem auto 0;
@@ -1686,8 +1670,8 @@
 
     /* ═══ LIGHT THEME ═══════════════════════════════════════════════════════ */
     [data-theme="light"] {
-      --bg:        #F6F3EE;
-      --bg2:       #EDE9E2;
+      --bg:        #EDEEF6;
+      --bg2:       #E2E4EF;
       --card:      #FFFFFF;
       --card-h:    #F8F4EE;
       --gold:      #9A7710;
@@ -1704,15 +1688,15 @@
     [data-theme="light"] body { background: var(--bg); color: var(--text); }
     [data-theme="light"] body::before { opacity: 0; }
     [data-theme="light"] nav {
-      background: rgba(246,243,238,0.92);
+      background: rgba(237,238,246,0.92);
       border-bottom-color: rgba(0,0,0,0.09);
     }
     [data-theme="light"] nav.gilt { border-bottom-color: rgba(154,119,16,0.20); }
     [data-theme="light"] .hero-bg {
       background:
-        radial-gradient(ellipse 100% 80% at 80% 60%, rgba(180,210,250,0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 100% 80% at 80% 60%, rgba(12,28,70,0.35) 0%, transparent 60%),
         radial-gradient(ellipse 50% 60% at 0% 100%, rgba(201,164,53,0.06) 0%, transparent 50%),
-        rgba(246,243,238,0.62);
+        rgba(11,13,18,0.30);
     }
     [data-theme="light"] .hero-grid {
       background-image:
@@ -1720,7 +1704,7 @@
         linear-gradient(90deg, rgba(50,70,130,0.05) 1px, transparent 1px);
     }
     [data-theme="light"] .hero-slide {
-      opacity: 0.28; filter: brightness(0.85) saturate(0.68);
+      opacity: 0.78; filter: brightness(0.72) saturate(0.80);
     }
     [data-theme="light"] .hero-watermark {
       -webkit-text-stroke: 1.5px rgba(154,119,16,0.07);
@@ -1735,11 +1719,38 @@
     [data-theme="light"] .fg input::placeholder,
     [data-theme="light"] .fg textarea::placeholder { color: var(--muted); opacity:0.7; }
     [data-theme="light"] .fg select option { background: #fff; }
-    [data-theme="light"] footer { background: #E2DED7; }
+    [data-theme="light"] footer { background: #D8DAE8; }
     [data-theme="light"] .prod-img img,
     [data-theme="light"] .about-photo img { filter: brightness(0.78) saturate(0.80); }
-    [data-theme="light"] .nav-mobile-menu { background: rgba(246,243,238,0.97); }
+    [data-theme="light"] .nav-mobile-menu { background: rgba(237,238,246,0.97); }
     [data-theme="light"] .nav-mobile-menu a { color: var(--muted); border-color: rgba(0,0,0,0.08); }
+    /* ── Light mode contrast fixes ── */
+    [data-theme="light"] .chapter-tag .label { color: #5C4008; }
+    [data-theme="light"] .chapter-tag .diamond { background: #5C4008; opacity: 0.75; }
+    [data-theme="light"] .chapter-rule-line { background: linear-gradient(90deg, transparent, rgba(92,64,8,0.38) 40%, rgba(92,64,8,0.38) 60%, transparent); }
+    [data-theme="light"] .chapter-num { color: #5C4008; opacity: 0.9; }
+    [data-theme="light"] .chapter-title { color: #18191E; }
+    [data-theme="light"] .chapter-sub { color: #374252; }
+    [data-theme="light"] .family-kicker { color: #5C4008; }
+    [data-theme="light"] .family-name { color: #18191E; }
+    [data-theme="light"] .family-story { color: #374252; }
+    [data-theme="light"] .family-link { color: #5C4008; border-color: #5C4008; }
+    [data-theme="light"] .pillar-name { color: #FFFFFF; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+    [data-theme="light"] .pillar-desc { color: rgba(255,255,255,0.82); text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    [data-theme="light"] .stat-n { color: var(--gold); }
+    [data-theme="light"] .stat-unit { color: #5C4008; }
+    [data-theme="light"] .stat-label { color: #374252; }
+    [data-theme="light"] .tf-num,
+    [data-theme="light"] .tf-lbl { color: rgba(24,25,30,0.7); }
+    [data-theme="light"] .hero-wordmark { color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
+    [data-theme="light"] .hero-wordmark .gilt { color: var(--gold); text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
+    [data-theme="light"] .hero-mark-text { color: #FFFFFF; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+    [data-theme="light"] .hero-locale span { color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    [data-theme="light"] .prod-kpi-val { color: #5C4008; }
+    [data-theme="light"] .prod-kpi-label { color: #374252; }
+    [data-theme="light"] .hms-btn { background: rgba(246,243,238,0.88); border-color: rgba(0,0,0,0.20); color: #374252; }
+    [data-theme="light"] .hms-btn.active,
+    [data-theme="light"] .hms-btn:hover { background: rgba(92,64,8,0.12); border-color: #5C4008; color: #5C4008; }
     /* product page light overrides */
     [data-theme="light"] .pg-header {
       background: linear-gradient(180deg, rgba(154,119,16,0.05) 0%, transparent 100%);
@@ -1792,7 +1803,7 @@
 
     .nav-mobile-menu {
       display: none; position: fixed;
-      top: 70px; left: 0; right: 0; z-index: 199;
+      top: 60px; left: 0; right: 0; z-index: 199;
       background: rgba(11,13,18,0.97);
       backdrop-filter: blur(24px) saturate(1.4);
       border-bottom: 1px solid var(--border-g);
@@ -1831,12 +1842,12 @@
 
       #hero { padding: 5.5rem 1.25rem 3.5rem; min-height: auto; }
       .hero-title { font-size: clamp(2rem,9vw,3rem); line-height: 1.05; }
-      .hero-tagline { font-size: clamp(0.9rem,3.5vw,1.1rem); }
-      .hero-desc { font-size: 0.9rem; }
+      .hero-tagline { font-size: clamp(1.0rem,3.5vw,1.2rem); }
+      .hero-desc { font-size: 1.0rem; }
       .hero-actions { flex-direction: column; align-items: stretch; gap: 0.65rem; }
       .hero-actions .cta { justify-content: center; max-width: 300px; width: 100%; }
 
-      .sec { padding: 3.5rem 1.25rem; }
+      .sec { padding: 1.25rem 1.25rem; }
 
       /* Stats 2×2 */
       .stats-inner { grid-template-columns: 1fr 1fr; }
@@ -2029,6 +2040,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
+      .hero-ember-field { display: none; }
       .hero-slide    { transition: none; }
       .hg-track, .about-slider-track { transition: none; }
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -2516,6 +2528,57 @@
       100% { transform: translateX(130vw) rotate(18deg); opacity: 0; }
     }
 
+    /* ── Hero ember drift (ported from catalogue Demo 2, slowed ~2x) ──
+       Catalogue rises in 3.6s; hero embers float 6.5–10s over a taller
+       240px path so they read as lazy heat embers, not sparks. Sits at
+       z-index 3: above photo/gradient (1–2), below tracer (4)/content (6).
+       No data-parallax-layer — drifts on its own clock, independent of
+       the GSAP hero scroll so the two motions don't compound. */
+    @keyframes hero-ember-rise {
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      12%  { opacity: 0.65; }
+      80%  { opacity: 0.35; }
+      100% { transform: translateY(-240px) translateX(var(--ex, 14px)) scale(0.45); opacity: 0; }
+    }
+    .hero-ember-field {
+      position: absolute; inset: 0;
+      z-index: 3; pointer-events: none; overflow: hidden;
+    }
+    .hero-ember {
+      position: absolute; bottom: 8%;
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 7px 2px rgba(201, 164, 53, 0.45);
+      opacity: 0;
+      animation: hero-ember-rise 8s ease-in infinite;
+      will-change: transform, opacity;
+    }
+    /* Every 4th ember runs warm-orange + smaller, for depth variety */
+    .hero-ember:nth-child(4n) {
+      width: 3px; height: 3px;
+      background: var(--ember);
+      box-shadow: 0 0 6px 2px rgba(217, 123, 60, 0.4);
+    }
+    /* 16 embers — spread across width, varied delay/drift/duration so
+       the field never visibly loops or pulses in sync */
+    .hero-ember:nth-child(1)  { left: 6%;  animation-delay: 0s;    animation-duration: 7.5s; --ex: 10px; }
+    .hero-ember:nth-child(2)  { left: 13%; animation-delay: 1.8s;  animation-duration: 9s;   --ex: -8px; }
+    .hero-ember:nth-child(3)  { left: 20%; animation-delay: 3.4s;  animation-duration: 6.5s; --ex: 14px; }
+    .hero-ember:nth-child(4)  { left: 27%; animation-delay: 0.9s;  animation-duration: 10s;  --ex: -12px; }
+    .hero-ember:nth-child(5)  { left: 34%; animation-delay: 2.6s;  animation-duration: 8s;   --ex: 7px; }
+    .hero-ember:nth-child(6)  { left: 41%; animation-delay: 4.2s;  animation-duration: 7s;   --ex: -10px; }
+    .hero-ember:nth-child(7)  { left: 48%; animation-delay: 1.2s;  animation-duration: 9.5s; --ex: 16px; }
+    .hero-ember:nth-child(8)  { left: 55%; animation-delay: 3s;    animation-duration: 6.5s; --ex: -6px; }
+    .hero-ember:nth-child(9)  { left: 62%; animation-delay: 5s;    animation-duration: 8.5s; --ex: 12px; }
+    .hero-ember:nth-child(10) { left: 69%; animation-delay: 0.4s;  animation-duration: 10s;  --ex: -14px; }
+    .hero-ember:nth-child(11) { left: 76%; animation-delay: 2.2s;  animation-duration: 7.5s; --ex: 8px; }
+    .hero-ember:nth-child(12) { left: 83%; animation-delay: 4.6s;  animation-duration: 9s;   --ex: -9px; }
+    .hero-ember:nth-child(13) { left: 90%; animation-delay: 1.6s;  animation-duration: 6.5s; --ex: 13px; }
+    .hero-ember:nth-child(14) { left: 30%; animation-delay: 5.4s;  animation-duration: 8s;   --ex: -7px; }
+    .hero-ember:nth-child(15) { left: 58%; animation-delay: 6s;    animation-duration: 9.5s; --ex: 11px; }
+    .hero-ember:nth-child(16) { left: 86%; animation-delay: 3.8s;  animation-duration: 7s;   --ex: -11px; }
+    @media (max-width: 768px) { .hero-ember-field { display: none; } }
+
     /* ═══ LIGHT THEME OVERRIDES FOR NEW COMPONENTS ════════════════════════ */
     [data-theme="light"] .teplo-showcase::before {
       background:
@@ -2548,7 +2611,7 @@
       .theme-toggle-lbl { display: none; }
 
       #hero { padding: 5rem 1rem 3rem; }
-      .sec  { padding: 3rem 1rem; }
+      .sec  { padding: 1rem 1rem; }
 
       .prod-grid { grid-template-columns: 1fr; }
       .prod-feat-img { height: 160px; min-height: 160px; }
@@ -2562,6 +2625,308 @@
       footer { padding: 1.5rem 1rem; }
       .teplo-modal-overlay, .g-lb-overlay { padding: 0.75rem; }
       .g-lb { padding: 0.75rem; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       LANDING 2026 — new sections CSS
+       Variant A: cinematic hero, production §2, families §3, cases §4, closing CTA §5
+    ═══════════════════════════════════════════════════════════════ */
+
+    /* Hero: single cinematic photo + soft gradient overlay */
+    .hero-photo-gradient {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg,
+        rgba(19,22,29,.82) 0%,
+        rgba(19,22,29,.28) 55%,
+        rgba(19,22,29,.58) 100%
+      );
+      pointer-events: none;
+    }
+    /* Hero media switcher */
+    .hero-media-switcher { position: absolute; bottom: calc(1.75rem + 1cm); right: calc(1.75rem + 3cm); display: flex; gap: .5rem; z-index: 7; }
+    .hms-btn { background: rgba(13,15,20,.55); border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.7); padding: .35rem .85rem; border-radius: 2rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s, border-color .2s, color .2s; display: inline-flex; align-items: center; gap: .4rem; }
+    .hms-btn.active, .hms-btn:hover { background: rgba(201,164,53,.22); border-color: var(--gold); color: var(--gold); }
+    .hero-slide-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; opacity: .7; }
+
+    /* ─── §2 Production capabilities ──── */
+    .sec-production { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .prod-factory-photo {
+      max-width: 1440px; margin: 0 auto 0.5rem;
+      border-radius: 12px; overflow: hidden;
+      height: 60vh; min-height: 320px;
+      border: 1px solid var(--border);
+    }
+    .prod-factory-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%;
+      filter: brightness(0.88) saturate(0.92);
+      display: block;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .prod-factory-photo:hover img { transform: scale(1.02); }
+
+    .prod-kpi-band {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .prod-kpi {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .prod-kpi:last-child { border-right: none; }
+    .prod-kpi-val {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600; color: var(--gold);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .prod-kpi-lbl {
+      font-size: 0.78rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      line-height: 1.4;
+    }
+    @media (max-width: 768px) {
+      .prod-factory-photo { height: 48vh; }
+      .prod-kpi-band { grid-template-columns: 1fr 1fr; }
+      .prod-kpi:nth-child(2) { border-right: none; }
+      .prod-kpi:nth-child(3) { border-top: 1px solid var(--border); }
+      .prod-kpi:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+    }
+    @media (max-width: 480px) {
+      .prod-kpi-band { grid-template-columns: 1fr; }
+      .prod-kpi { border-right: none; border-bottom: 1px solid var(--border); }
+      .prod-kpi:last-child { border-bottom: none; }
+    }
+
+    /* ─── §3 Two families — Variant A full-width rows ──── */
+    .families-section { background: var(--bg); }
+
+    .family-row {
+      max-width: 1400px; margin: 0 auto 1.5rem;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 0;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 460px;
+    }
+    .family-row:last-child { margin-bottom: 0; }
+
+    /* Mirror: photo right for row 2 */
+    .family-row-mirror { grid-template-columns: 5fr 7fr; }
+    .family-row-mirror .family-photo { order: 2; }
+    .family-row-mirror .family-body { order: 1; }
+
+    .family-photo {
+      position: relative; overflow: hidden;
+      min-height: 360px;
+    }
+    .family-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.68) saturate(0.82);
+      display: block;
+      transition: filter 0.6s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .family-row:hover .family-photo img {
+      filter: brightness(0.80) saturate(1);
+      transform: scale(1.03);
+    }
+
+    .family-body {
+      padding: 4rem 4rem;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+    }
+    .family-row-mirror .family-body { border-left: none; border-right: 1px solid var(--border); }
+
+    .family-kicker {
+      font-family: var(--font-body);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      display: block;
+    }
+    .family-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 600; letter-spacing: 0.04em;
+      color: var(--text); line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .family-story {
+      font-family: var(--font-body);
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.75; margin-bottom: 2.5rem;
+      max-width: 420px;
+    }
+    .family-link {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(201, 164, 53, 0.35);
+      padding-bottom: 0.2rem;
+      align-self: flex-start;
+      transition: gap 0.3s, border-color 0.3s;
+    }
+    .family-link:hover { gap: 0.9rem; border-color: var(--gold); }
+
+    @media (max-width: 1024px) {
+      .family-row,
+      .family-row-mirror {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .family-row-mirror .family-photo { order: 1; }
+      .family-row-mirror .family-body { order: 2; border-right: none; border-top: 1px solid var(--border); }
+      .family-body { border-left: none; border-top: 1px solid var(--border); padding: 2.5rem 2rem; }
+      .family-photo { min-height: 300px; }
+    }
+    @media (max-width: 768px) {
+      .family-row { margin-bottom: 1rem; }
+      .family-photo { min-height: 220px; }
+      .family-body { padding: 2rem 1.5rem; }
+      .family-name { font-size: 2.2rem; }
+      .family-story { font-size: 0.95rem; margin-bottom: 1.75rem; }
+    }
+
+    /* ─── §4 Cases bento ──── */
+    .sec-cases { background: var(--bg2); border-top: 1px solid var(--border); }
+
+    .cases-bento {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+    }
+
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s var(--ease-out);
+      cursor: default;
+    }
+    .case-card:hover {
+      border-color: var(--border-g);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,164,53,0.08);
+      transform: translateY(-4px);
+    }
+    .case-card-large {
+      grid-column: 1 / span 2;
+    }
+    .case-card-large .case-photo { height: 340px; }
+
+    .case-photo {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .case-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.62) saturate(0.8);
+      display: block;
+      transition: transform 0.65s var(--ease-out), filter 0.4s;
+    }
+    .case-card:hover .case-photo img {
+      transform: scale(1.05);
+      filter: brightness(0.78) saturate(1);
+    }
+    .case-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 55%, rgba(11,13,18,0.85) 100%);
+      pointer-events: none;
+    }
+
+    .case-body {
+      padding: 1.5rem 1.75rem 1.75rem;
+    }
+    .case-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.8;
+      margin-bottom: 0.55rem;
+    }
+    .case-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem; letter-spacing: 0.03em;
+      color: var(--text); margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+    .case-card-large .case-title { font-size: 1.65rem; }
+    .case-outcome {
+      font-size: 0.85rem; color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 768px) {
+      .cases-bento { grid-template-columns: 1fr; }
+      .case-card-large { grid-column: 1; }
+      .case-card-large .case-photo { height: 220px; }
+      .case-title { font-size: 1.1rem; }
+      .case-card-large .case-title { font-size: 1.3rem; }
+    }
+
+    /* ─── §5 Closing CTA band ──── */
+    .sec-cta-closing {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 9rem 4rem;
+    }
+    .cta-closing-inner {
+      max-width: 780px; margin: 0 auto;
+      text-align: center;
+    }
+    .cta-closing-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      font-weight: 600; letter-spacing: 0.02em;
+      color: var(--text); line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .cta-closing-sub {
+      font-family: var(--font-body);
+      font-size: 1.08rem; color: var(--muted);
+      line-height: 1.65; margin-bottom: 3rem;
+      max-width: 560px; margin-left: auto; margin-right: auto;
+    }
+    .cta-closing-form { text-align: left; }
+    .cta-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .cta-form-grid .fg:last-child {
+      grid-column: 1 / span 2;
+    }
+    .cta-closing-form .submit-btn {
+      display: flex; margin: 0 auto;
+      padding: 1rem 3rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .sec-cta-closing { padding: 5rem 1.5rem; }
+      .cta-form-grid { grid-template-columns: 1fr; }
+      .cta-form-grid .fg:last-child { grid-column: 1; }
+      .cta-closing-headline { font-size: 2.4rem; }
+    }
+    @media (max-width: 480px) {
+      .sec-cta-closing { padding: 4rem 1.25rem; }
     }
   </style>
 </head>
@@ -2580,8 +2945,9 @@
     <span class="logo-mark">ИЗ<em>КО</em></span>
   </a>
   <ul class="nav-links">
-    <li><a href="#products">Каталог</a></li>
-    <li><a href="#about">О компании</a></li>
+    <li><a href="/catalog/">Каталог</a></li>
+    <li><a href="#about">Производство</a></li>
+    <li><a href="#families">Продукция</a></li>
     <li><a href="#tech">Проекты</a></li>
     <li><a href="#contact">Контакты</a></li>
   </ul>
@@ -2598,8 +2964,9 @@
   </div>
 </nav>
 <div class="nav-mobile-menu" id="navMobileMenu">
-  <a href="#products">Каталог</a>
-  <a href="#about">О компании</a>
+  <a href="/catalog/">Каталог</a>
+  <a href="#about">Производство</a>
+  <a href="#families">Продукция</a>
   <a href="#tech">Проекты</a>
   <a href="#contact">Контакты</a>
   <a href="#contact" class="mob-cta">Заказать</a>
@@ -2609,14 +2976,27 @@
 <section id="hero" data-parallax-layers>
   <div class="hero-bg" data-parallax-layer="1"></div>
   <div class="hero-photo" id="heroSlideshow" data-parallax-layer="1">
-    <img src="/img/hero-slide2.jpg"  alt="" class="hero-slide active" loading="eager" decoding="async"/>
-    <img src="/img/prod-heat.jpg"    alt="" class="hero-slide" loading="lazy"  decoding="async"/>
-    <img src="/img/about-factory.jpg" alt="" class="hero-slide" loading="lazy"  decoding="async"/>
-    <img src="/img/hero-slide3.jpg"  alt="" class="hero-slide" loading="lazy"  decoding="async"/>
-    <img src="/img/hero-bg.jpg"      alt="" class="hero-slide" loading="lazy"  decoding="async"/>
+    <!-- TODO_DANIEL: add video src when ready — e.g. src="/video/hero-promo.mp4" -->
+    <video id="heroVideo" class="hero-slide-video" src="" playsinline preload="none" style="display:none"></video>
+    <img src="/img/hero-slide2.jpg"   alt="" class="hero-slide active" loading="eager" decoding="async"/>
+    <img src="/img/prod-heat.jpg"     alt="" class="hero-slide" loading="lazy" decoding="async"/>
+    <img src="/img/about-factory.jpg" alt="" class="hero-slide" loading="lazy" decoding="async"/>
+    <img src="/img/hero-slide3.jpg"   alt="" class="hero-slide" loading="lazy" decoding="async"/>
+    <img src="/img/hero-bg.jpg"       alt="" class="hero-slide" loading="lazy" decoding="async"/>
   </div>
+  <div class="hero-media-switcher" data-parallax-layer="6">
+    <button class="hms-btn hms-photo active" data-hms="photo" type="button"><i class="fas fa-image"></i> Фото</button>
+    <button class="hms-btn hms-video" data-hms="video" type="button"><i class="fas fa-play"></i> Видео</button>
+  </div>
+  <div class="hero-photo-gradient" data-parallax-layer="2"></div>
   <div class="hero-grid" data-parallax-layer="2"></div>
   <div class="hero-tracer"></div>
+  <div class="hero-ember-field" aria-hidden="true">
+    <span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span>
+    <span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span>
+    <span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span>
+    <span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span><span class="hero-ember"></span>
+  </div>
   <div class="hero-watermark" data-parallax-layer="3">ИЗКО</div>
 
   <div class="hero-content" data-parallax-layer="4">
@@ -2636,7 +3016,7 @@
     <div class="hero-pillars-grid">
       <div class="pillar">
         <span class="pillar-name">Производство</span>
-        <span class="pillar-desc">собственный завод 3 000 м² в Ижевске</span>
+        <span class="pillar-desc">собственный завод 3&nbsp;000 м² в Ижевске</span>
       </div>
       <div class="pillar-sep"></div>
       <div class="pillar">
@@ -2651,7 +3031,8 @@
     </div>
 
     <div class="hero-actions">
-      <a href="#contact" class="cta"><i class="fas fa-phone"></i> Заказать звонок</a>
+      <a href="/catalog/" class="cta cta-primary">Каталог оборудования <i class="fas fa-arrow-right"></i></a>
+      <a href="#contact" class="cta cta-ghost"><i class="fas fa-phone"></i> Заказать звонок</a>
     </div>
   </div>
 
@@ -2661,56 +3042,8 @@
     <span class="tf-lbl">Воткинское шоссе 284/4 · Удмуртия</span>
   </div>
 
-  <div class="hero-collage" data-parallax-layer="4">
-    <a class="hc-thumb hc-tl" href="#teplo-showcase" aria-label="К коллекции котельных" data-scroll-to="#teplo-showcase">
-      <img src="/img/projects/buran-wood-12.jpg" alt="Котельные" loading="lazy">
-      <span>Котельные</span>
-    </a>
-    <div class="hc-video" data-video="placeholder">
-      <img src="/img/hero-slide2.jpg" alt="Видео-презентация ИЗКО" class="hc-video-poster" loading="eager" decoding="async">
-      <div class="hc-video-overlay">
-        <div class="hc-video-play"><i class="fas fa-play"></i></div>
-        <span class="hc-video-label">ВИДЕО-ПРЕЗЕНТАЦИЯ</span>
-      </div>
-    </div>
-
-    <a class="hc-thumb hc-r1" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(3);" aria-label="Металлоконструкции">
-      <img src="/img/about-factory.jpg" alt="Металл" loading="lazy">
-      <span>Металл</span>
-    </a>
-    <a class="hc-thumb hc-r2" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(0);" aria-label="Водоотведение / очистные">
-      <img src="/img/prod-heat.jpg" alt="Очистные" loading="lazy">
-      <span>Очистные</span>
-    </a>
-    <a class="hc-thumb hc-r3" href="#" onclick="event.preventDefault();window.openProdModal&amp;&amp;window.openProdModal(2);" aria-label="Энергосбережение">
-      <img src="/img/hero-bg.jpg" alt="Энерго" loading="lazy">
-      <span>Энерго</span>
-    </a>
-  </div>
 </section>
 
-<!-- ════ MARQUEE TICKER ════════════════════════════════════ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span class="marquee-item">Котельное оборудование <span class="mq-dot"></span></span>
-    <span class="marquee-item">Блочные котельные <span class="mq-dot"></span></span>
-    <span class="marquee-item">Индукционные установки <span class="mq-dot"></span></span>
-    <span class="marquee-item">Металлоконструкции <span class="mq-dot"></span></span>
-    <span class="marquee-item">Водоотведение <span class="mq-dot"></span></span>
-    <span class="marquee-item">Водоснабжение <span class="mq-dot"></span></span>
-    <span class="marquee-item">Энергосбережение <span class="mq-dot"></span></span>
-    <span class="marquee-item">Благоустройство <span class="mq-dot"></span></span>
-    <!-- duplicate set for seamless loop -->
-    <span class="marquee-item">Котельное оборудование <span class="mq-dot"></span></span>
-    <span class="marquee-item">Блочные котельные <span class="mq-dot"></span></span>
-    <span class="marquee-item">Индукционные установки <span class="mq-dot"></span></span>
-    <span class="marquee-item">Металлоконструкции <span class="mq-dot"></span></span>
-    <span class="marquee-item">Водоотведение <span class="mq-dot"></span></span>
-    <span class="marquee-item">Водоснабжение <span class="mq-dot"></span></span>
-    <span class="marquee-item">Энергосбережение <span class="mq-dot"></span></span>
-    <span class="marquee-item">Благоустройство <span class="mq-dot"></span></span>
-  </div>
-</div>
 
 <!-- ════ STATS ════════════════════════════════════════════ -->
 <div id="stats">
@@ -2734,328 +3067,16 @@
   </div>
 </div>
 
-<!-- ════ PRODUCTS ════════════════════════════════════════ -->
-<section id="products" class="sec">
-  <div class="prod-ghost">КАТАЛОГ</div>
-
-  <div class="chapter reveal">
-
-    <div class="chapter-rule">
-      <div class="chapter-rule-line"></div>
-      <div class="chapter-tag">
-        <span class="diamond"></span>
-        <span class="label">Каталог</span>
-        <span class="diamond"></span>
-      </div>
-      <div class="chapter-rule-line"></div>
-    </div>
-    <h2 class="chapter-title">Направление нашего производства</h2>
-    <p class="chapter-sub">Коммунальное и котельное оборудование — от проекта до поставки, под вашу задачу</p>
-  </div>
-
-  <!-- FEATURED: Теплоснабжение in its own row -->
-  <div class="prod-featured reveal" onclick="window.smoothScrollTo ? window.smoothScrollTo(document.getElementById('teplo-showcase')) : document.getElementById('teplo-showcase').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;">
-    <div class="prod-feat-img">
-      <img src="/img/prod-heat.jpg" alt="Теплоснабжение" loading="lazy">
-    </div>
-    <div class="prod-feat-body">
-      <div class="prod-ic"><i class="fas fa-fire-flame-curved"></i></div>
-      <h3 class="prod-title">Теплоснабжение</h3>
-      <p class="prod-feat-desc">
-        Флагманское направление ИЗКО с 2013 года.
-        Проектируем и изготавливаем котельное оборудование
-        мощностью от 0,1 до 10 МВт — на твёрдом топливе, газе и
-        индукционном нагреве. Девять линеек собственного производства.
-        Поставки по всей России. Монтаж и пусконаладка под ключ.
-      </p>
-      <div class="prod-feat-stats">
-        <div class="prod-feat-stat">
-          <span class="pfs-val">13+</span>
-          <span class="pfs-lbl">лет в отрасли</span>
-        </div>
-        <div class="prod-feat-stat">
-          <span class="pfs-val">9</span>
-          <span class="pfs-lbl">линеек котлов</span>
-        </div>
-        <div class="prod-feat-stat">
-          <span class="pfs-val">10 МВт</span>
-          <span class="pfs-lbl">макс. мощность</span>
-        </div>
-        <div class="prod-feat-stat">
-          <span class="pfs-val">под ключ</span>
-          <span class="pfs-lbl">полный цикл</span>
-        </div>
-      </div>
-      <span class="prod-link" style="margin-top:1.25rem;display:inline-flex;align-items:center;gap:0.5rem;">
-        Смотреть все модели <i class="fas fa-arrow-right"></i>
-      </span>
-    </div>
-  </div>
-
-  <!-- ═══ ТЕПЛОСНАБЖЕНИЕ SHOWCASE — full product line ═══ -->
-  <div class="teplo-showcase" id="teplo-showcase">
-    <div class="teplo-showcase-head reveal">
-      <div class="teplo-head-left">
-        <div class="teplo-kicker">
-          <i class="fas fa-fire-flame-curved k-flame"></i>
-          Коллекция · 9 моделей
-        </div>
-        <h3 class="teplo-title">Линейка <em>котельного</em> оборудования</h3>
-      </div>
-      <div class="teplo-head-rule"></div>
-      <div class="teplo-head-right">
-        Девять моделей — от 0,5 до 7,56 МВт. Твёрдое топливо, газ, индукционный нагрев.
-        <span>От эскиза до пусконаладки</span>
-      </div>
-    </div>
-
-    <div class="teplo-grid">
-
-      <div class="teplo-card reveal d1">
-
-        <div class="teplo-fuel" title="Твёрдое топливо"><i class="fas fa-mountain"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/ttkmz.jpg" alt="Котлы на твёрдом топливе с механической загрузкой" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Котлы на тв. топливе<br>с мех. загрузкой</h4>
-          <div class="teplo-raw">Автоматическая подача топлива и золоудаление для объектов ЖКХ</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,4–4,0 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">80–85%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d2">
-
-        <div class="teplo-fuel" title="Газ / жидкое"><i class="fas fa-fire"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/kg2sh-1.jpg" alt="Котлы КВ-ГМ до 7,56 МВт" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Котлы КВ-ГМ<br>до 7,56 МВт</h4>
-          <div class="teplo-raw">Газомазутные котлы для крупных промышленных и муниципальных объектов</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">1,16–7,56 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">91–93%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d3">
-
-        <div class="teplo-fuel" title="Твёрдое топливо"><i class="fas fa-tree"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/dk.jpg" alt="Котлы дымогарные твёрдое топливо" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Котлы дымогарные<br>ручная загрузка</h4>
-          <div class="teplo-raw">Жаротрубные котлы для небольших котельных с прямым доступом оператора</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,1–1,0 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">78–83%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d1">
-
-        <div class="teplo-fuel" title="Газ"><i class="fas fa-fire"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/%D0%94%D1%8B%D0%BC%D0%BE%D0%B3%D0%B0%D1%80%D0%BD_%D0%BA%D0%BE%D1%82%D0%B5%D0%BB-%D0%B3%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B92.jpg" alt="Котлы дымогарные газ 0,5-1,4 МВт" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Котлы дымогарные<br>газовые</h4>
-          <div class="teplo-raw">Компактные газовые котлы для отопления и ГВС, каскадная установка</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,5–1,4 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">90–92%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d2">
-
-        <div class="teplo-fuel" title="Безнакипные"><i class="fas fa-shield-halved"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/ttkrz.jpg" alt="Котлы безнакипные 2-х шатровые" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Котлы безнакипные<br>двухшатровые</h4>
-          <div class="teplo-raw">Двухшатровая топка для работы с водой повышенной жёсткости</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,4–2,0 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">80–84%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d3">
-
-        <div class="teplo-fuel" title="Индукция"><i class="fas fa-bolt"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/Komplekt-virhrevoj-indukcionnoj-ustanovki-1.jpg" alt="Вихревая индукционная установка" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Вихревая индукционная<br>установка</h4>
-          <div class="teplo-raw">Электромагнитный нагрев без контакта с теплоносителем, ресурс 25+ лет</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">25–500 кВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">97–99%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d1">
-
-        <div class="teplo-fuel" title="Блочно-модульная"><i class="fas fa-cube"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/bku.jpg" alt="Блочные котельные установки" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Блочные котельные<br>установки</h4>
-          <div class="teplo-raw">Модульные котельные заводской готовности, монтаж за 2–5 дней</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,1–10 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">Готовн.</span> <span class="teplo-detail-val">Под ключ</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d2">
-
-        <div class="teplo-fuel" title="Твёрдое топливо"><i class="fas fa-tree"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/kotly-dymogarnye.jpg" alt="Котлы дымогарные ручная загрузка" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Котлы дымогарные<br>компактные</h4>
-          <div class="teplo-raw">Уменьшенные габариты при полных мощностных характеристиках</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,1–0,6 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">78–82%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-      <div class="teplo-card reveal d3">
-
-        <div class="teplo-fuel" title="Механическая загрузка"><i class="fas fa-gears"></i></div>
-        <div class="teplo-img">
-          <img src="/img/products/teplosnabzhenie/kotly-mex.jpg" alt="Котлы с механической загрузкой" loading="lazy">
-        </div>
-        <div class="teplo-body">
-          <h4>Котлы с механической<br>загрузкой</h4>
-          <div class="teplo-raw">Шнековая подача для непрерывной работы без оператора</div>
-          <div class="teplo-details">
-            <span class="teplo-detail"><span class="teplo-detail-label">Мощн.</span> <span class="teplo-detail-val">0,5–5,0 МВт</span></span>
-            <span class="teplo-detail"><span class="teplo-detail-label">КПД</span> <span class="teplo-detail-val">82–87%</span></span>
-          </div>
-          <span class="teplo-link">Подробнее <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="teplo-cta-row reveal">
-      <p>Нужна консультация по подбору мощности, топлива или конфигурации котельной?</p>
-      <a href="#contact" class="cta"><i class="fas fa-phone"></i> Связаться с инженером</a>
-    </div>
-  </div>
-
-  <!-- Other products: 5 cards in 3-col grid (remove Доп. оборудование) -->
-  <div class="prod-grid" style="margin-top:0">
-
-    <div class="prod-card">
-      <div class="prod-img">
-        <img src="/img/prod-water.jpg" alt="Водоотведение" loading="lazy" decoding="async"/>
-      </div>
-      <div class="prod-ic"><i class="fas fa-water"></i></div>
-      <h3 class="prod-title">Водоотведение</h3>
-      <ul class="prod-list">
-        <li>Локальные очистные сооружения</li>
-        <li>Системы отведения сточных вод</li>
-        <li>Оборудование для промышленных объектов</li>
-      </ul>
-      <a href="/products/vodootvedenie.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
-    </div>
-
-    <div class="prod-card">
-      <div class="prod-img">
-        <img src="/img/prod-supply.jpg" alt="Водоснабжение" loading="lazy" decoding="async"/>
-      </div>
-      <div class="prod-ic"><i class="fas fa-faucet-drip"></i></div>
-      <h3 class="prod-title">Водоснабжение</h3>
-      <ul class="prod-list">
-        <li>Установки водоочистки</li>
-        <li>Поворотная водоразборная колонка</li>
-      </ul>
-      <a href="/products/vodosnabzhenie.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
-    </div>
-
-    <div class="prod-card">
-      <div class="prod-img">
-        <img src="/img/prod-energy.jpg" alt="Энергосбережение" loading="lazy" decoding="async"/>
-      </div>
-      <div class="prod-ic"><i class="fas fa-bolt"></i></div>
-      <h3 class="prod-title">Энергосбережение</h3>
-      <ul class="prod-list">
-        <li>Вводные распределительные устройства</li>
-        <li>Решения по энергоэффективности</li>
-      </ul>
-      <a href="/products/energosberezhenie.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
-    </div>
-
-    <div class="prod-card">
-      <div class="prod-img">
-        <img src="/img/prod-metal.jpg" alt="Металлоконструкции" loading="lazy" decoding="async"/>
-      </div>
-      <div class="prod-ic"><i class="fas fa-ruler-combined"></i></div>
-      <h3 class="prod-title">Металлоконструкции</h3>
-      <ul class="prod-list">
-        <li>Конструкции любой сложности</li>
-        <li>Лазерный раскрой Bystronic (Швейцария)</li>
-        <li>Сварка Lincoln Electric (США)</li>
-        <li>По чертежам заказчика</li>
-      </ul>
-      <a href="/products/metallokonstrukcii.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
-    </div>
-
-    <div class="prod-card">
-      <div class="prod-img">
-        <img src="/img/prod-urban.jpg" alt="Благоустройство" loading="lazy" decoding="async"/>
-      </div>
-      <div class="prod-ic"><i class="fas fa-city"></i></div>
-      <h3 class="prod-title">Благоустройство</h3>
-      <ul class="prod-list">
-        <li>Устройство заграждения переезда (УЗП)</li>
-        <li>Резинокордовый настил</li>
-        <li>Покрытие из резиновой крошки</li>
-        <li>Закрытые контейнерные площадки (ЖБ)</li>
-      </ul>
-      <a href="/products/blagoustrojstvo.html" class="prod-link">Подробнее <i class="fas fa-arrow-right"></i></a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ════ ABOUT ════════════════════════════════════════════ -->
-<section id="about" class="sec">
+<!-- ════ PRODUCTS section removed — see /catalog/ for full catalog ════ -->
+<!-- ════ PRODUCTION CAPABILITIES (§2) ════════════════════ -->
+<section id="about" class="sec sec-production">
   <div class="about-ghost">КОМПАНИЯ</div>
 
   <div class="about-inner">
+
+    <!-- LEFT: О компании / Производство под ключ (restored) -->
     <div class="about-text">
       <div class="chapter reveal-l">
-
         <div class="chapter-rule" style="width:100%">
           <div class="chapter-rule-line" style="flex:0 0 60px"></div>
           <div class="chapter-tag">
@@ -3090,85 +3111,96 @@
       </a>
     </div>
 
+    <!-- RIGHT: Наши проекты — clickable slider opens centered lightbox -->
     <div class="about-right">
-      <!-- About photo slider — add factory photos here -->
-      <!-- TO ADD YANDEX MAPS PHOTOS:
-           1. Download photos from https://yandex.com/maps/org/142124901915/gallery/
-           2. Save as factory-1.jpg, factory-2.jpg etc.
-           3. Upload to /var/www/test.izko18.ru/img/ via WinSCP
-           4. Add more <div class="about-slide"> blocks below
-      -->
-      <div class="about-photo-slider" id="aboutPhotoSlider">
-        <div class="about-slider-track" id="aboutSlTrack">
-          <div class="about-slide">
-            <img src="/img/about-factory.jpg" alt="Производственный цех ИЗКО" loading="lazy">
+      <div class="chapter reveal" style="align-items:flex-start; text-align:left; margin-bottom:0.25rem">
+        <div class="chapter-rule" style="width:100%">
+          <div class="chapter-rule-line" style="flex:0 0 60px"></div>
+          <div class="chapter-tag">
+            <span class="diamond"></span>
+            <span class="label">Наши проекты</span>
+            <span class="diamond"></span>
           </div>
-          <div class="about-slide">
-            <img src="/img/hero-slide2.jpg" alt="Котлы ИЗКО" loading="lazy">
-          </div>
-          <div class="about-slide">
-            <img src="/img/hero-slide3.jpg" alt="Индукционная установка" loading="lazy">
-          </div>
-          <div class="about-slide">
-            <img src="/img/prod-heat.jpg" alt="Котельное оборудование" loading="lazy">
-          </div>
-          <!-- PLACEHOLDER 1: замените на фото с Яндекс.Карт (factory-1.jpg) -->
-          <div class="about-slide">
-            <div class="about-ph">
-              <i class="fas fa-camera"></i>
-              <span>Добавьте фото завода<br>из Яндекс.Карт</span>
-            </div>
-          </div>
-          <!-- PLACEHOLDER 2: замените на фото с Яндекс.Карт (factory-2.jpg) -->
-          <div class="about-slide">
-            <div class="about-ph">
-              <i class="fas fa-camera"></i>
-              <span>Добавьте фото завода<br>из Яндекс.Карт</span>
-            </div>
-          </div>
-          <!-- PLACEHOLDER 3: замените на фото с Яндекс.Карт (factory-3.jpg) -->
-          <div class="about-slide">
-            <div class="about-ph">
-              <i class="fas fa-camera"></i>
-              <span>Добавьте фото завода<br>из Яндекс.Карт</span>
-            </div>
+          <div class="chapter-rule-line"></div>
+        </div>
+        <h2 class="chapter-title" style="text-align:left; align-self:flex-start; font-size:1.7rem">
+          Реализованные объекты
+        </h2>
+        <p class="chapter-sub" style="text-align:left">Нажмите на проект — фото откроется крупно</p>
+      </div>
+
+      <!-- JS (PROJECTS SLIDER block) builds slides from data-slides and
+           wires click to the centered #gLightbox. TODO_DANIEL: replace
+           photos and edit the desc text under each completed project. -->
+      <div class="proj-slider-outer">
+        <button class="proj-nav-btn proj-prev" id="projPrev" aria-label="Предыдущий"><i class="fas fa-chevron-left"></i></button>
+        <div class="proj-slider-viewport">
+          <div class="proj-slider-track" id="projTrack"
+               data-slides='[
+                 {"img":"/img/projects/buran-gas-1431.jpg","tag":"Теплоснабжение","title":"Газовая крышная котельная","desc":"БУРАН-БМК-В-1,431-30-Г — газовая водогрейная крышная котельная тепловой мощностью 1,431 МВт."},
+                 {"img":"/img/projects/buran-wood-12.jpg","tag":"Теплоснабжение","title":"Котельная на твёрдом топливе","desc":"БУРАН-БМК-1,2-2-КД — 1,2 МВт, основное топливо дрова. Котлы «Богатырь» с футерованной топкой из шамотного кирпича."},
+                 {"img":"/img/prod-metal.jpg","tag":"Металлоконструкции","title":"Несущие конструкции цеха","desc":"Металлоконструкции по чертежам заказчика. Лазерный раскрой Bystronic, сварка Lincoln Electric, точность ±0,1 мм."},
+                 {"img":"/img/prod-urban.jpg","tag":"Благоустройство","title":"Контейнерные площадки ТКО","desc":"Закрытые железобетонные площадки для сбора ТКО — 24 объекта по Удмуртии."}
+               ]'>
           </div>
         </div>
-        <button class="about-sl-nav about-sl-prev" id="aboutSlPrev" aria-label="Предыдущее фото"><i class="fas fa-chevron-left"></i></button>
-        <button class="about-sl-nav about-sl-next" id="aboutSlNext" aria-label="Следующее фото"><i class="fas fa-chevron-right"></i></button>
-        <div class="about-sl-dots" id="aboutSlDots"></div>
+        <button class="proj-nav-btn proj-next" id="projNext" aria-label="Следующий"><i class="fas fa-chevron-right"></i></button>
       </div>
-      <div class="feat-grid">
-      <div class="feat reveal d1">
-        <div class="feat-ic"><i class="fas fa-award"></i></div>
-        <h4>Аттестация НАКС</h4>
-        <p>Сварочное производство аттестовано НАКС. Право работ на объектах под надзором Ростехнадзора. Весь инженерный состав аттестован.</p>
-      </div>
-      <div class="feat reveal d2">
-        <div class="feat-ic"><i class="fas fa-drafting-compass"></i></div>
-        <h4>Собственное КБ</h4>
-        <p>В проектно-конструкторском бюро — доктора наук, лауреаты «Почётный строитель Удмуртии», члены НОИЗ и авторы оригинальных разработок.</p>
-      </div>
-      <div class="feat reveal d3">
-        <div class="feat-ic"><i class="fas fa-industry"></i></div>
-        <h4>Полный цикл</h4>
-        <p>Полный производственный цикл на одном предприятии — от проектирования до отгрузки. Чёткий контроль качества и сроков.</p>
-      </div>
-      <div class="feat reveal d4">
-        <div class="feat-ic"><i class="fas fa-certificate"></i></div>
-        <h4>Сертифицировано</h4>
-        <p>Вся продукция имеет необходимые сертификаты, разрешения и соответствует российским и международным стандартам качества.</p>
-      </div>
+      <div class="proj-slider-dots" id="projDots"></div>
     </div>
-    </div>
+
   </div>
 </section>
 
-<!-- ════ PROJECTS SLIDER ══════════════════════════════════════ -->
-<section id="tech" class="sec">
+<!-- ════ TWO FAMILIES — VARIANT A (§3) ═══════════════════ -->
+<section id="families" class="sec families-section">
 
   <div class="chapter reveal">
+    <div class="chapter-rule">
+      <div class="chapter-rule-line"></div>
+      <div class="chapter-tag">
+        <span class="diamond"></span>
+        <span class="label">Продукция</span>
+        <span class="diamond"></span>
+      </div>
+      <div class="chapter-rule-line"></div>
+    </div>
+    <h2 class="chapter-title">Два направления, один завод</h2>
+    <p class="chapter-sub">Котельное оборудование и коммунальная инфраструктура — собственное производство, единая инженерная служба, единая гарантия.</p>
+  </div>
 
+  <!-- Row 1: IZKO — photo left, copy right -->
+  <div class="family-row family-row-izko family-row-mirror reveal">
+    <div class="family-photo">
+      <img src="/img/products/vodosnabzhenie/blochno-modulnye-vodochistki.jpg" alt="Оборудование ИЗКО — водоснабжение" loading="lazy">
+    </div>
+    <div class="family-body">
+      <span class="family-kicker">Линейка · ИЗКО</span>
+      <h3 class="family-name">ИЗКО</h3>
+      <p class="family-story">Водоснабжение, водоотведение, металлоконструкции, благоустройство, энергосбережение. Шесть направлений — комплектные решения и отдельные узлы под объект.</p>
+      <a href="/catalog/izko/" class="family-link">Перейти в каталог ИЗКО <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Row 2: Bogatyr — photo right (mirrored layout) -->
+  <div class="family-row family-row-bogatyr reveal">
+    <div class="family-photo">
+      <img src="/img/projects/buran-wood-12.jpg" alt="Котельная Богатырь на объекте" loading="lazy">
+    </div>
+    <div class="family-body">
+      <span class="family-kicker">Линейка · Богатырь</span>
+      <h3 class="family-name">Богатырь</h3>
+      <p class="family-story">Модульные котельные и промышленные котлы. 9 моделей мощностью от 0,1 до 10 МВт — твёрдое топливо, газ, индукционный нагрев. Заводская готовность за 2–5 дней.</p>
+      <a href="/catalog/bogatyr/" class="family-link">Перейти в каталог Богатыря <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════ TRUST + CASES BENTO (§4) ════════════════════════ -->
+<section id="tech" class="sec sec-cases">
+
+  <div class="chapter reveal">
     <div class="chapter-rule">
       <div class="chapter-rule-line"></div>
       <div class="chapter-tag">
@@ -3182,30 +3214,48 @@
     <p class="chapter-sub">Котельные, системы ЖКХ и металлоконструкции — по всей России</p>
   </div>
 
-  <!-- Slider -->
-  <div class="proj-slider-outer">
-    <button class="proj-nav-btn proj-prev" id="projPrev" aria-label="Предыдущий">
-      <i class="fas fa-chevron-left"></i>
-    </button>
-    <div class="proj-slider-viewport">
-      <div class="proj-slider-track" id="projTrack"
-           data-slides='[
-             {"img":"/img/projects/buran-gas-1431.jpg","tag":"Теплоснабжение","title":"БУРАН-БМК-В-1,431-30-Г","desc":"Газовая водогрейная крышная котельная, тепловая мощность 1,431 МВт."},
-             {"img":"/img/projects/buran-coal-12.jpg","tag":"Теплоснабжение","title":"БУРАН-БМК-В-1,2-2-К","desc":"Угольная котельная, мощностью 1,2 МВт с ручной загрузкой топлива."},
-             {"img":"/img/projects/buran-wood-12.jpg","tag":"Теплоснабжение","title":"БУРАН-БМК-1,2-2-КД","desc":"Твердотопливная котельная 1,2 МВт, основное топливо — дрова. Котлы Богатырь с футерованной топкой из шамотного кирпича."},
-             {"img":"/img/prod-metal.jpg","tag":"Металлоконструкции","title":"Несущие конструкции цеха","desc":"Металлоконструкции для промышленного здания. Лазерный раскрой Bystronic, сварка Lincoln Electric. По чертежам заказчика."},
-             {"img":"/img/prod-urban.jpg","tag":"Благоустройство","title":"Контейнерные площадки ТКО","desc":"Закрытые контейнерные площадки из железобетона для сбора твёрдых коммунальных отходов. 24 объекта по Удмуртии."},
-             {"img":"/img/about-factory.jpg","tag":"Производство","title":"Собственный завод ИЗКО","desc":"Производственный комплекс площадью 3000 м² — полный цикл от проектирования КБ до отгрузки готовой продукции."}
-           ]'>
+  <!-- 3-card bento: 1 large + 2 small -->
+  <div class="cases-bento">
+
+    <div class="case-card case-card-large reveal">
+      <div class="case-photo">
+        <img src="/img/projects/buran-wood-12.jpg" alt="Котельная для деревообрабатывающего завода" loading="lazy">
+      </div>
+      <div class="case-body">
+        <span class="case-tag">Теплоснабжение</span>
+        <h3 class="case-title">Котельная для деревообрабатывающего завода</h3>
+        <p class="case-outcome">БУРАН-БМК-1,2-2-КД · 1,2 МВт · твёрдое топливо</p>
       </div>
     </div>
-    <button class="proj-nav-btn proj-next" id="projNext" aria-label="Следующий">
-      <i class="fas fa-chevron-right"></i>
-    </button>
+
+    <div class="case-card reveal d1">
+      <div class="case-photo">
+        <img src="/img/projects/buran-gas-1431.jpg" alt="Газовая котельная 1,431 МВт" loading="lazy">
+        <!-- TODO_DANIEL: replace with real case photo if better option exists -->
+      </div>
+      <div class="case-body">
+        <span class="case-tag">Теплоснабжение</span>
+        <h3 class="case-title">Газовая крышная котельная</h3>
+        <p class="case-outcome">БУРАН-БМК-В-1,431-30-Г · введена в эксплуатацию</p>
+      </div>
+    </div>
+
+    <div class="case-card reveal d2">
+      <div class="case-photo">
+        <img src="/img/prod-urban.jpg" alt="Контейнерные площадки ТКО" loading="lazy">
+        <!-- TODO_DANIEL: replace with real case photo -->
+      </div>
+      <div class="case-body">
+        <span class="case-tag">Благоустройство</span>
+        <h3 class="case-title">Контейнерные площадки ТКО</h3>
+        <p class="case-outcome">24 объекта по Удмуртии · железобетон</p>
+      </div>
+    </div>
+
   </div>
-  <div class="proj-slider-dots" id="projDots"></div>
 
 </section>
+
 
 <!-- ════ CONTACT ═══════════════════════════════════════════ -->
 <section id="contact" class="sec">
@@ -3225,13 +3275,11 @@
           <div class="chapter-rule-line"></div>
         </div>
         <h2 class="chapter-title" style="text-align:left; align-self:flex-start">
-          Оставьте<br><span style="color:var(--gold)">заявку</span>
+          Ваш объект —<br><span style="color:var(--gold)">наш проект.</span>
         </h2>
       </div>
       <p class="reveal d1">
-        Заполните форму или позвоните нам. Наши специалисты ответят на вопросы
-        по оборудованию, ценам и срокам поставки в кратчайшие сроки.
-        Работаем по всей России.
+        Расскажите про задачу — инженер подберёт котельную или комплектный узел. Бесплатно, без обязательств.
       </p>
       <div class="cinfo">
         <div class="ci reveal d2">
@@ -3514,7 +3562,7 @@
 
   /* ── Hero background slideshow ───────────────────────── */
   (function(){
-    var slides = document.querySelectorAll('.hero-slide');
+    var slides = document.querySelectorAll('#heroSlideshow .hero-slide:not(.hero-slide-video)');
     if(!slides.length) return;
     var cur = 0;
     setInterval(function(){
@@ -3522,6 +3570,32 @@
       cur = (cur + 1) % slides.length;
       slides[cur].classList.add('active');
     }, 6000);
+  })();
+
+  /* ── Hero media switcher (Фото / Видео) ─────────────── */
+  (function(){
+    var videoEl = document.getElementById('heroVideo');
+    var photos  = document.querySelectorAll('#heroSlideshow .hero-slide:not(.hero-slide-video)');
+    var btns    = document.querySelectorAll('.hms-btn');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        if(btn.dataset.hms === 'video'){
+          photos.forEach(function(p){ p.style.display = 'none'; });
+          if(videoEl){ videoEl.style.display = 'block'; }
+        } else {
+          if(videoEl){ videoEl.pause(); videoEl.style.display = 'none'; }
+          photos.forEach(function(p){ p.style.display = ''; });
+        }
+      });
+    });
+    if(videoEl){
+      videoEl.addEventListener('click', function(){
+        if(videoEl.paused){ videoEl.muted = false; videoEl.play(); }
+        else { videoEl.pause(); }
+      });
+    }
   })();
 
   /* ═══════════════════════════════════════════════════════
@@ -3973,350 +4047,8 @@
     });
   })();
 
-  /* ═══════════════════════════════════════════════════════
-     TEPLO PRODUCT MODAL — click card → full detail popup
-  ═══════════════════════════════════════════════════════ */
-  (function(){
-    var teploData = [
-      {
-        title: 'Котлы на твёрдом топливе с механической загрузкой',
-        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-mountain',
-        img: '/img/products/teplosnabzhenie/ttkmz.jpg',
-        desc: 'Водогрейные котлы с механизированной подачей топлива для объектов ЖКХ и промышленных предприятий. Автоматическая система подачи и золоудаления снижает трудозатраты на обслуживание и обеспечивает стабильное горение.',
-        specs: [
-          ['Топливо', 'Уголь, торф, пеллеты'],
-          ['Мощность', '0,4 — 4,0 МВт'],
-          ['КПД', '80 — 85%'],
-          ['Загрузка', 'Механическая (автомат.)'],
-          ['Давление', 'до 0,6 МПа'],
-          ['Применение', 'ЖКХ, промышленность']
-        ]
-      },
-      {
-        title: 'Котлы КВ-ГМ газовые до 7,56 МВт',
-        fuel: 'Газ / жидкое топливо', fuelIcon: 'fas fa-fire',
-        img: '/img/products/teplosnabzhenie/kg2sh-1.jpg',
-        desc: 'Водогрейные газомазутные котлы серии КВ-ГМ для крупных промышленных и муниципальных объектов. Двухходовая конструкция обеспечивает эффективный теплосъём. Работают на природном газе или дизельном топливе.',
-        specs: [
-          ['Топливо', 'Газ / дизель'],
-          ['Мощность', '1,16 — 7,56 МВт'],
-          ['КПД', '91 — 93%'],
-          ['Температура', 'до 150 °C'],
-          ['Давление', 'до 1,0 МПа'],
-          ['Применение', 'Котельные, ТЭЦ']
-        ]
-      },
-      {
-        title: 'Котлы дымогарные — ручная загрузка',
-        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-tree',
-        img: '/img/products/teplosnabzhenie/dk.jpg',
-        desc: 'Дымогарные жаротрубные котлы на твёрдом топливе с ручной загрузкой. Простая и надёжная конструкция для небольших котельных с прямым доступом оператора к топочной камере.',
-        specs: [
-          ['Топливо', 'Дрова, уголь, брикеты'],
-          ['Мощность', '0,1 — 1,0 МВт'],
-          ['КПД', '78 — 83%'],
-          ['Загрузка', 'Ручная'],
-          ['Конструкция', 'Жаротрубная'],
-          ['Применение', 'Малые котельные']
-        ]
-      },
-      {
-        title: 'Котлы дымогарные газовые',
-        fuel: 'Газ', fuelIcon: 'fas fa-fire',
-        img: '/img/products/teplosnabzhenie/' + encodeURIComponent('Дымогарн_котел-газовый2.jpg'),
-        desc: 'Газовые дымогарные котлы средней мощности для отопления и горячего водоснабжения. Компактное исполнение, возможность каскадной установки. Подходят для встраивания в существующие котельные.',
-        specs: [
-          ['Топливо', 'Природный газ'],
-          ['Мощность', '0,5 — 1,4 МВт'],
-          ['КПД', '90 — 92%'],
-          ['Температура', 'до 115 °C'],
-          ['Конструкция', 'Дымогарная'],
-          ['Применение', 'ЖКХ, коммерческие']
-        ]
-      },
-      {
-        title: 'Котлы безнакипные двухшатровые',
-        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-shield-halved',
-        img: '/img/products/teplosnabzhenie/ttkrz.jpg',
-        desc: 'Безнакипные котлы с двухшатровой конструкцией топки. Специальная конфигурация водяных контуров предотвращает образование накипи, что критично при работе с водой повышенной жёсткости.',
-        specs: [
-          ['Топливо', 'Уголь, торф'],
-          ['Мощность', '0,4 — 2,0 МВт'],
-          ['КПД', '80 — 84%'],
-          ['Особенность', 'Безнакипная схема'],
-          ['Конструкция', 'Двухшатровая'],
-          ['Применение', 'Районы с жёсткой водой']
-        ]
-      },
-      {
-        title: 'Вихревая индукционная установка',
-        fuel: 'Электричество (индукция)', fuelIcon: 'fas fa-bolt',
-        img: '/img/products/teplosnabzhenie/Komplekt-virhrevoj-indukcionnoj-ustanovki-1.jpg',
-        desc: 'Индукционная нагревательная установка вихревого типа. Электромагнитный нагрев без контакта с теплоносителем — минимум обслуживания, отсутствие продуктов сгорания, моментальный выход на режим.',
-        specs: [
-          ['Энергия', 'Электричество'],
-          ['Мощность', '25 — 500 кВт'],
-          ['КПД', '97 — 99%'],
-          ['Ресурс', '25+ лет (нет износа)'],
-          ['Нагрев', 'Вихревой индукционный'],
-          ['Применение', 'ЖКХ, промышленность']
-        ]
-      },
-      {
-        title: 'Блочные котельные установки',
-        fuel: 'Под ключ', fuelIcon: 'fas fa-cube',
-        img: '/img/products/teplosnabzhenie/bku.jpg',
-        desc: 'Блочно-модульные котельные заводской готовности. Поставляются полностью укомплектованными — котёл, автоматика, насосы, дымоход, обвязка. Монтаж на объекте за 2–5 дней.',
-        specs: [
-          ['Топливо', 'Газ / дизель / твёрдое'],
-          ['Мощность', '0,1 — 10,0 МВт'],
-          ['Комплектация', 'Под ключ'],
-          ['Монтаж', '2 — 5 дней'],
-          ['Исполнение', 'Контейнерное'],
-          ['Применение', 'Любые объекты']
-        ]
-      },
-      {
-        title: 'Котлы дымогарные компактные',
-        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-tree',
-        img: '/img/products/teplosnabzhenie/kotly-dymogarnye.jpg',
-        desc: 'Компактные дымогарные котлы для стеснённых условий установки. Уменьшенные габариты при сохранении мощностных характеристик. Удобная ручная загрузка топлива.',
-        specs: [
-          ['Топливо', 'Дрова, уголь'],
-          ['Мощность', '0,1 — 0,6 МВт'],
-          ['КПД', '78 — 82%'],
-          ['Загрузка', 'Ручная'],
-          ['Габариты', 'Компактные'],
-          ['Применение', 'Малые помещения']
-        ]
-      },
-      {
-        title: 'Котлы с механической загрузкой',
-        fuel: 'Твёрдое топливо', fuelIcon: 'fas fa-gears',
-        img: '/img/products/teplosnabzhenie/kotly-mex.jpg',
-        desc: 'Промышленные котлы с механизированной системой топливоподачи. Шнековая или транспортёрная подача обеспечивает непрерывную работу без постоянного присутствия оператора.',
-        specs: [
-          ['Топливо', 'Уголь, щепа, пеллеты'],
-          ['Мощность', '0,5 — 5,0 МВт'],
-          ['КПД', '82 — 87%'],
-          ['Загрузка', 'Шнековая / транспортёр'],
-          ['Автоматика', 'Полная'],
-          ['Применение', 'Промышленность, ЖКХ']
-        ]
-      }
-    ];
 
-    // Build modal overlay
-    var overlay = document.createElement('div');
-    overlay.className = 'teplo-modal-overlay';
-    overlay.innerHTML = '<div class="teplo-modal">' +
-      '<button class="teplo-modal-close"><i class="fas fa-times"></i></button>' +
-      '<img class="teplo-modal-img" src="" alt="">' +
-      '<div class="teplo-modal-content">' +
-        '<h3 class="teplo-modal-title"></h3>' +
-        '<div class="teplo-modal-fuel-badge"><i></i> <span></span></div>' +
-        '<div class="teplo-modal-sections">' +
-          '<div class="teplo-modal-section">' +
-            '<div class="teplo-modal-section-label">Описание</div>' +
-            '<p class="teplo-modal-desc"></p>' +
-          '</div>' +
-          '<div class="teplo-modal-section">' +
-            '<div class="teplo-modal-section-label">Характеристики</div>' +
-            '<div class="teplo-modal-specs"></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="teplo-modal-cta">' +
-          '<a href="#contact" class="cta" onclick="document.querySelector(\'.teplo-modal-overlay\').classList.remove(\'open\');window.unlockBodyScroll&amp;&amp;window.unlockBodyScroll();"><i class="fas fa-phone"></i> Запросить расчёт</a>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-    document.body.appendChild(overlay);
-
-    var modal = overlay.querySelector('.teplo-modal');
-    overlay.addEventListener('click', function(e){ if(e.target === overlay) closeTeploModal(); });
-    overlay.querySelector('.teplo-modal-close').addEventListener('click', closeTeploModal);
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeTeploModal(); });
-
-    function closeTeploModal(){
-      overlay.classList.remove('open');
-      unlockBodyScroll();
-    }
-
-    function openTeploModal(idx){
-      var d = teploData[idx];
-      if(!d) return;
-      modal.querySelector('.teplo-modal-img').src = d.img;
-      modal.querySelector('.teplo-modal-img').alt = d.title;
-      modal.querySelector('.teplo-modal-title').textContent = d.title;
-      modal.querySelector('.teplo-modal-fuel-badge i').className = d.fuelIcon;
-      modal.querySelector('.teplo-modal-fuel-badge span').textContent = d.fuel;
-      modal.querySelector('.teplo-modal-desc').textContent = d.desc;
-      var specsEl = modal.querySelector('.teplo-modal-specs');
-      specsEl.innerHTML = d.specs.map(function(s){
-        return '<div class="teplo-spec-item">' +
-          '<div class="teplo-spec-label">' + s[0] + '</div>' +
-          '<div class="teplo-spec-value">' + s[1] + '</div>' +
-        '</div>';
-      }).join('');
-      overlay.classList.add('open');
-      lockBodyScroll();
-    }
-
-    // Attach click handlers to teplo cards (prevent default link navigation)
-    var cards = document.querySelectorAll('.teplo-card');
-    cards.forEach(function(card, i){
-      card.addEventListener('click', function(e){
-        e.preventDefault();
-        openTeploModal(i);
-      });
-    });
-  })();
-
-  /* ═══════════════════════════════════════════════════════
-     PROD CARD MODAL — click any catalog card → detail popup
-  ═══════════════════════════════════════════════════════ */
-  (function(){
-    var prodData = [
-      {
-        title: 'Водоотведение',
-        badge: 'Коммунальная инфраструктура', badgeIcon: 'fas fa-water',
-        img: '/img/prod-water.jpg',
-        desc: 'Локальные очистные сооружения и системы отведения сточных вод для промышленных и коммунальных объектов. Полный цикл: проектирование, производство, поставка и монтаж под ключ. Соответствуют требованиям природоохранного законодательства РФ.',
-        specs: [
-          ['Оборудование', 'Локальные очистные сооружения'],
-          ['Производительность', 'По проекту заказчика'],
-          ['Тип сточных вод', 'Промышленные, бытовые'],
-          ['Материалы', 'Нержавеющая сталь, HDPE'],
-          ['Монтаж', 'Под ключ'],
-          ['Применение', 'ЖКХ, промышленность']
-        ]
-      },
-      {
-        title: 'Водоснабжение',
-        badge: 'Водоподготовка', badgeIcon: 'fas fa-faucet-drip',
-        img: '/img/prod-supply.jpg',
-        desc: 'Установки водоочистки и водоразборные колонки для коммунальных объектов. Надёжное водоснабжение в любых климатических условиях. Поворотные водоразборные колонки собственного производства из морозостойких материалов.',
-        specs: [
-          ['Оборудование', 'Установки водоочистки, колонки'],
-          ['Колонки', 'Поворотные, антивандальные'],
-          ['Температура', 'до -50 °C'],
-          ['Производительность', 'По проекту'],
-          ['Монтаж', 'Под ключ'],
-          ['Применение', 'ЖКХ, дачные посёлки, промзоны']
-        ]
-      },
-      {
-        title: 'Энергосбережение',
-        badge: 'Электрооборудование', badgeIcon: 'fas fa-bolt',
-        img: '/img/prod-energy.jpg',
-        desc: 'Вводные распределительные устройства (ВРУ) и комплексные решения по энергоэффективности. Снижение потерь в электросетях, автоматизация учёта потребления. Разработка и поставка для промышленных предприятий и объектов ЖКХ.',
-        specs: [
-          ['Оборудование', 'ВРУ, щиты учёта'],
-          ['Напряжение', '0,4 — 10 кВ'],
-          ['Исполнение', 'Напольное, навесное'],
-          ['Степень защиты', 'IP31 — IP54'],
-          ['Монтаж', 'Собственными бригадами'],
-          ['Применение', 'Промышленность, ЖКХ']
-        ]
-      },
-      {
-        title: 'Металлоконструкции',
-        badge: 'Собственное производство', badgeIcon: 'fas fa-ruler-combined',
-        img: '/img/prod-metal.jpg',
-        desc: 'Металлоконструкции любой сложности по чертежам заказчика. Собственный участок лазерного раскроя Bystronic (Швейцария) и сварки Lincoln Electric (США). Точность изготовления ±0,1 мм. Серийное и единичное производство.',
-        specs: [
-          ['Производство', 'Собственный завод, Ижевск'],
-          ['Раскрой', 'Лазерный — Bystronic (Швейцария)'],
-          ['Сварка', 'Lincoln Electric (США)'],
-          ['Точность', '±0,1 мм'],
-          ['Сталь', 'Ст3, 09Г2С, нержавейка'],
-          ['Применение', 'Любые отрасли']
-        ]
-      },
-      {
-        title: 'Благоустройство',
-        badge: 'Городская среда', badgeIcon: 'fas fa-city',
-        img: '/img/prod-urban.jpg',
-        desc: 'Оборудование для городского благоустройства: заграждения железнодорожных переездов (УЗП), резинокордовый настил, покрытие из резиновой крошки для детских и спортивных площадок, закрытые контейнерные площадки из железобетона.',
-        specs: [
-          ['УЗП', 'Заграждения переездов (ЖД)'],
-          ['Настил', 'Резинокордовый'],
-          ['Покрытие', 'Из резиновой крошки'],
-          ['Площадки', 'Закрытые ЖБ контейнерные'],
-          ['Нагрузка', 'По ГОСТ'],
-          ['Применение', 'Города, посёлки, предприятия']
-        ]
-      }
-    ];
-
-    var overlay = document.createElement('div');
-    overlay.id = 'prod-modal-overlay';
-    overlay.className = 'teplo-modal-overlay';
-    overlay.innerHTML = '<div class="teplo-modal">' +
-      '<button class="teplo-modal-close"><i class="fas fa-times"></i></button>' +
-      '<img class="teplo-modal-img" src="" alt="">' +
-      '<div class="teplo-modal-content">' +
-        '<h3 class="teplo-modal-title"></h3>' +
-        '<div class="teplo-modal-fuel-badge"><i></i> <span></span></div>' +
-        '<div class="teplo-modal-sections">' +
-          '<div class="teplo-modal-section">' +
-            '<div class="teplo-modal-section-label">Описание</div>' +
-            '<p class="teplo-modal-desc"></p>' +
-          '</div>' +
-          '<div class="teplo-modal-section">' +
-            '<div class="teplo-modal-section-label">Характеристики</div>' +
-            '<div class="teplo-modal-specs"></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="teplo-modal-cta">' +
-          '<a href="#contact" class="cta" onclick="closeProdModal();"><i class="fas fa-phone"></i> Запросить расчёт</a>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-    document.body.appendChild(overlay);
-
-    var modal = overlay.querySelector('.teplo-modal');
-    overlay.addEventListener('click', function(e){ if(e.target === overlay) closeProdModal(); });
-    overlay.querySelector('.teplo-modal-close').addEventListener('click', closeProdModal);
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeProdModal(); });
-
-    function closeProdModal(){
-      overlay.classList.remove('open');
-      unlockBodyScroll();
-    }
-    window.closeProdModal = closeProdModal;
-    window.openProdModal = function(idx){ openProdModal(idx); };
-
-    function openProdModal(idx){
-      var d = prodData[idx];
-      if(!d) return;
-      modal.querySelector('.teplo-modal-img').src = d.img;
-      modal.querySelector('.teplo-modal-img').alt = d.title;
-      modal.querySelector('.teplo-modal-title').textContent = d.title;
-      modal.querySelector('.teplo-modal-fuel-badge i').className = d.badgeIcon;
-      modal.querySelector('.teplo-modal-fuel-badge span').textContent = d.badge;
-      modal.querySelector('.teplo-modal-desc').textContent = d.desc;
-      var specsEl = modal.querySelector('.teplo-modal-specs');
-      specsEl.innerHTML = d.specs.map(function(s){
-        return '<div class="teplo-spec-item">' +
-          '<div class="teplo-spec-label">' + s[0] + '</div>' +
-          '<div class="teplo-spec-value">' + s[1] + '</div>' +
-        '</div>';
-      }).join('');
-      overlay.classList.add('open');
-      lockBodyScroll();
-    }
-
-    var cards = document.querySelectorAll('.prod-card');
-    cards.forEach(function(card, i){
-      card.addEventListener('click', function(e){
-        e.preventDefault();
-        openProdModal(i);
-      });
-    });
-  })();
-
-  /* ─── D1: Nav-logo collapse over hero, expand on scroll ─── */
+    /* ─── D1: Nav-logo collapse over hero, expand on scroll ─── */
   (function(){
     var hero = document.getElementById('hero');
     var logo = document.querySelector('nav .logo');
