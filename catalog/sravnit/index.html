@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сравнение оборудования — ИЗКО</title>
+  <meta name="description" content="Сравните характеристики котельных и котлов ИЗКО в одной таблице. Выберите подходящее оборудование.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#13161D">
+  <link rel="canonical" href="https://test.izko18.ru/catalog/sravnit/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <style>
+    /* ── Страница сравнения ────────────────────────────────────── */
+    .compare-page {
+      padding-top: calc(var(--nav-h) + 40px);
+      padding-bottom: 80px;
+      min-height: 100vh;
+    }
+
+    .compare-head {
+      margin-bottom: 40px;
+    }
+    .compare-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .compare-head h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .compare-head p {
+      font-size: 0.9rem;
+      color: var(--muted-lt);
+    }
+
+    /* ── Таблица сравнения ─────────────────────────────────────── */
+    .compare-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 48px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+    }
+
+    /* Шапка: карточки продуктов */
+    .compare-table .col-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+      padding: 20px 18px 16px;
+      vertical-align: top;
+      min-width: 200px;
+    }
+    .compare-table thead tr th:first-child {
+      background: transparent;
+      border: none;
+      min-width: 160px;
+      width: 160px;
+    }
+    .col-header__remove {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .col-header__remove-btn {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background var(--trans), border-color var(--trans), color var(--trans);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .col-header__remove-btn:hover {
+      background: rgba(217, 123, 60, 0.15);
+      border-color: var(--ember);
+      color: var(--ember);
+    }
+    .col-header__code {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .col-header__name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .col-header__subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .col-header__link {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap var(--trans);
+    }
+    .col-header__link:hover { gap: 9px; }
+    .col-header__link::after { content: '→'; }
+
+    /* Строки спецификаций */
+    .compare-table tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table tbody tr:last-child { border-bottom: none; }
+    .compare-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .compare-table td {
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      vertical-align: middle;
+      border-right: 1px solid var(--border);
+    }
+    .compare-table td:last-child { border-right: none; }
+
+    .compare-table .row-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      background: var(--bg2);
+    }
+    .compare-table .row-value {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .compare-table .row-value--empty {
+      color: var(--muted);
+    }
+
+    /* ── Пустое состояние ──────────────────────────────────────── */
+    .compare-empty {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .compare-empty__icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+    .compare-empty h2 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--muted-lt);
+    }
+    .compare-empty p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* ── Нижний CTA ────────────────────────────────────────────── */
+    .compare-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .compare-cta__label {
+      font-size: 0.88rem;
+      color: var(--muted-lt);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    @media (max-width: 768px) {
+      .compare-cta { flex-direction: column; align-items: flex-start; }
+      .compare-table thead tr th:first-child { min-width: 100px; width: 100px; }
+      .compare-table .col-header { min-width: 160px; }
+      .compare-table td { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+
+  <!-- Навигация -->
+  <nav class="site-nav">
+    <div class="site-nav__inner">
+      <a class="logo" href="/">
+        <img src="/img/logo-icon.png" alt="ИЗКО" class="logo-ico" width="32" height="32">
+        <span class="logo-mark">ИЗ<em>КО</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Главная</a></li>
+        <li><a href="/catalog/" class="is-active">Каталог</a></li>
+        <li><a href="/#contact">Контакты</a></li>
+      </ul>
+      <div class="nav-r">
+        <a class="nav-phone" href="tel:+78007078114">+7 (800) 707-81-14</a>
+        <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+          <span class="theme-toggle-icon">&#9728;&#65039;</span>
+          <span class="theme-toggle-lbl">Светлая</span>
+        </button>
+        <button class="nav-toggle" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="compare-page">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <span class="breadcrumb__sep">›</span>
+        <a href="/catalog/">Каталог</a>
+        <span class="breadcrumb__sep">›</span>
+        <span class="breadcrumb__current">Сравнение</span>
+      </nav>
+
+      <div class="compare-head">
+        <h1>Сравнение <em>оборудования</em></h1>
+        <p id="js-compare-subtitle">Загрузка...</p>
+      </div>
+
+      <div id="js-compare-root"></div>
+
+    </div>
+  </main>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Нужна консультация?</h2>
+      <p>Наши специалисты подберут оборудование под ваши задачи и объект.</p>
+      <div class="cta-band__actions">
+        <a class="btn-primary" href="tel:+78007078114">Позвонить</a>
+        <a class="btn-secondary" href="mailto:info@izko18.ru">Написать на email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="logo" href="/">
+            <span class="logo-mark">ИЗ<em>КО</em></span>
+          </a>
+          <p class="site-footer__tagline">
+            Промышленное котельное оборудование собственного производства.
+            Ижевск, с 2010 года.
+          </p>
+        </div>
+        <div>
+          <p class="site-footer__heading">Каталог</p>
+          <ul class="site-footer__links">
+            <li><a href="/catalog/">Все категории</a></li>
+            <li><a href="/catalog/kotelnye/">Котельные «Буран»</a></li>
+            <li><a href="/catalog/kotly/">Промышленные котлы</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__contact">
+          <p class="site-footer__heading">Контакты</p>
+          <p><a href="tel:+78007078114">+7 (800) 707-81-14</a></p>
+          <p><a href="mailto:info@izko18.ru">info@izko18.ru</a></p>
+          <p>г. Ижевск,<br>Воткинское шоссе, 284/4</p>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span class="site-footer__copy">© 2013–2026 ООО ИЗКО</span>
+        <a href="/catalog/" class="site-footer__copy">Назад к каталогу</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── Данные всех продуктов ─────────────────────────────────── */
+    var ALL_PRODUCTS = {
+      /* Котельные */
+      'buran-k': {
+        code: '03.К', name: 'Буран К', subtitle: 'Базовая серия на твёрдом топливе',
+        category: 'kotelnye', url: '/catalog/kotelnye/buran-k.html',
+        specs: {
+          'Мощность': '0,1 – 1,0 МВт', 'Топливо': 'Твёрдое (уголь, дрова)',
+          'Подача топлива': 'Ручная', 'КПД': 'По запросу',
+          'Теплоноситель': 'Вода (незамерзайка)', 'Утепление': 'Минвата 100 мм',
+          'Рабочее давление': 'По запросу', 'Масса': 'По запросу'
+        }
+      },
+      'buran-ka': {
+        code: '03.КА', name: 'Буран КА', subtitle: 'С механизированной подачей',
+        category: 'kotelnye', url: '/catalog/kotelnye/buran-ka.html',
+        specs: {
+          'Мощность': '0,3 – 7,56 МВт', 'Топливо': 'Твёрдое (щепа, пеллеты, уголь)',
+          'Подача топлива': 'Механическая (шнек)', 'КПД': 'По запросу',
+          'Теплоноситель': 'Вода (незамерзайка)', 'Утепление': 'Минвата 100 мм',
+          'Рабочее давление': 'По запросу', 'Масса': 'По запросу'
+        }
+      },
+      'buran-g': {
+        code: '03.Г', name: 'Буран Г', subtitle: 'Газ и жидкое топливо, автомат',
+        category: 'kotelnye', url: '/catalog/kotelnye/buran-g.html',
+        specs: {
+          'Мощность': '0,5 – 4,0 МВт', 'Топливо': 'Природный газ / Дизель',
+          'Подача топлива': 'Горелочное устройство', 'КПД': 'До 93%',
+          'Теплоноситель': 'Вода (незамерзайка)', 'Утепление': 'Минвата 100 мм',
+          'Рабочее давление': 'По запросу', 'Масса': 'По запросу'
+        }
+      },
+      /* Котлы */
+      '07-01-beznakipnye-2sh': {
+        code: '07.01', name: 'Безнакипные 2-х шатровые', subtitle: 'Классика без накипи',
+        category: 'kotly', url: '/catalog/kotly/07-01-beznakipnye-2sh.html',
+        specs: {
+          'Мощность': '0,1 – 0,8 МВт', 'Топливо': 'Твёрдое (уголь, дрова)',
+          'Подача топлива': 'Ручная', 'КПД': 'По запросу',
+          'Теплоноситель': 'Вода', 'Утепление': '—',
+          'Рабочее давление': '0,6 МПа', 'Масса': 'По запросу'
+        }
+      },
+      '07-02-dymogarnye-rama': {
+        code: '07.02', name: 'Дымогарные на раме', subtitle: 'Лёгкие, без фундамента',
+        category: 'kotly', url: '/catalog/kotly/07-02-dymogarnye-rama.html',
+        specs: {
+          'Мощность': '0,1 – 0,6 МВт', 'Топливо': 'Твёрдое',
+          'Подача топлива': 'Ручная', 'КПД': 'По запросу',
+          'Теплоноситель': 'Вода', 'Утепление': 'Лёгкая обмуровка',
+          'Рабочее давление': 'По запросу', 'Масса': 'По запросу'
+        }
+      },
+      '07-03-kollektornye': {
+        code: '07.03', name: 'Котлы коллекторные', subtitle: 'Высокий КПД на угле',
+        category: 'kotly', url: '/catalog/kotly/07-03-kollektornye.html',
+        specs: {
+          'Мощность': '0,2 – 1,2 МВт', 'Топливо': 'Твёрдое (уголь)',
+          'Подача топлива': 'Ручная', 'КПД': 'До 82%',
+          'Теплоноситель': 'Вода', 'Утепление': '—',
+          'Рабочее давление': '1,0 МПа', 'Масса': 'По запросу'
+        }
+      },
+      '07-04-tverdotoplivnye-mekh': {
+        code: '07.04', name: 'Твёрдотопливные мех. загрузка', subtitle: 'Один оператор — несколько котлов',
+        category: 'kotly', url: '/catalog/kotly/07-04-tverdotoplivnye-mekh.html',
+        specs: {
+          'Мощность': '0,3 – 3,0 МВт', 'Топливо': 'Твёрдое (уголь, щепа)',
+          'Подача топлива': 'Механическая (шнек)', 'КПД': 'По запросу',
+          'Теплоноситель': 'Вода', 'Утепление': '—',
+          'Рабочее давление': 'По запросу', 'Масса': 'По запросу'
+        }
+      },
+      '07-05-dymogarnye-gaz': {
+        code: '07.05', name: 'Дымогарные 0,5–2,2 МВт', subtitle: 'Газ и жидкое топливо, КПД 92%',
+        category: 'kotly', url: '/catalog/kotly/07-05-dymogarnye-gaz.html',
+        specs: {
+          'Мощность': '0,5 – 2,2 МВт', 'Топливо': 'Газ / Мазут',
+          'Подача топлива': 'Горелочное устройство', 'КПД': 'До 92%',
+          'Теплоноситель': 'Вода', 'Утепление': '—',
+          'Рабочее давление': '0,6 МПа', 'Масса': 'По запросу'
+        }
+      },
+      '07-06-drevesnye-otkhody': {
+        code: '07.06', name: 'На древесных отходах', subtitle: 'Влажность до 55%',
+        category: 'kotly', url: '/catalog/kotly/07-06-drevesnye-otkhody.html',
+        specs: {
+          'Мощность': '0,5 – 3,0 МВт', 'Топливо': 'Опил / Щепа (W до 55%)',
+          'Подача топлива': 'Механическая', 'КПД': 'По запросу',
+          'Теплоноситель': 'Вода', 'Утепление': '—',
+          'Рабочее давление': 'По запросу', 'Масса': 'По запросу'
+        }
+      },
+      '07-07-beznakipnye-bolshie': {
+        code: '07.07', name: 'Безнакипные 4,65–7,56 МВт', subtitle: 'Флагман, крупная промышленность',
+        category: 'kotly', url: '/catalog/kotly/07-07-beznakipnye-bolshie.html',
+        specs: {
+          'Мощность': '4,65 – 7,56 МВт', 'Топливо': 'Газ / Мазут',
+          'Подача топлива': 'Горелочное устройство', 'КПД': 'По запросу',
+          'Теплоноситель': 'Вода', 'Утепление': '—',
+          'Рабочее давление': 'По запросу', 'Масса': '12 – 28 тонн'
+        }
+      }
+    };
+
+    /* ── Парсинг URL ───────────────────────────────────────────── */
+    function getIds() {
+      var params = new URLSearchParams(window.location.search);
+      var raw = params.get('ids') || '';
+      return raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+
+    function setIds(ids) {
+      var url = new URL(window.location.href);
+      if (ids.length) {
+        url.searchParams.set('ids', ids.join(','));
+      } else {
+        url.searchParams.delete('ids');
+      }
+      history.replaceState(null, '', url.toString());
+    }
+
+    /* ── Рендер ────────────────────────────────────────────────── */
+    var root = document.getElementById('js-compare-root');
+    var subtitle = document.getElementById('js-compare-subtitle');
+    var currentIds = getIds();
+
+    function render() {
+      var ids = currentIds.filter(function (id) { return ALL_PRODUCTS[id]; });
+
+      if (!ids.length) {
+        subtitle.textContent = 'Нет выбранных продуктов';
+        root.innerHTML =
+          '<div class="compare-empty">' +
+          '<div class="compare-empty__icon">⚖</div>' +
+          '<h2>Список сравнения пуст</h2>' +
+          '<p>Вернитесь в каталог и отметьте до 3 продуктов для сравнения.</p>' +
+          '<a class="btn-primary" href="/catalog/">Перейти в каталог</a>' +
+          '</div>';
+        return;
+      }
+
+      subtitle.textContent = 'Сравниваете ' + ids.length + ' ' + (ids.length === 1 ? 'продукт' : ids.length < 5 ? 'продукта' : 'продуктов');
+
+      /* Собрать объединённый набор ключей характеристик */
+      var allKeys = [];
+      ids.forEach(function (id) {
+        var specs = ALL_PRODUCTS[id].specs;
+        Object.keys(specs).forEach(function (k) {
+          if (allKeys.indexOf(k) === -1) allKeys.push(k);
+        });
+      });
+
+      /* Построить таблицу */
+      var html = '<div class="compare-wrap"><table class="compare-table"><thead><tr>';
+
+      /* Угловая ячейка */
+      html += '<th scope="col"></th>';
+
+      /* Колонки продуктов */
+      ids.forEach(function (id) {
+        var p = ALL_PRODUCTS[id];
+        html +=
+          '<th scope="col" class="col-header">' +
+          '<div class="col-header__remove">' +
+          '<button class="col-header__remove-btn" data-remove="' + id + '" aria-label="Убрать ' + p.name + '">✕</button>' +
+          '</div>' +
+          '<div class="col-header__code">' + p.code + '</div>' +
+          '<div class="col-header__name">' + p.name + '</div>' +
+          '<div class="col-header__subtitle">' + p.subtitle + '</div>' +
+          '<a class="col-header__link" href="' + p.url + '">Подробнее</a>' +
+          '</th>';
+      });
+
+      html += '</tr></thead><tbody>';
+
+      /* Строки характеристик */
+      allKeys.forEach(function (key) {
+        html += '<tr><td class="row-label">' + key + '</td>';
+        ids.forEach(function (id) {
+          var val = (ALL_PRODUCTS[id].specs[key] || '—');
+          var isEmpty = (val === '—');
+          html += '<td class="row-value' + (isEmpty ? ' row-value--empty' : '') + '">' + val + '</td>';
+        });
+        html += '</tr>';
+      });
+
+      html += '</tbody></table></div>';
+
+      /* Нижний CTA */
+      html +=
+        '<div class="compare-cta">' +
+        '<p class="compare-cta__label">Нужна помощь с выбором? Наши инженеры подберут оптимальное оборудование под ваш объект.</p>' +
+        '<a class="btn-primary" href="tel:+78007078114">Запросить КП</a>' +
+        '<a class="btn-secondary" href="mailto:info@izko18.ru">Написать</a>' +
+        '</div>';
+
+      root.innerHTML = html;
+
+      /* Кнопки удаления */
+      root.querySelectorAll('[data-remove]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var removeId = btn.dataset.remove;
+          currentIds = currentIds.filter(function (id) { return id !== removeId; });
+          setIds(currentIds);
+          render();
+        });
+      });
+    }
+
+    /* ── Мобильное меню ────────────────────────────────────────── */
+    var toggle = document.querySelector('.nav-toggle');
+    var navList = document.querySelector('.nav-links');
+    if (toggle && navList) {
+      toggle.addEventListener('click', function () {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        navList.classList.toggle('is-open', !expanded);
+      });
+    }
+
+    /* ── Инициализация ─────────────────────────────────────────── */
+    render();
+
+  }());
+  </script>
+</body>
+</html>
