@@ -3158,7 +3158,7 @@
   </style>
 
   <div class="hv-box is-paused" id="hvBox" title="Нажмите, чтобы открыть крупно">
-    <video id="izkoVideo" playsinline loop muted preload="none"
+    <video id="izkoVideo" playsinline muted preload="none"
            poster="/img/hero-slide2.jpg">
       <source src="/video/izko-promo.mp4" type="video/mp4">
       <track kind="subtitles" srclang="ru" label="Русские субтитры"
@@ -3175,7 +3175,7 @@
         <input class="hv-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Громкость">
         <span class="hv-time" id="vidTime">0:00 / 0:00</span>
         <span class="hv-spacer"></span>
-        <span class="hv-hint">Звук выключен — нажмите для звука</span>
+        <span class="hv-hint" id="hvHint">Звук выключен — нажмите для звука</span>
         <button class="hv-btn" id="vidFs" type="button" aria-label="Крупно / свернуть"><i class="fas fa-expand"></i></button>
       </div>
     </div>
@@ -3268,19 +3268,25 @@
       mute.querySelector('i').className = 'fas ' + (off ? 'fa-volume-xmark' : 'fa-volume-high');
       mute.setAttribute('aria-pressed', off ? 'true' : 'false');
     }
-    function doPlay(){ v.play().catch(function(){}); }
+    var hint = document.getElementById('hvHint');
+    // play once → stop at end (no loop). Replaying restarts from 0.
+    function doPlay(){ if(v.ended) v.currentTime = 0; v.play().catch(function(){}); }
 
-    play.addEventListener('click', function(e){ e.stopPropagation(); v.paused ? doPlay() : v.pause(); });
+    play.addEventListener('click', function(e){ e.stopPropagation(); (v.paused||v.ended) ? doPlay() : v.pause(); });
     v.addEventListener('play', syncPlay);
     v.addEventListener('pause', syncPlay);
+    v.addEventListener('ended', syncPlay);   // overlay/play btn reappear, video stays stopped
     mute.addEventListener('click', function(e){
       e.stopPropagation();
-      if(v.muted || v.volume === 0){ v.muted=false; if(v.volume===0){ v.volume=0.6; vol.value=0.6; } }
+      if(v.muted || v.volume === 0){
+        v.muted=false; if(v.volume===0){ v.volume=0.6; vol.value=0.6; }
+        if(hint) hint.style.display='none';   // sound is on now — drop the hint for good
+      }
       else { v.muted=true; }
       syncMute();
     });
     vol.addEventListener('click', function(e){ e.stopPropagation(); });
-    vol.addEventListener('input', function(){ v.volume=parseFloat(vol.value); v.muted=v.volume===0; syncMute(); });
+    vol.addEventListener('input', function(){ v.volume=parseFloat(vol.value); v.muted=v.volume===0; if(!v.muted && hint) hint.style.display='none'; syncMute(); });
     ctrls.addEventListener('click', function(e){ e.stopPropagation(); });
 
     function expand(){
@@ -3740,41 +3746,63 @@
   /* ── Form submit ─────────────────────────────────────── */
   function doSubmit(e) {
     e.preventDefault();
-    // No backend on this static host — compose a real e-mail in the
-    // visitor's mail client (so the form actually delivers instead of
-    // pretending). Catalog pages prefill via catalog.js; this is the
-    // landing form path.
+    // Real delivery to info@izko18.ru via FormSubmit (no backend / no
+    // account needed on this static host). Server-side POST → e-mail.
+    // Falls back to the visitor's mail client only if the POST fails.
+    // NOTE: the very first submission triggers a one-time activation
+    // e-mail to info@izko18.ru — that link must be clicked once before
+    // submissions actually deliver.
     var val = function(id){ var el=document.getElementById(id); return el?el.value.trim():''; };
     var name = val('fldName'), phone = val('fldPhone'), email = val('fldEmail'),
         cat = val('fldCat'), msg = val('fldMsg');
     var subject = 'Заявка с сайта' + (cat ? ': ' + cat : '');
-    var body = [
-      'Здравствуйте!',
-      '',
-      'ФИО: ' + (name || '—'),
-      'Телефон: ' + (phone || '—'),
-      'Email: ' + (email || '—'),
-      'Интересующая продукция: ' + (cat || '—'),
-      '',
-      'Сообщение:',
-      (msg || '—'),
-      '',
-      'Отправлено с сайта test.izko18.ru'
-    ].join('\r\n');
-    var href = 'mailto:info@izko18.ru?subject=' + encodeURIComponent(subject) +
-               '&body=' + encodeURIComponent(body);
 
     var btn = e.target.querySelector('button[type=submit]');
     var orig = btn.innerHTML;
-    btn.innerHTML = '✓ Открываем почту…';
-    btn.style.background = '#3D8B5E';
-    btn.disabled = true;
-    window.location.href = href;          // opens the user's mail client
-    setTimeout(function () {
-      btn.innerHTML = orig;
-      btn.style.background = '';
-      btn.disabled = false;
-    }, 3500);
+    function set(t,bg){ btn.innerHTML=t; if(bg) btn.style.background=bg; }
+    set('Отправляем…'); btn.disabled = true;
+
+    var payload = {
+      "ФИО": name || '—',
+      "Телефон": phone || '—',
+      "Email": email || '—',
+      "Интересующая продукция": cat || '—',
+      "Сообщение": msg || '—',
+      "_subject": subject,
+      "_template": "table",
+      "_captcha": "false"
+    };
+
+    function mailtoFallback(){
+      var body = ['Здравствуйте!','','ФИО: '+(name||'—'),'Телефон: '+(phone||'—'),
+        'Email: '+(email||'—'),'Интересующая продукция: '+(cat||'—'),'',
+        'Сообщение:',(msg||'—'),'','Отправлено с сайта test.izko18.ru'].join('\r\n');
+      window.location.href = 'mailto:info@izko18.ru?subject='+encodeURIComponent(subject)+
+        '&body='+encodeURIComponent(body);
+    }
+
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var killer = setTimeout(function(){ if(ctl) ctl.abort(); }, 6000);
+    fetch('https://formsubmit.co/ajax/info@izko18.ru', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
+    })
+    .then(function(r){ clearTimeout(killer); return r.json(); })
+    .then(function(d){
+      if (d && (d.success === true || d.success === 'true')) {
+        set('✓ Заявка отправлена!', '#3D8B5E');
+        e.target.reset();
+      } else { throw new Error('formsubmit not ok'); }
+    })
+    .catch(function(){
+      set('Открываем почту…', '#3D8B5E');
+      mailtoFallback();
+    })
+    .finally(function(){
+      setTimeout(function(){ btn.innerHTML=orig; btn.style.background=''; btn.disabled=false; }, 3800);
+    });
   }
 
   /* ── Hamburger mobile nav ────────────────────────────── */
