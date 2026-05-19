@@ -3150,9 +3150,23 @@
     .hv-box.hv-expanded .hv-vol { width: 110px; height: 4px; }
     .hv-box.hv-expanded .hv-hint { display: inline; }
     .hv-box.hv-expanded #izkoVideo::cue { font-size: 0.5em; }
-    /* mobile: drop the absolute block under the hero text, centred */
+    /* mobile: drop the block under the hero text as a clean landscape
+       card (was inheriting desktop top/height/width → broken tall-narrow
+       box + giant detached play circle over the hero) */
     @media (max-width: 1024px) {
-      .hv-box { position: static; transform: none; margin: 1.75rem auto 0; }
+      .hv-box {
+        position: relative;   /* NOT static — overlay/ctrls are
+                                 absolute and must anchor to the box */
+        transform: none; top: auto;
+        margin: 1.5rem auto 0;
+        width: 90vw; max-width: 560px;
+        height: auto; aspect-ratio: 848 / 624;
+      }
+      /* expanded: fill the phone width (6.7" etc.) — not a tiny centred
+         box. aspect-ratio kept → no stretch, whole frame. */
+      .hv-box.hv-expanded {
+        width: 96vw; max-width: 96vw; height: auto;
+      }
     }
     @media (prefers-reduced-motion: reduce) { .hv-backdrop { backdrop-filter: none; } }
   </style>
