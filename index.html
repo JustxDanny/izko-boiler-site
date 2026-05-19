@@ -589,12 +589,15 @@
       overflow: hidden;
       white-space: nowrap;
     }
+    /* Logo stays visible at all times so the landing topbar matches the
+       catalogue topbar (which has no hero and always shows the logo).
+       Cross-page nav consistency over the old hide-while-hero effect. */
     nav .logo.collapsed {
-      opacity: 0;
-      max-width: 0;
-      transform: translateX(-30px);
-      margin-right: -0.7rem;
-      pointer-events: none;
+      opacity: 1;
+      max-width: 240px;
+      transform: none;
+      margin-right: 0;
+      pointer-events: auto;
     }
 
     /* Hero responsive (Variant A — cinematic) */
@@ -2948,7 +2951,7 @@
     <li><a href="/catalog/">Каталог</a></li>
     <li><a href="#about">Производство</a></li>
     <li><a href="#families">Продукция</a></li>
-    <li><a href="#tech">Проекты</a></li>
+    <li><a href="#video">Видео</a></li>
     <li><a href="#contact">Контакты</a></li>
   </ul>
   <div class="nav-r">
@@ -2967,7 +2970,7 @@
   <a href="/catalog/">Каталог</a>
   <a href="#about">Производство</a>
   <a href="#families">Продукция</a>
-  <a href="#tech">Проекты</a>
+  <a href="#video">Видео</a>
   <a href="#contact">Контакты</a>
   <a href="#contact" class="mob-cta">Заказать</a>
 </div>
@@ -3197,65 +3200,198 @@
 
 </section>
 
-<!-- ════ TRUST + CASES BENTO (§4) ════════════════════════ -->
-<section id="tech" class="sec sec-cases">
+<!-- ════ VIDEO ═══════════════════════════════════════════════ -->
+<style>
+  .video-sec { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .video-wrap {
+    max-width: 980px; margin: 2.5rem auto 0;
+    position: relative; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border-g);
+    background: #000; aspect-ratio: 16 / 9;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  .video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  /* center play overlay (shown when paused) */
+  .video-poster-btn {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(11,13,18,0.35); border: 0; cursor: pointer; color: var(--text);
+    transition: background 0.3s, opacity 0.3s;
+  }
+  .video-poster-btn:hover { background: rgba(11,13,18,0.2); }
+  .video-poster-btn i {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--gold); color: #0B0D12;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.9rem; padding-left: 6px;
+    box-shadow: 0 8px 30px rgba(201,164,53,0.5);
+    transition: transform 0.25s cubic-bezier(0.16,1,0.3,1);
+  }
+  .video-poster-btn:hover i { transform: scale(1.08); }
+  .video-wrap.is-playing .video-poster-btn { opacity: 0; pointer-events: none; }
+  /* control bar */
+  .vid-ctrls {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    background: linear-gradient(to top, rgba(11,13,18,0.85), transparent);
+    opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  }
+  .video-wrap:hover .vid-ctrls,
+  .video-wrap.is-paused .vid-ctrls { opacity: 1; pointer-events: auto; }
+  .vid-btn {
+    background: none; border: 0; cursor: pointer;
+    color: var(--text); font-size: 1.05rem;
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+  }
+  .vid-btn:hover { background: var(--gold-dim); color: var(--gold); }
+  .vid-vol {
+    -webkit-appearance: none; appearance: none;
+    width: 96px; height: 4px; border-radius: 4px;
+    background: rgba(255,255,255,0.25); cursor: pointer; flex-shrink: 0;
+  }
+  .vid-vol::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--gold); border: 0; cursor: pointer;
+  }
+  .vid-vol::-moz-range-thumb {
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--gold); border: 0; cursor: pointer;
+  }
+  .vid-spacer { flex: 1; }
+  .vid-hint {
+    font-family: var(--font-body); font-size: 0.72rem;
+    letter-spacing: 0.06em; color: var(--muted-lt);
+    text-transform: uppercase; white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .vid-hint { display: none; }
+    .video-poster-btn i { width: 64px; height: 64px; font-size: 1.4rem; }
+  }
+</style>
+
+<section id="video" class="sec video-sec">
 
   <div class="chapter reveal">
     <div class="chapter-rule">
       <div class="chapter-rule-line"></div>
       <div class="chapter-tag">
         <span class="diamond"></span>
-        <span class="label">Наши проекты</span>
+        <span class="label">Видео</span>
         <span class="diamond"></span>
       </div>
       <div class="chapter-rule-line"></div>
     </div>
-    <h2 class="chapter-title">Реализованные объекты</h2>
-    <p class="chapter-sub">Котельные, системы ЖКХ и металлоконструкции — по всей России</p>
+    <h2 class="chapter-title">Производство ИЗКО</h2>
+    <p class="chapter-sub">Завод, оборудование и реализованные объекты — в движении</p>
   </div>
 
-  <!-- 3-card bento: 1 large + 2 small -->
-  <div class="cases-bento">
+  <!-- TODO_DANIEL: drop the clip at githubrepo/video/izko-promo.mp4 (and
+       optionally .webm), commit + deploy. Poster swap below if you have a
+       better still. Starts MUTED by design — sound only on user action. -->
+  <div class="video-wrap is-paused" id="videoWrap">
+    <video id="izkoVideo" playsinline loop muted preload="metadata"
+           poster="/img/hero-slide2.jpg">
+      <source src="/video/izko-promo.webm" type="video/webm">
+      <source src="/video/izko-promo.mp4" type="video/mp4">
+    </video>
 
-    <div class="case-card case-card-large reveal">
-      <div class="case-photo">
-        <img src="/img/projects/buran-wood-12.jpg" alt="Котельная для деревообрабатывающего завода" loading="lazy">
-      </div>
-      <div class="case-body">
-        <span class="case-tag">Теплоснабжение</span>
-        <h3 class="case-title">Котельная для деревообрабатывающего завода</h3>
-        <p class="case-outcome">БУРАН-БМК-1,2-2-КД · 1,2 МВт · твёрдое топливо</p>
-      </div>
+    <button class="video-poster-btn" id="vidBigPlay" type="button" aria-label="Воспроизвести">
+      <i class="fas fa-play"></i>
+    </button>
+
+    <div class="vid-ctrls" id="vidCtrls">
+      <button class="vid-btn" id="vidPlay" type="button" aria-label="Пауза / воспроизведение">
+        <i class="fas fa-play"></i>
+      </button>
+      <button class="vid-btn" id="vidMute" type="button" aria-label="Звук вкл/выкл" aria-pressed="true">
+        <i class="fas fa-volume-xmark"></i>
+      </button>
+      <input class="vid-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0"
+             aria-label="Громкость">
+      <span class="vid-spacer"></span>
+      <span class="vid-hint">Звук выключен — нажмите для звука</span>
+      <button class="vid-btn" id="vidFs" type="button" aria-label="На весь экран">
+        <i class="fas fa-expand"></i>
+      </button>
     </div>
-
-    <div class="case-card reveal d1">
-      <div class="case-photo">
-        <img src="/img/projects/buran-gas-1431.jpg" alt="Газовая котельная 1,431 МВт" loading="lazy">
-        <!-- TODO_DANIEL: replace with real case photo if better option exists -->
-      </div>
-      <div class="case-body">
-        <span class="case-tag">Теплоснабжение</span>
-        <h3 class="case-title">Газовая крышная котельная</h3>
-        <p class="case-outcome">БУРАН-БМК-В-1,431-30-Г · введена в эксплуатацию</p>
-      </div>
-    </div>
-
-    <div class="case-card reveal d2">
-      <div class="case-photo">
-        <img src="/img/prod-urban.jpg" alt="Контейнерные площадки ТКО" loading="lazy">
-        <!-- TODO_DANIEL: replace with real case photo -->
-      </div>
-      <div class="case-body">
-        <span class="case-tag">Благоустройство</span>
-        <h3 class="case-title">Контейнерные площадки ТКО</h3>
-        <p class="case-outcome">24 объекта по Удмуртии · железобетон</p>
-      </div>
-    </div>
-
   </div>
-
 </section>
 
+<script>
+(function(){
+  var wrap = document.getElementById('videoWrap');
+  if(!wrap) return;
+  var v     = document.getElementById('izkoVideo');
+  var big   = document.getElementById('vidBigPlay');
+  var play  = document.getElementById('vidPlay');
+  var mute  = document.getElementById('vidMute');
+  var vol   = document.getElementById('vidVol');
+  var fs    = document.getElementById('vidFs');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Always start MUTED — user decides when to hear sound.
+  v.muted = true; v.volume = 0;
+
+  function syncPlayIcons(){
+    var playing = !v.paused && !v.ended;
+    wrap.classList.toggle('is-playing', playing);
+    wrap.classList.toggle('is-paused', !playing);
+    var ic = playing ? 'fa-pause' : 'fa-play';
+    play.querySelector('i').className = 'fas ' + ic;
+    big.querySelector('i').className  = 'fas ' + (playing ? 'fa-pause' : 'fa-play');
+  }
+  function syncMuteIcon(){
+    var off = v.muted || v.volume === 0;
+    mute.querySelector('i').className = 'fas ' + (off ? 'fa-volume-xmark' : 'fa-volume-high');
+    mute.setAttribute('aria-pressed', off ? 'true' : 'false');
+  }
+  function doPlay(){ v.play().catch(function(){}); }
+  function togglePlay(){ if(v.paused) doPlay(); else v.pause(); }
+
+  big.addEventListener('click', togglePlay);
+  play.addEventListener('click', togglePlay);
+  v.addEventListener('play', syncPlayIcons);
+  v.addEventListener('pause', syncPlayIcons);
+
+  mute.addEventListener('click', function(){
+    if(v.muted || v.volume === 0){
+      v.muted = false;
+      if(v.volume === 0){ v.volume = 0.6; vol.value = 0.6; }
+    } else {
+      v.muted = true;
+    }
+    syncMuteIcon();
+  });
+  vol.addEventListener('input', function(){
+    v.volume = parseFloat(vol.value);
+    v.muted = v.volume === 0;
+    syncMuteIcon();
+  });
+
+  fs.addEventListener('click', function(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else (wrap.requestFullscreen ? wrap.requestFullscreen() : v.requestFullscreen && v.requestFullscreen());
+  });
+
+  // Autoplay muted when scrolled into view; pause when out (saves the
+  // 1GB VPS bandwidth + client CPU). Skipped under reduced-motion.
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ if(!reduce) doPlay(); }
+        else v.pause();
+      });
+    }, { threshold: 0.4 });
+    io.observe(wrap);
+  } else if(!reduce){ doPlay(); }
+
+  syncPlayIcons(); syncMuteIcon();
+})();
+</script>
 
 <!-- ════ CONTACT ═══════════════════════════════════════════ -->
 <section id="contact" class="sec">
@@ -3896,7 +4032,7 @@
      ACTIVE NAV + CHAPTER INDICATOR
   ═══════════════════════════════════════════════════════ */
   (function(){
-    var sections = ['products','about','tech','contact']
+    var sections = ['about','families','video','contact']
       .map(function(id){ return document.getElementById(id); })
       .filter(Boolean);
     var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
