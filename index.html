@@ -3044,8 +3044,8 @@
   <!-- ── Hero video block (4×4cm, click → centred popup) ── -->
   <style>
     .hv-box {
-      position: absolute; top: 50%; right: 4rem; transform: translateY(-50%);
-      width: 4cm; height: 4cm; z-index: 5;
+      position: absolute; top: 50%; right: calc(4rem + 3cm); transform: translateY(-50%);
+      width: 6cm; height: 6cm; z-index: 5;
       border-radius: 14px; overflow: hidden;
       background: #000; border: 1px solid var(--border-g);
       box-shadow: 0 16px 48px rgba(0,0,0,0.5);
@@ -3056,6 +3056,23 @@
       object-fit: contain;            /* whole frame, no stretch, no crop */
       background: #000; display: block;
     }
+    /* centre play button — video does NOT autoplay, user starts it */
+    .hv-play-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.32); border: 0; cursor: pointer;
+      transition: opacity 0.25s, background 0.25s;
+    }
+    .hv-play-overlay:hover { background: rgba(0,0,0,0.18); }
+    .hv-play-overlay i {
+      width: 30%; height: 30%; min-width: 44px; min-height: 44px;
+      max-width: 84px; max-height: 84px;
+      border-radius: 50%; background: var(--gold); color: #0B0D12;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; padding-left: 5px;
+      box-shadow: 0 6px 22px rgba(201,164,53,0.5);
+    }
+    .hv-box.is-playing .hv-play-overlay { opacity: 0; pointer-events: none; }
     .hv-ctrls {
       position: absolute; left: 0; right: 0; bottom: 0;
       display: flex; align-items: center; gap: 0.3rem;
@@ -3113,13 +3130,16 @@
   </style>
 
   <div class="hv-box is-paused" id="hvBox" title="Нажмите, чтобы открыть крупно">
-    <video id="izkoVideo" playsinline loop muted preload="metadata"
+    <video id="izkoVideo" playsinline loop muted preload="none"
            poster="/img/hero-slide2.jpg">
       <source src="/video/izko-promo.webm" type="video/webm">
       <source src="/video/izko-promo.mp4" type="video/mp4">
       <track kind="subtitles" srclang="ru" label="Русские субтитры"
              src="/video/izko-promo.vtt" default>
     </video>
+    <button class="hv-play-overlay" id="hvPlayOverlay" type="button" aria-label="Смотреть видео">
+      <i class="fas fa-play"></i>
+    </button>
     <div class="hv-ctrls" id="hvCtrls">
       <button class="hv-btn" id="vidPlay" type="button" aria-label="Пуск / пауза"><i class="fas fa-play"></i></button>
       <button class="hv-btn" id="vidMute" type="button" aria-label="Звук" aria-pressed="true"><i class="fas fa-volume-xmark"></i></button>
@@ -3202,13 +3222,19 @@
     back.addEventListener('click', collapse);
     document.addEventListener('keydown', function(e){ if(e.key==='Escape' && expanded) collapse(); });
 
-    // autoplay muted when hero in view, pause when scrolled away
+    // NO autoplay — user must press play (poster shows until then; the
+    // video isn't even fetched: preload="none"). This is the single
+    // biggest hero-perf win — no per-frame video decode during the
+    // parallax/scroll. IO only PAUSES it when scrolled fully away
+    // (a playing video off-screen still burns CPU).
+    var overlay = document.getElementById('hvPlayOverlay');
+    overlay.addEventListener('click', function(e){ e.stopPropagation(); doPlay(); });
     if('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ if(!reduce) doPlay(); } else if(!expanded){ v.pause(); } });
+        es.forEach(function(e){ if(!e.isIntersecting && !expanded && !v.paused) v.pause(); });
       }, { threshold: 0.25 });
       io.observe(box);
-    } else if(!reduce){ doPlay(); }
+    }
 
     syncPlay(); syncMute();
   })();
@@ -4202,6 +4228,15 @@
     }
     ready(function(){
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // Slow-device bail-out: skip Lenis smooth-scroll + GSAP multi-layer
+      // hero parallax on low-end machines (these run transforms every
+      // scroll frame — the main cause of hero lag on weak PCs). Native
+      // scroll + static layers still look fine; nothing else depends on
+      // this. Tune the thresholds if too aggressive/lax.
+      var cores = navigator.hardwareConcurrency;
+      var mem   = navigator.deviceMemory;
+      if ((cores && cores <= 4) || (mem && mem <= 4)) return;
 
       var hasLenis = typeof window.Lenis !== 'undefined';
       var hasGsap  = typeof window.gsap !== 'undefined' &&
