@@ -1766,9 +1766,7 @@
     [data-theme="light"] .hero-locale span { color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
     [data-theme="light"] .prod-kpi-val { color: #5C4008; }
     [data-theme="light"] .prod-kpi-label { color: #374252; }
-    [data-theme="light"] .hms-btn { background: rgba(246,243,238,0.88); border-color: rgba(0,0,0,0.20); color: #374252; }
-    [data-theme="light"] .hms-btn.active,
-    [data-theme="light"] .hms-btn:hover { background: rgba(92,64,8,0.12); border-color: #5C4008; color: #5C4008; }
+    /* (Фото/Видео switcher removed — video now lives in the hero block) */
     /* product page light overrides */
     [data-theme="light"] .pg-header {
       background: linear-gradient(180deg, rgba(154,119,16,0.05) 0%, transparent 100%);
@@ -2661,10 +2659,7 @@
       pointer-events: none;
     }
     /* Hero media switcher */
-    .hero-media-switcher { position: absolute; bottom: calc(1.75rem + 1cm); right: calc(1.75rem + 3cm); display: flex; gap: .5rem; z-index: 7; }
-    .hms-btn { background: rgba(13,15,20,.55); border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.7); padding: .35rem .85rem; border-radius: 2rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s, border-color .2s, color .2s; display: inline-flex; align-items: center; gap: .4rem; }
-    .hms-btn.active, .hms-btn:hover { background: rgba(201,164,53,.22); border-color: var(--gold); color: var(--gold); }
-    .hero-slide-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; opacity: .7; }
+    /* hero media-switcher styles removed with the Фото/Видео toggle */
 
     /* ─── §2 Production capabilities ──── */
     .sec-production { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -2966,7 +2961,6 @@
     <li><a href="/catalog/">Каталог</a></li>
     <li><a href="#about">Производство</a></li>
     <li><a href="#families">Продукция</a></li>
-    <li><a href="#video">Видео</a></li>
     <li><a href="#contact">Контакты</a></li>
   </ul>
   <div class="nav-r">
@@ -2985,7 +2979,6 @@
   <a href="/catalog/">Каталог</a>
   <a href="#about">Производство</a>
   <a href="#families">Продукция</a>
-  <a href="#video">Видео</a>
   <a href="#contact">Контакты</a>
   <a href="#contact" class="mob-cta">Заказать</a>
 </div>
@@ -2994,17 +2987,11 @@
 <section id="hero" data-parallax-layers>
   <div class="hero-bg" data-parallax-layer="1"></div>
   <div class="hero-photo" id="heroSlideshow" data-parallax-layer="1">
-    <!-- TODO_DANIEL: add video src when ready — e.g. src="/video/hero-promo.mp4" -->
-    <video id="heroVideo" class="hero-slide-video" src="" playsinline preload="none" style="display:none"></video>
     <img src="/img/hero-slide2.jpg"   alt="" class="hero-slide active" loading="eager" decoding="async"/>
     <img src="/img/prod-heat.jpg"     alt="" class="hero-slide" loading="lazy" decoding="async"/>
     <img src="/img/about-factory.jpg" alt="" class="hero-slide" loading="lazy" decoding="async"/>
     <img src="/img/hero-slide3.jpg"   alt="" class="hero-slide" loading="lazy" decoding="async"/>
     <img src="/img/hero-bg.jpg"       alt="" class="hero-slide" loading="lazy" decoding="async"/>
-  </div>
-  <div class="hero-media-switcher" data-parallax-layer="6">
-    <button class="hms-btn hms-photo active" data-hms="photo" type="button"><i class="fas fa-image"></i> Фото</button>
-    <button class="hms-btn hms-video" data-hms="video" type="button"><i class="fas fa-play"></i> Видео</button>
   </div>
   <div class="hero-photo-gradient" data-parallax-layer="2"></div>
   <div class="hero-grid" data-parallax-layer="2"></div>
@@ -3053,6 +3040,179 @@
       <a href="#contact" class="cta cta-ghost"><i class="fas fa-phone"></i> Заказать звонок</a>
     </div>
   </div>
+
+  <!-- ── Hero video block (4×4cm, click → centred popup) ── -->
+  <style>
+    .hv-box {
+      position: absolute; top: 50%; right: 4rem; transform: translateY(-50%);
+      width: 4cm; height: 4cm; z-index: 5;
+      border-radius: 14px; overflow: hidden;
+      background: #000; border: 1px solid var(--border-g);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+      cursor: zoom-in;
+    }
+    .hv-box video {
+      width: 100%; height: 100%;
+      object-fit: contain;            /* whole frame, no stretch, no crop */
+      background: #000; display: block;
+    }
+    .hv-ctrls {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; align-items: center; gap: 0.3rem;
+      padding: 0.35rem 0.45rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      cursor: default;
+    }
+    .hv-btn {
+      background: none; border: 0; cursor: pointer; color: #fff;
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; flex-shrink: 0; transition: color 0.2s, background 0.2s;
+    }
+    .hv-btn:hover { color: var(--gold); background: rgba(255,255,255,0.12); }
+    .hv-vol {
+      -webkit-appearance: none; appearance: none;
+      width: 46px; height: 3px; border-radius: 3px;
+      background: rgba(255,255,255,0.3); cursor: pointer; flex-shrink: 1; min-width: 0;
+    }
+    .hv-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); border: 0; }
+    .hv-vol::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); border: 0; }
+    .hv-spacer { flex: 1; }
+    .hv-hint { display: none; font-family: var(--font-body); font-size: 0.62rem;
+               letter-spacing: 0.04em; color: rgba(255,255,255,0.65); white-space: nowrap; }
+    /* styled subtitles — nice, not too big */
+    #izkoVideo::cue {
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 0.58em; line-height: 1.4;
+      color: #fff; background: rgba(0,0,0,0.55);
+    }
+    /* expanded / popup state */
+    .hv-backdrop {
+      position: fixed; inset: 0; z-index: 1200;
+      background: rgba(6,8,12,0.88); backdrop-filter: blur(4px);
+    }
+    .hv-backdrop[hidden] { display: none; }
+    .hv-box.hv-expanded {
+      position: fixed; z-index: 1300;
+      top: 50%; left: 50%; right: auto; transform: translate(-50%,-50%);
+      width: min(92vw, 1100px); height: auto;
+      aspect-ratio: 848 / 624;          /* native ratio → exact fit, no bars */
+      cursor: default;
+    }
+    .hv-box.hv-expanded video { object-fit: contain; }
+    .hv-box.hv-expanded .hv-ctrls { padding: 0.7rem 1rem; gap: 0.7rem; }
+    .hv-box.hv-expanded .hv-btn { width: 40px; height: 40px; font-size: 1.05rem; }
+    .hv-box.hv-expanded .hv-vol { width: 110px; height: 4px; }
+    .hv-box.hv-expanded .hv-hint { display: inline; }
+    .hv-box.hv-expanded #izkoVideo::cue { font-size: 0.5em; }
+    /* mobile: drop the absolute block under the hero text, centred */
+    @media (max-width: 1024px) {
+      .hv-box { position: static; transform: none; margin: 1.75rem auto 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hv-backdrop { backdrop-filter: none; } }
+  </style>
+
+  <div class="hv-box is-paused" id="hvBox" title="Нажмите, чтобы открыть крупно">
+    <video id="izkoVideo" playsinline loop muted preload="metadata"
+           poster="/img/hero-slide2.jpg">
+      <source src="/video/izko-promo.webm" type="video/webm">
+      <source src="/video/izko-promo.mp4" type="video/mp4">
+      <track kind="subtitles" srclang="ru" label="Русские субтитры"
+             src="/video/izko-promo.vtt" default>
+    </video>
+    <div class="hv-ctrls" id="hvCtrls">
+      <button class="hv-btn" id="vidPlay" type="button" aria-label="Пуск / пауза"><i class="fas fa-play"></i></button>
+      <button class="hv-btn" id="vidMute" type="button" aria-label="Звук" aria-pressed="true"><i class="fas fa-volume-xmark"></i></button>
+      <input class="hv-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Громкость">
+      <span class="hv-spacer"></span>
+      <span class="hv-hint">Звук выключен — нажмите для звука</span>
+      <button class="hv-btn" id="vidFs" type="button" aria-label="Крупно / свернуть"><i class="fas fa-expand"></i></button>
+    </div>
+  </div>
+  <div class="hv-backdrop" id="hvBackdrop" hidden></div>
+
+  <script>
+  (function(){
+    var box = document.getElementById('hvBox');
+    if(!box) return;
+    var v    = document.getElementById('izkoVideo');
+    var play = document.getElementById('vidPlay');
+    var mute = document.getElementById('vidMute');
+    var vol  = document.getElementById('vidVol');
+    var fs   = document.getElementById('vidFs');
+    var ctrls= document.getElementById('hvCtrls');
+    var back = document.getElementById('hvBackdrop');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ph = document.createComment('hv-box');     // placeholder for reparent
+    var expanded = false;
+
+    v.muted = true; v.volume = 0;                  // muted until user acts
+    // show subtitles even with custom (non-native) controls
+    function showSubs(){ try{ if(v.textTracks && v.textTracks[0]) v.textTracks[0].mode='showing'; }catch(e){} }
+    v.addEventListener('loadedmetadata', showSubs); showSubs();
+
+    function syncPlay(){
+      var p = !v.paused && !v.ended;
+      box.classList.toggle('is-playing', p);
+      play.querySelector('i').className = 'fas ' + (p ? 'fa-pause' : 'fa-play');
+    }
+    function syncMute(){
+      var off = v.muted || v.volume === 0;
+      mute.querySelector('i').className = 'fas ' + (off ? 'fa-volume-xmark' : 'fa-volume-high');
+      mute.setAttribute('aria-pressed', off ? 'true' : 'false');
+    }
+    function doPlay(){ v.play().catch(function(){}); }
+
+    play.addEventListener('click', function(e){ e.stopPropagation(); v.paused ? doPlay() : v.pause(); });
+    v.addEventListener('play', syncPlay);
+    v.addEventListener('pause', syncPlay);
+    mute.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(v.muted || v.volume === 0){ v.muted=false; if(v.volume===0){ v.volume=0.6; vol.value=0.6; } }
+      else { v.muted=true; }
+      syncMute();
+    });
+    vol.addEventListener('click', function(e){ e.stopPropagation(); });
+    vol.addEventListener('input', function(){ v.volume=parseFloat(vol.value); v.muted=v.volume===0; syncMute(); });
+    ctrls.addEventListener('click', function(e){ e.stopPropagation(); });
+
+    function expand(){
+      if(expanded) return;
+      box.parentNode.insertBefore(ph, box);        // remember slot
+      document.body.appendChild(box);              // reparent → viewport-centred, keeps playing
+      box.classList.add('hv-expanded');
+      box.style.cursor = 'default';
+      back.hidden = false;
+      document.body.style.overflow = 'hidden';
+      expanded = true;
+      fs.querySelector('i').className = 'fas fa-compress';
+    }
+    function collapse(){
+      if(!expanded) return;
+      box.classList.remove('hv-expanded');
+      box.style.cursor = 'zoom-in';
+      if(ph.parentNode) ph.parentNode.replaceChild(box, ph);
+      back.hidden = true;
+      document.body.style.overflow = '';
+      expanded = false;
+      fs.querySelector('i').className = 'fas fa-expand';
+    }
+    box.addEventListener('click', function(){ expanded ? collapse() : expand(); });
+    fs.addEventListener('click', function(e){ e.stopPropagation(); expanded ? collapse() : expand(); });
+    back.addEventListener('click', collapse);
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && expanded) collapse(); });
+
+    // autoplay muted when hero in view, pause when scrolled away
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ if(!reduce) doPlay(); } else if(!expanded){ v.pause(); } });
+      }, { threshold: 0.25 });
+      io.observe(box);
+    } else if(!reduce){ doPlay(); }
+
+    syncPlay(); syncMute();
+  })();
+  </script>
 
   <div class="hero-tick-frame" data-parallax-layer="4">
     <span class="tf-num">2013 — 2026</span>
@@ -3214,199 +3374,6 @@
   </div>
 
 </section>
-
-<!-- ════ VIDEO ═══════════════════════════════════════════════ -->
-<style>
-  .video-sec { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .video-wrap {
-    max-width: 980px; margin: 2.5rem auto 0;
-    position: relative; border-radius: 16px; overflow: hidden;
-    border: 1px solid var(--border-g);
-    background: #000; aspect-ratio: 16 / 9;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-  }
-  .video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-  /* center play overlay (shown when paused) */
-  .video-poster-btn {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: rgba(11,13,18,0.35); border: 0; cursor: pointer; color: var(--text);
-    transition: background 0.3s, opacity 0.3s;
-  }
-  .video-poster-btn:hover { background: rgba(11,13,18,0.2); }
-  .video-poster-btn i {
-    width: 84px; height: 84px; border-radius: 50%;
-    background: var(--gold); color: #0B0D12;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.9rem; padding-left: 6px;
-    box-shadow: 0 8px 30px rgba(201,164,53,0.5);
-    transition: transform 0.25s cubic-bezier(0.16,1,0.3,1);
-  }
-  .video-poster-btn:hover i { transform: scale(1.08); }
-  .video-wrap.is-playing .video-poster-btn { opacity: 0; pointer-events: none; }
-  /* control bar */
-  .vid-ctrls {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    display: flex; align-items: center; gap: 1rem;
-    padding: 0.9rem 1.2rem;
-    background: linear-gradient(to top, rgba(11,13,18,0.85), transparent);
-    opacity: 0; transition: opacity 0.3s; pointer-events: none;
-  }
-  .video-wrap:hover .vid-ctrls,
-  .video-wrap.is-paused .vid-ctrls { opacity: 1; pointer-events: auto; }
-  .vid-btn {
-    background: none; border: 0; cursor: pointer;
-    color: var(--text); font-size: 1.05rem;
-    width: 38px; height: 38px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    transition: background 0.2s, color 0.2s;
-    flex-shrink: 0;
-  }
-  .vid-btn:hover { background: var(--gold-dim); color: var(--gold); }
-  .vid-vol {
-    -webkit-appearance: none; appearance: none;
-    width: 96px; height: 4px; border-radius: 4px;
-    background: rgba(255,255,255,0.25); cursor: pointer; flex-shrink: 0;
-  }
-  .vid-vol::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none;
-    width: 13px; height: 13px; border-radius: 50%;
-    background: var(--gold); border: 0; cursor: pointer;
-  }
-  .vid-vol::-moz-range-thumb {
-    width: 13px; height: 13px; border-radius: 50%;
-    background: var(--gold); border: 0; cursor: pointer;
-  }
-  .vid-spacer { flex: 1; }
-  .vid-hint {
-    font-family: var(--font-body); font-size: 0.72rem;
-    letter-spacing: 0.06em; color: var(--muted-lt);
-    text-transform: uppercase; white-space: nowrap;
-  }
-  @media (max-width: 600px) {
-    .vid-hint { display: none; }
-    .video-poster-btn i { width: 64px; height: 64px; font-size: 1.4rem; }
-  }
-</style>
-
-<section id="video" class="sec video-sec">
-
-  <div class="chapter reveal">
-    <div class="chapter-rule">
-      <div class="chapter-rule-line"></div>
-      <div class="chapter-tag">
-        <span class="diamond"></span>
-        <span class="label">Видео</span>
-        <span class="diamond"></span>
-      </div>
-      <div class="chapter-rule-line"></div>
-    </div>
-    <h2 class="chapter-title">Производство ИЗКО</h2>
-    <p class="chapter-sub">Завод, оборудование и реализованные объекты — в движении</p>
-  </div>
-
-  <!-- TODO_DANIEL: drop the clip at githubrepo/video/izko-promo.mp4 (and
-       optionally .webm), commit + deploy. Poster swap below if you have a
-       better still. Starts MUTED by design — sound only on user action. -->
-  <div class="video-wrap is-paused" id="videoWrap">
-    <video id="izkoVideo" playsinline loop muted preload="metadata"
-           poster="/img/hero-slide2.jpg">
-      <source src="/video/izko-promo.webm" type="video/webm">
-      <source src="/video/izko-promo.mp4" type="video/mp4">
-    </video>
-
-    <button class="video-poster-btn" id="vidBigPlay" type="button" aria-label="Воспроизвести">
-      <i class="fas fa-play"></i>
-    </button>
-
-    <div class="vid-ctrls" id="vidCtrls">
-      <button class="vid-btn" id="vidPlay" type="button" aria-label="Пауза / воспроизведение">
-        <i class="fas fa-play"></i>
-      </button>
-      <button class="vid-btn" id="vidMute" type="button" aria-label="Звук вкл/выкл" aria-pressed="true">
-        <i class="fas fa-volume-xmark"></i>
-      </button>
-      <input class="vid-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0"
-             aria-label="Громкость">
-      <span class="vid-spacer"></span>
-      <span class="vid-hint">Звук выключен — нажмите для звука</span>
-      <button class="vid-btn" id="vidFs" type="button" aria-label="На весь экран">
-        <i class="fas fa-expand"></i>
-      </button>
-    </div>
-  </div>
-</section>
-
-<script>
-(function(){
-  var wrap = document.getElementById('videoWrap');
-  if(!wrap) return;
-  var v     = document.getElementById('izkoVideo');
-  var big   = document.getElementById('vidBigPlay');
-  var play  = document.getElementById('vidPlay');
-  var mute  = document.getElementById('vidMute');
-  var vol   = document.getElementById('vidVol');
-  var fs    = document.getElementById('vidFs');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Always start MUTED — user decides when to hear sound.
-  v.muted = true; v.volume = 0;
-
-  function syncPlayIcons(){
-    var playing = !v.paused && !v.ended;
-    wrap.classList.toggle('is-playing', playing);
-    wrap.classList.toggle('is-paused', !playing);
-    var ic = playing ? 'fa-pause' : 'fa-play';
-    play.querySelector('i').className = 'fas ' + ic;
-    big.querySelector('i').className  = 'fas ' + (playing ? 'fa-pause' : 'fa-play');
-  }
-  function syncMuteIcon(){
-    var off = v.muted || v.volume === 0;
-    mute.querySelector('i').className = 'fas ' + (off ? 'fa-volume-xmark' : 'fa-volume-high');
-    mute.setAttribute('aria-pressed', off ? 'true' : 'false');
-  }
-  function doPlay(){ v.play().catch(function(){}); }
-  function togglePlay(){ if(v.paused) doPlay(); else v.pause(); }
-
-  big.addEventListener('click', togglePlay);
-  play.addEventListener('click', togglePlay);
-  v.addEventListener('play', syncPlayIcons);
-  v.addEventListener('pause', syncPlayIcons);
-
-  mute.addEventListener('click', function(){
-    if(v.muted || v.volume === 0){
-      v.muted = false;
-      if(v.volume === 0){ v.volume = 0.6; vol.value = 0.6; }
-    } else {
-      v.muted = true;
-    }
-    syncMuteIcon();
-  });
-  vol.addEventListener('input', function(){
-    v.volume = parseFloat(vol.value);
-    v.muted = v.volume === 0;
-    syncMuteIcon();
-  });
-
-  fs.addEventListener('click', function(){
-    if(document.fullscreenElement) document.exitFullscreen();
-    else (wrap.requestFullscreen ? wrap.requestFullscreen() : v.requestFullscreen && v.requestFullscreen());
-  });
-
-  // Autoplay muted when scrolled into view; pause when out (saves the
-  // 1GB VPS bandwidth + client CPU). Skipped under reduced-motion.
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){ if(!reduce) doPlay(); }
-        else v.pause();
-      });
-    }, { threshold: 0.4 });
-    io.observe(wrap);
-  } else if(!reduce){ doPlay(); }
-
-  syncPlayIcons(); syncMuteIcon();
-})();
-</script>
 
 <!-- ════ CONTACT ═══════════════════════════════════════════ -->
 <section id="contact" class="sec">
@@ -3747,32 +3714,6 @@
     }, 6000);
   })();
 
-  /* ── Hero media switcher (Фото / Видео) ─────────────── */
-  (function(){
-    var videoEl = document.getElementById('heroVideo');
-    var photos  = document.querySelectorAll('#heroSlideshow .hero-slide:not(.hero-slide-video)');
-    var btns    = document.querySelectorAll('.hms-btn');
-    btns.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        btns.forEach(function(b){ b.classList.remove('active'); });
-        btn.classList.add('active');
-        if(btn.dataset.hms === 'video'){
-          photos.forEach(function(p){ p.style.display = 'none'; });
-          if(videoEl){ videoEl.style.display = 'block'; }
-        } else {
-          if(videoEl){ videoEl.pause(); videoEl.style.display = 'none'; }
-          photos.forEach(function(p){ p.style.display = ''; });
-        }
-      });
-    });
-    if(videoEl){
-      videoEl.addEventListener('click', function(){
-        if(videoEl.paused){ videoEl.muted = false; videoEl.play(); }
-        else { videoEl.pause(); }
-      });
-    }
-  })();
-
   /* ═══════════════════════════════════════════════════════
      GLOBAL LIGHTBOX (collection-aware, prev/next, kbd, swipe)
   ═══════════════════════════════════════════════════════ */
@@ -4071,7 +4012,7 @@
      ACTIVE NAV + CHAPTER INDICATOR
   ═══════════════════════════════════════════════════════ */
   (function(){
-    var sections = ['about','families','video','contact']
+    var sections = ['about','families','contact']
       .map(function(id){ return document.getElementById(id); })
       .filter(Boolean);
     var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
