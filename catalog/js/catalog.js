@@ -280,3 +280,56 @@
 
   stats.forEach(function(el) { observer.observe(el); });
 })();
+
+/* ── Контекстная заявка ───────────────────────────────────────
+   Каждая ссылка «Написать / Обратный звонок / Написать на email»
+   (mailto:info@izko18.ru) получает тему и текст письма из хлебных
+   крошек + названия товара. Посетителю не нужно выбирать категорию —
+   страница, на которой он находится, и есть контекст. */
+(function () {
+  'use strict';
+  var EMAIL = 'info@izko18.ru';
+  var links = document.querySelectorAll('a[href^="mailto:' + EMAIL + '"]');
+  if (!links.length) return;
+
+  var crumbEls = document.querySelectorAll('.breadcrumb a, .breadcrumb__current');
+  var trail = [];
+  crumbEls.forEach(function (el) {
+    var t = (el.textContent || '').trim();
+    if (t && t !== 'Главная' && t !== 'Каталог') trail.push(t);
+  });
+
+  var leafEl = document.querySelector('.breadcrumb__current')
+            || document.querySelector('.pdp-hero__name')
+            || document.querySelector('.cat-head h1')
+            || document.querySelector('h1');
+  var leaf = leafEl ? (leafEl.textContent || '').trim() : '';
+  if (!leaf && trail.length) leaf = trail[trail.length - 1];
+  if (!leaf) leaf = 'оборудование ИЗКО';
+
+  var trailStr = trail.length ? trail.join(' › ') : 'Каталог ИЗКО';
+  var subject = 'Запрос с сайта: ' + leaf;
+  var body = [
+    'Здравствуйте!',
+    '',
+    'Я смотрел на сайте раздел: ' + trailStr +
+      ' — меня заинтересовало «' + leaf + '».',
+    '',
+    'Прошу прислать подробную информацию, технические характеристики, ' +
+      'стоимость и сроки поставки.',
+    '',
+    'Страница: ' + location.href,
+    '',
+    'С уважением,'
+  ].join('\r\n');
+
+  var qs = '?subject=' + encodeURIComponent(subject) +
+           '&body=' + encodeURIComponent(body);
+
+  links.forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('?') === -1) {            // don't clobber explicit ones
+      a.setAttribute('href', 'mailto:' + EMAIL + qs);
+    }
+  });
+})();

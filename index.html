@@ -1172,6 +1172,21 @@
       #hero { padding: 8rem 1.75rem 5rem; }
       .prod-grid { grid-template-columns: 1fr 1fr; }
       .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      /* Single-column: center #about / #contact headings so they match
+         #families / #video (which are centered). Was left-aligned for the
+         desktop 2-col layout; !important overrides the about-right inline
+         styles on this breakpoint. */
+      .about-text .chapter, .about-right .chapter, .contact-info .chapter {
+        align-items: center !important; text-align: center !important;
+      }
+      .about-text .chapter-title, .about-right .chapter-title,
+      .contact-info .chapter-title {
+        text-align: center !important; align-self: center !important;
+      }
+      .about-right .chapter-sub { text-align: center !important; }
+      .about-text .chapter-rule-line:first-child,
+      .about-right .chapter-rule-line:first-child,
+      .contact-info .chapter-rule-line:first-child { flex: 1 !important; }
       #contact { overflow: hidden; }
       .contact-inner { width: 100%; max-width: 100%; box-sizing: border-box; }
       .contact-info { width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box; }
@@ -3455,20 +3470,20 @@
       <div class="form-row">
         <div class="fg">
           <label>ФИО *</label>
-          <input type="text" placeholder="" required />
+          <input id="fldName" type="text" placeholder="" required />
         </div>
         <div class="fg">
           <label>Телефон</label>
-          <input type="tel" placeholder="+7 (___) ___-__-__" />
+          <input id="fldPhone" type="tel" placeholder="+7 (___) ___-__-__" />
         </div>
       </div>
       <div class="fg">
         <label>Email *</label>
-        <input type="email" placeholder="email@company.ru" required />
+        <input id="fldEmail" type="email" placeholder="email@company.ru" required />
       </div>
       <div class="fg">
         <label>Интересующая продукция</label>
-        <select>
+        <select id="fldCat">
           <option value="">Выберите категорию...</option>
           <option>Теплоснабжение (котлы)</option>
           <option>Водоотведение</option>
@@ -3482,7 +3497,7 @@
       </div>
       <div class="fg">
         <label>Сообщение</label>
-        <textarea placeholder="Опишите ваш запрос, требования или вопрос..."></textarea>
+        <textarea id="fldMsg" placeholder="Опишите ваш запрос, требования или вопрос..."></textarea>
       </div>
       <button type="submit" class="cta submit-btn">
         Отправить заявку <i class="fas fa-paper-plane"></i>
@@ -3639,16 +3654,40 @@
   /* ── Form submit ─────────────────────────────────────── */
   function doSubmit(e) {
     e.preventDefault();
-    const btn = e.target.querySelector('button[type=submit]');
-    const orig = btn.innerHTML;
-    btn.innerHTML = '✓ Заявка отправлена!';
+    // No backend on this static host — compose a real e-mail in the
+    // visitor's mail client (so the form actually delivers instead of
+    // pretending). Catalog pages prefill via catalog.js; this is the
+    // landing form path.
+    var val = function(id){ var el=document.getElementById(id); return el?el.value.trim():''; };
+    var name = val('fldName'), phone = val('fldPhone'), email = val('fldEmail'),
+        cat = val('fldCat'), msg = val('fldMsg');
+    var subject = 'Заявка с сайта' + (cat ? ': ' + cat : '');
+    var body = [
+      'Здравствуйте!',
+      '',
+      'ФИО: ' + (name || '—'),
+      'Телефон: ' + (phone || '—'),
+      'Email: ' + (email || '—'),
+      'Интересующая продукция: ' + (cat || '—'),
+      '',
+      'Сообщение:',
+      (msg || '—'),
+      '',
+      'Отправлено с сайта test.izko18.ru'
+    ].join('\r\n');
+    var href = 'mailto:info@izko18.ru?subject=' + encodeURIComponent(subject) +
+               '&body=' + encodeURIComponent(body);
+
+    var btn = e.target.querySelector('button[type=submit]');
+    var orig = btn.innerHTML;
+    btn.innerHTML = '✓ Открываем почту…';
     btn.style.background = '#3D8B5E';
     btn.disabled = true;
-    setTimeout(() => {
+    window.location.href = href;          // opens the user's mail client
+    setTimeout(function () {
       btn.innerHTML = orig;
       btn.style.background = '';
       btn.disabled = false;
-      e.target.reset();
     }, 3500);
   }
 
