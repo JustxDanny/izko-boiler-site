@@ -1,50 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/0.9">
+  <!-- Homepage -->
   <url>
     <loc>https://test.izko18.ru/</loc>
-    <lastmod>2026-05-05</lastmod>
+    <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://test.izko18.ru/img/hero-grinder-sparks.jpg</image:loc>
-      <image:title>ИЗКО — Ижевский завод коммунального оборудования</image:title>
+      <image:title>ИЗКО — производство промышленных и блочно-модульных котельных в Ижевске</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://test.izko18.ru/img/hero-boiler-stack.jpg</image:loc>
+      <image:title>Газовые, дизельные, угольные котельные «Богатырь» от ИЗКО</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://test.izko18.ru/img/hero-laser-welding.jpg</image:loc>
+      <image:title>Лазерная и плазменная резка, металлоконструкции — собственное производство ИЗКО</image:title>
     </image:image>
   </url>
+
+  <!-- Legacy product category pages (top-level /products/) -->
+  <url><loc>https://test.izko18.ru/products/energosberezhenie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://test.izko18.ru/products/blagoustrojstvo.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://test.izko18.ru/products/vodosnabzhenie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://test.izko18.ru/products/vodootvedenie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://test.izko18.ru/products/metallokonstrukcii.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://test.izko18.ru/products/dop-oborudovanie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+
+  <!-- Catalog landing -->
+  <url><loc>https://test.izko18.ru/catalog/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+
+  <!-- Catalog: Богатырь family -->
   <url>
-    <loc>https://test.izko18.ru/products/energosberezhenie.html</loc>
-    <lastmod>2026-05-05</lastmod>
+    <loc>https://test.izko18.ru/catalog/bogatyr/</loc>
+    <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://test.izko18.ru/img/about-factory.jpg</image:loc>
+      <image:title>Котельное оборудование «Богатырь» — производство ИЗКО, Ижевск</image:title>
+    </image:image>
   </url>
-  <url>
-    <loc>https://test.izko18.ru/products/blagoustrojstvo.html</loc>
-    <lastmod>2026-05-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://test.izko18.ru/products/vodosnabzhenie.html</loc>
-    <lastmod>2026-05-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://test.izko18.ru/products/vodootvedenie.html</loc>
-    <lastmod>2026-05-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://test.izko18.ru/products/metallokonstrukcii.html</loc>
-    <lastmod>2026-05-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://test.izko18.ru/products/dop-oborudovanie.html</loc>
-    <lastmod>2026-05-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
+
+  <!-- Catalog: Модульные котельные «Буран» -->
+  <url><loc>https://test.izko18.ru/catalog/kotelnye/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotelnye/buran-g.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotelnye/buran-k.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotelnye/buran-ka.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Catalog: Промышленные котлы -->
+  <url><loc>https://test.izko18.ru/catalog/kotly/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotly/07-01-beznakipnye-2sh.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotly/07-02-dymogarnye-rama.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotly/07-03-kollektornye.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotly/07-04-tverdotoplivnye-mekh.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotly/07-05-dymogarnye-gaz.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotly/07-06-drevesnye-otkhody.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/kotly/07-07-beznakipnye-bolshie.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Catalog: ИЗКО family categories -->
+  <url><loc>https://test.izko18.ru/catalog/izko/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/izko/energosberezhenie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/izko/blagoustrojstvo/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/izko/vodosnabzhenie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/izko/vodootvedenie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/izko/metallokonstrukcii/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/izko/dop-oborudovanie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Compare tool -->
+  <url><loc>https://test.izko18.ru/catalog/sravnit/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
 </urlset>

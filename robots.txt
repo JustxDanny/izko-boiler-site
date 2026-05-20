@@ -28,6 +28,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# YandexAdditionalBot powers YandexGPT / "Поиск с Алисой" — explicit allow
+# signals opt-in to the LLM training corpus and AI-answer citation. Yandex
+# Neuro now covers ~68% of informational queries on Yandex (Russia 2026).
+User-agent: YandexAdditionalBot
+Allow: /
+
+# YandexImages — image search, important for product/equipment photos
+User-agent: YandexImages
+Allow: /
+
 User-agent: CCBot
 Disallow: /
 
