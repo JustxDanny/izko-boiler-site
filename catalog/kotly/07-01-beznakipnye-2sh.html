@@ -20,54 +20,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Главная",
-        "item": "https://test.izko18.ru/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Каталог",
-        "item": "https://test.izko18.ru/catalog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Котлы",
-        "item": "https://test.izko18.ru/catalog/kotly/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
+        "@type": "Product",
+        "@id": "https://test.izko18.ru/catalog/kotly/07-01-beznakipnye-2sh.html#product",
         "name": "Безнакипные 2-х шатровые",
-        "item": "https://test.izko18.ru/catalog/kotly/07-01-beznakipnye-2sh.html"
+        "description": "Классическая безнакипная конструкция с двухшатровой топочной камерой. Устойчива к жёсткой воде, работа без водоподготовки. Рабочее давление до 0,6 МПа.",
+        "sku": "07-01",
+        "brand": {"@type": "Brand", "name": "ИЗКО"},
+        "manufacturer": {"@id": "https://test.izko18.ru/#org"},
+        "category": "Котлы",
+        "additionalProperty": [
+          {"@type": "PropertyValue", "name": "Мощность", "value": "0,1–0,8 МВт"},
+          {"@type": "PropertyValue", "name": "Топливо", "value": "Твёрдое"}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://test.izko18.ru/catalog/"},
+          {"@type": "ListItem", "position": 3, "name": "Котлы", "item": "https://test.izko18.ru/catalog/kotly/"},
+          {"@type": "ListItem", "position": 4, "name": "Безнакипные 2-х шатровые"}
+        ]
       }
     ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Котёл безнакипный 2-х шатровый",
-    "description": "Классическая безнакипная конструкция с двухшатровой топочной камерой. Работа без водоподготовки, мощность 0,1–0,8 МВт.",
-    "brand": {
-      "@type": "Brand",
-      "name": "ИЗКО"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "ООО ИЗКО",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "streetAddress": "Воткинское шоссе, 284/4"
-      }
-    }
   }
   </script>
 </head>

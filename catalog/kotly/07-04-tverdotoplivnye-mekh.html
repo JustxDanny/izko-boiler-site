@@ -20,54 +20,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Главная",
-        "item": "https://test.izko18.ru/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Каталог",
-        "item": "https://test.izko18.ru/catalog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Котлы",
-        "item": "https://test.izko18.ru/catalog/kotly/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
+        "@type": "Product",
+        "@id": "https://test.izko18.ru/catalog/kotly/07-04-tverdotoplivnye-mekh.html#product",
         "name": "Твёрдотопливные мех. загрузка",
-        "item": "https://test.izko18.ru/catalog/kotly/07-04-tverdotoplivnye-mekh.html"
+        "description": "Серия котлов с шнековой или поршневой механической подачей топлива. Мощность 0,3–3,0 МВт, бункер 3–12 м³. Один оператор на 3–4 котла.",
+        "sku": "07-04",
+        "brand": {"@type": "Brand", "name": "ИЗКО"},
+        "manufacturer": {"@id": "https://test.izko18.ru/#org"},
+        "category": "Котлы",
+        "additionalProperty": [
+          {"@type": "PropertyValue", "name": "Мощность", "value": "0,3–3,0 МВт"},
+          {"@type": "PropertyValue", "name": "Топливо", "value": "Твёрдое"}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://test.izko18.ru/catalog/"},
+          {"@type": "ListItem", "position": 3, "name": "Котлы", "item": "https://test.izko18.ru/catalog/kotly/"},
+          {"@type": "ListItem", "position": 4, "name": "Твёрдотопливные мех. загрузка"}
+        ]
       }
     ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Котёл твёрдотопливный с механической загрузкой",
-    "description": "Серия котлов с шнековой или поршневой механической подачей топлива. Мощность 0,3–3,0 МВт, бункер 3–12 м³.",
-    "brand": {
-      "@type": "Brand",
-      "name": "ИЗКО"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "ООО ИЗКО",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "streetAddress": "Воткинское шоссе, 284/4"
-      }
-    }
   }
   </script>
 </head>

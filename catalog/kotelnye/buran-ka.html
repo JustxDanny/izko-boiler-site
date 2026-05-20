@@ -20,54 +20,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Главная",
-        "item": "https://test.izko18.ru/"
+        "@type": "Product",
+        "@id": "https://test.izko18.ru/catalog/kotelnye/buran-ka.html#product",
+        "name": "Котельная «Буран КА»",
+        "description": "Серия с механизированной подачей топлива. Шнековый механизм, бункер 3–12 м³. Загрузка раз в смену, далее автоматика. Мощность 0,3–7,56 МВт.",
+        "sku": "03-КА",
+        "brand": {"@type": "Brand", "name": "Богатырь"},
+        "manufacturer": {"@id": "https://test.izko18.ru/#org"},
+        "category": "Котельные",
+        "additionalProperty": [
+          {"@type": "PropertyValue", "name": "Мощность", "value": "0,3–7,56 МВт"},
+          {"@type": "PropertyValue", "name": "Топливо", "value": "Твёрдое"}
+        ]
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Каталог",
-        "item": "https://test.izko18.ru/catalog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Котельные",
-        "item": "https://test.izko18.ru/catalog/kotelnye/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Буран КА",
-        "item": "https://test.izko18.ru/catalog/kotelnye/buran-ka.html"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://test.izko18.ru/catalog/"},
+          {"@type": "ListItem", "position": 3, "name": "Котельные", "item": "https://test.izko18.ru/catalog/kotelnye/"},
+          {"@type": "ListItem", "position": 4, "name": "Буран КА"}
+        ]
       }
     ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Котельная «Буран КА»",
-    "description": "Серия с автоматизированной подачей топлива. Шнековая или поршневая загрузка. Мощность 0,3–7,56 МВт.",
-    "brand": {
-      "@type": "Brand",
-      "name": "ИЗКО"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "ООО ИЗКО",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "streetAddress": "Воткинское шоссе, 284/4"
-      }
-    }
   }
   </script>
 </head>

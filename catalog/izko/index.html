@@ -16,29 +16,39 @@
   <meta property="og:description" content="6 направлений производства ИЗКО. Ижевск, с 2013 года.">
   <meta property="og:url" content="https://test.izko18.ru/catalog/izko/">
 
-  <!-- JSON-LD Breadcrumb -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Главная",
-        "item": "https://test.izko18.ru/"
+        "@type": "CollectionPage",
+        "@id": "https://test.izko18.ru/catalog/izko/#page",
+        "name": "Каталог ИЗКО — Промышленное оборудование",
+        "description": "6 направлений производства ИЗКО — водоснабжение, водоотведение, благоустройство, металлоконструкции, энергосбережение и дополнительное оборудование.",
+        "url": "https://test.izko18.ru/catalog/izko/",
+        "publisher": {"@id": "https://test.izko18.ru/#org"},
+        "hasPart": [
+          {
+            "@type": "ItemList",
+            "name": "Направления ИЗКО",
+            "itemListElement": [
+              {"@type": "ListItem", "position": 1, "url": "https://test.izko18.ru/catalog/izko/vodosnabzhenie/", "name": "Водоснабжение"},
+              {"@type": "ListItem", "position": 2, "url": "https://test.izko18.ru/catalog/izko/vodootvedenie/", "name": "Водоотведение"},
+              {"@type": "ListItem", "position": 3, "url": "https://test.izko18.ru/catalog/izko/metallokonstrukcii/", "name": "Металлоконструкции"},
+              {"@type": "ListItem", "position": 4, "url": "https://test.izko18.ru/catalog/izko/blagoustrojstvo/", "name": "Благоустройство"},
+              {"@type": "ListItem", "position": 5, "url": "https://test.izko18.ru/catalog/izko/energosberezhenie/", "name": "Энергосбережение"},
+              {"@type": "ListItem", "position": 6, "url": "https://test.izko18.ru/catalog/izko/dop-oborudovanie/", "name": "Доп. оборудование"}
+            ]
+          }
+        ]
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Каталог",
-        "item": "https://test.izko18.ru/catalog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "ИЗКО",
-        "item": "https://test.izko18.ru/catalog/izko/"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://test.izko18.ru/catalog/"},
+          {"@type": "ListItem", "position": 3, "name": "ИЗКО"}
+        ]
       }
     ]
   }
