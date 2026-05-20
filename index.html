@@ -11,6 +11,12 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="yandex" content="index, follow" />
+
+  <!-- YANDEX-VERIFICATION-PLACEHOLDER
+       Cutover step 5 (see IZKO-CUTOVER-RUNBOOK.md): replace this comment
+       with the verification tag from https://webmaster.yandex.com/
+       Form: <meta name="yandex-verification" content="abcdef0123456789" /> -->
+
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#13161D" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -3008,6 +3014,28 @@
       .sec-cta-closing { padding: 4rem 1.25rem; }
     }
   </style>
+
+  <!-- YANDEX-METRIKA-PLACEHOLDER
+       Cutover step 6 (see IZKO-CUTOVER-RUNBOOK.md): create a counter at
+       https://metrika.yandex.ru/, get the 8-digit ID, then UNCOMMENT the
+       block below and replace XXXXXXXX with the counter ID. Also: add
+       https://mc.yandex.ru and https://mc.yandex.com to script-src AND
+       connect-src in the nginx CSP header before deploy, otherwise the
+       browser will block the loader. Webvisor / scroll-map / form analytics
+       are enabled by default in this snippet — disable in Metrika UI if
+       privacy-sensitive content appears on any page.
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(XXXXXXXX, "init", {
+        clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true
+    });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  -->
 </head>
 <body>
 
