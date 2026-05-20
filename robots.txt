@@ -7,7 +7,12 @@ Allow: /
 Disallow: /*.bak$
 Disallow: /*.backup_*
 Disallow: /*.archived$
-Crawl-delay: 2
+Disallow: /lead.php
+Disallow: /[redacted-admin-slug].php
+
+# Yandex-specific: dedup tracked URLs (utm/click IDs) so they don't fragment ranking
+# Crawl-delay removed — Yandex (2018) and Google (2019) both ignore it
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&fbclid&gclid&yclid&from /
 
 # Block aggressive AI scrapers that don't honour licensing
 # (allow Googlebot, Bingbot, YandexBot, AppleBot for normal search)
