@@ -3185,6 +3185,10 @@
         position: relative;   /* NOT static — overlay/ctrls are
                                  absolute and must anchor to the box */
         transform: none; top: auto;
+        /* CRITICAL: reset right/left or the desktop `right: calc(4rem+3cm)`
+           leaks in as a relative-position offset and shoves the box ~187px
+           off-centre to the left on phones */
+        right: auto; left: auto;
         margin: 1.5rem auto 0;
         width: 90vw; max-width: 560px;
         height: auto; aspect-ratio: 848 / 624;
