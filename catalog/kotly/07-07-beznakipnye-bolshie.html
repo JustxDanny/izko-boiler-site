@@ -20,54 +20,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Главная",
-        "item": "https://test.izko18.ru/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Каталог",
-        "item": "https://test.izko18.ru/catalog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Котлы",
-        "item": "https://test.izko18.ru/catalog/kotly/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
+        "@type": "Product",
+        "@id": "https://test.izko18.ru/catalog/kotly/07-07-beznakipnye-bolshie.html#product",
         "name": "Безнакипные 4,65–7,56 МВт",
-        "item": "https://test.izko18.ru/catalog/kotly/07-07-beznakipnye-bolshie.html"
+        "description": "Флагман линейки. Безнакипные водогрейные котлы большой мощности под газ и мазут. Масса 12–28 тонн. Гарантия 36 месяцев, ресурс 25+ лет.",
+        "sku": "07-07",
+        "brand": {"@type": "Brand", "name": "ИЗКО"},
+        "manufacturer": {"@id": "https://test.izko18.ru/#org"},
+        "category": "Котлы",
+        "additionalProperty": [
+          {"@type": "PropertyValue", "name": "Мощность", "value": "4,65–7,56 МВт"},
+          {"@type": "PropertyValue", "name": "Топливо", "value": "Газ / Мазут"}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://test.izko18.ru/catalog/"},
+          {"@type": "ListItem", "position": 3, "name": "Котлы", "item": "https://test.izko18.ru/catalog/kotly/"},
+          {"@type": "ListItem", "position": 4, "name": "Безнакипные 4,65–7,56 МВт"}
+        ]
       }
     ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Безнакипные котлы 4,65–7,56 МВт",
-    "description": "Флагман линейки. Безнакипные водогрейные котлы большой мощности под газ и мазут. Гарантия 36 месяцев, ресурс 25+ лет.",
-    "brand": {
-      "@type": "Brand",
-      "name": "ИЗКО"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "ООО ИЗКО",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "streetAddress": "Воткинское шоссе, 284/4"
-      }
-    }
   }
   </script>
 </head>

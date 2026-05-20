@@ -20,54 +20,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Главная",
-        "item": "https://test.izko18.ru/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Каталог",
-        "item": "https://test.izko18.ru/catalog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Котлы",
-        "item": "https://test.izko18.ru/catalog/kotly/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
+        "@type": "Product",
+        "@id": "https://test.izko18.ru/catalog/kotly/07-03-kollektornye.html#product",
         "name": "Котлы коллекторные",
-        "item": "https://test.izko18.ru/catalog/kotly/07-03-kollektornye.html"
+        "description": "Трубчатые коллекторные котлы водогрейного типа с экранированной топочной камерой. КПД до 82% на угле, рабочее давление до 1,0 МПа.",
+        "sku": "07-03",
+        "brand": {"@type": "Brand", "name": "ИЗКО"},
+        "manufacturer": {"@id": "https://test.izko18.ru/#org"},
+        "category": "Котлы",
+        "additionalProperty": [
+          {"@type": "PropertyValue", "name": "Мощность", "value": "0,2–1,2 МВт"},
+          {"@type": "PropertyValue", "name": "Топливо", "value": "Твёрдое"}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://test.izko18.ru/catalog/"},
+          {"@type": "ListItem", "position": 3, "name": "Котлы", "item": "https://test.izko18.ru/catalog/kotly/"},
+          {"@type": "ListItem", "position": 4, "name": "Котлы коллекторные"}
+        ]
       }
     ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Котёл коллекторный",
-    "description": "Трубчатые коллекторные котлы водогрейного типа с экранированной топочной камерой. Мощность 0,2–1,2 МВт, КПД до 82%.",
-    "brand": {
-      "@type": "Brand",
-      "name": "ИЗКО"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "ООО ИЗКО",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "streetAddress": "Воткинское шоссе, 284/4"
-      }
-    }
   }
   </script>
 </head>

@@ -20,10 +20,32 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type":"ListItem","position":1,"name":"Главная","item":"https://test.izko18.ru/"},
-      {"@type":"ListItem","position":2,"name":"Каталог","item":"https://test.izko18.ru/catalog/"}
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://test.izko18.ru/catalog/#page",
+        "name": "Каталог оборудования — ИЗКО",
+        "description": "Каталог промышленного оборудования ИЗКО: котельное оборудование Богатырь и комплексные решения ИЗКО. Производство Ижевск.",
+        "url": "https://test.izko18.ru/catalog/",
+        "publisher": {"@id": "https://test.izko18.ru/#org"},
+        "hasPart": [
+          {
+            "@type": "ItemList",
+            "name": "Разделы каталога ИЗКО",
+            "itemListElement": [
+              {"@type": "ListItem", "position": 1, "url": "https://test.izko18.ru/catalog/izko/", "name": "ИЗКО — комплексные решения"},
+              {"@type": "ListItem", "position": 2, "url": "https://test.izko18.ru/catalog/bogatyr/", "name": "Богатырь — котельное оборудование"}
+            ]
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог"}
+        ]
+      }
     ]
   }
   </script>

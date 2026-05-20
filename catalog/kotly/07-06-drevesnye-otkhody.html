@@ -20,54 +20,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Главная",
-        "item": "https://test.izko18.ru/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Каталог",
-        "item": "https://test.izko18.ru/catalog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Котлы",
-        "item": "https://test.izko18.ru/catalog/kotly/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
+        "@type": "Product",
+        "@id": "https://test.izko18.ru/catalog/kotly/07-06-drevesnye-otkhody.html#product",
         "name": "На древесных отходах (опил)",
-        "item": "https://test.izko18.ru/catalog/kotly/07-06-drevesnye-otkhody.html"
+        "description": "Котлы для утилизации опила, щепы, коры, стружки влажностью до 55%. Подвижная колосниковая решётка. Себестоимость тепла в 3–5 раз ниже газа.",
+        "sku": "07-06",
+        "brand": {"@type": "Brand", "name": "ИЗКО"},
+        "manufacturer": {"@id": "https://test.izko18.ru/#org"},
+        "category": "Котлы",
+        "additionalProperty": [
+          {"@type": "PropertyValue", "name": "Мощность", "value": "0,5–3,0 МВт"},
+          {"@type": "PropertyValue", "name": "Топливо", "value": "Опил / Щепа"}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://test.izko18.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://test.izko18.ru/catalog/"},
+          {"@type": "ListItem", "position": 3, "name": "Котлы", "item": "https://test.izko18.ru/catalog/kotly/"},
+          {"@type": "ListItem", "position": 4, "name": "На древесных отходах (опил)"}
+        ]
       }
     ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Котлы на древесных отходах (опил)",
-    "description": "Котлы для утилизации опила, щепы, коры, стружки влажностью до 55%. Наклонная или подвижная колосниковая решётка.",
-    "brand": {
-      "@type": "Brand",
-      "name": "ИЗКО"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "ООО ИЗКО",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "streetAddress": "Воткинское шоссе, 284/4"
-      }
-    }
   }
   </script>
 </head>
