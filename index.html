@@ -3780,12 +3780,11 @@
   /* ── Form submit ─────────────────────────────────────── */
   function doSubmit(e) {
     e.preventDefault();
-    // Real delivery to info@izko18.ru via FormSubmit (no backend / no
-    // account needed on this static host). Server-side POST → e-mail.
-    // Falls back to the visitor's mail client only if the POST fails.
-    // NOTE: the very first submission triggers a one-time activation
-    // e-mail to info@izko18.ru — that link must be clicked once before
-    // submissions actually deliver.
+    // Posts to /lead.php on this VPS — own backend, own SQLite, own Postfix.
+    // Every submission is persisted to /var/lib/izko/leads.sqlite3 (admin
+    // panel reads from there) regardless of whether mail() to info@izko18.ru
+    // succeeds. If the request itself fails (network, server down), falls
+    // back to opening the visitor's mail client so the lead isn't lost.
     var val = function(id){ var el=document.getElementById(id); return el?el.value.trim():''; };
     var name = val('fldName'), phone = val('fldPhone'), email = val('fldEmail'),
         cat = val('fldCat'), msg = val('fldMsg');
@@ -3797,14 +3796,9 @@
     set('Отправляем…'); btn.disabled = true;
 
     var payload = {
-      "ФИО": name || '—',
-      "Телефон": phone || '—',
-      "Email": email || '—',
-      "Интересующая продукция": cat || '—',
-      "Сообщение": msg || '—',
-      "_subject": subject,
-      "_template": "table",
-      "_captcha": "false"
+      name: name, phone: phone, email: email,
+      category: cat, message: msg,
+      source_page: location.href
     };
 
     function mailtoFallback(){
@@ -3816,19 +3810,19 @@
     }
 
     var ctl = ('AbortController' in window) ? new AbortController() : null;
-    var killer = setTimeout(function(){ if(ctl) ctl.abort(); }, 6000);
-    fetch('https://formsubmit.co/ajax/info@izko18.ru', {
+    var killer = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
+    fetch('/lead.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload),
       signal: ctl ? ctl.signal : undefined
     })
-    .then(function(r){ clearTimeout(killer); return r.json(); })
+    .then(function(r){ clearTimeout(killer); return r.json().catch(function(){ return null; }); })
     .then(function(d){
-      if (d && (d.success === true || d.success === 'true')) {
+      if (d && d.success === true) {
         set('✓ Заявка отправлена!', '#3D8B5E');
         e.target.reset();
-      } else { throw new Error('formsubmit not ok'); }
+      } else { throw new Error(d && d.error ? d.error : 'server error'); }
     })
     .catch(function(){
       set('Открываем почту…', '#3D8B5E');
