@@ -3364,12 +3364,24 @@
         box.style.top = box.style.height = box.style.width = '';   // CSS handles mobile
         return;
       }
+      var AR = 848/624;                     // native video aspect (w / h)
       var hr = hero.getBoundingClientRect();
       var cr = content.getBoundingClientRect();
       var h  = Math.round(cr.height);
-      box.style.top    = Math.round(cr.top - hr.top) + 'px';
+      var w  = Math.round(h * AR);
+      /* clamp to the empty column to the RIGHT of the hero text so the
+         frame can never slide left over ИЗКО / Г. Ижевск. cssRight is
+         resolved from computed style (it varies with the wide-screen
+         media queries) → box's right edge in viewport x. */
+      var cssRight = parseFloat(getComputedStyle(box).right) || 0;
+      var boxRightX = hr.right - cssRight;
+      var avail = Math.round(boxRightX - cr.right - 40);   // 40px gutter off the text
+      if (w > avail) { w = Math.max(avail, 160); h = Math.round(w / AR); }
+      var top = Math.round(cr.top - hr.top);
+      if (h < cr.height) top += Math.round((cr.height - h) / 2);   // center a shrunken frame
+      box.style.top    = top + 'px';
       box.style.height = h + 'px';
-      box.style.width  = Math.round(h * (848/624)) + 'px';
+      box.style.width  = w + 'px';
     }
     window.addEventListener('resize', sizeToHero);
     window.addEventListener('load', sizeToHero);

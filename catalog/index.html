@@ -486,6 +486,47 @@
     <a href="tel:+78007078114">📞 Позвонить</a>
   </div>
 
+  <!-- Контактное окно: CTA работают на любом устройстве (tel/mailto ненадёжны на десктопе) -->
+  <div class="cmodal" id="contactModal" hidden>
+    <div class="cmodal__backdrop" data-close></div>
+    <div class="cmodal__panel" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+      <button class="cmodal__x" type="button" data-close aria-label="Закрыть">&times;</button>
+      <h3 id="cmTitle">Свяжитесь с нами</h3>
+      <p class="cmodal__lede">Перезвоним, подберём оборудование и рассчитаем стоимость — бесплатно.</p>
+      <div class="cmodal__row">
+        <span class="cmodal__lbl">Телефон</span>
+        <a class="cmodal__val" href="tel:+78007078114">+7 (800) 707-81-14</a>
+        <button class="cmodal__copy" type="button" data-copy="+78007078114">Копировать</button>
+      </div>
+      <div class="cmodal__row">
+        <span class="cmodal__lbl">E-mail</span>
+        <a class="cmodal__val" href="mailto:info@izko18.ru">info@izko18.ru</a>
+        <button class="cmodal__copy" type="button" data-copy="info@izko18.ru">Копировать</button>
+      </div>
+      <p class="cmodal__addr">г. Ижевск, Воткинское шоссе, 284/4 · Пн–Пт 8:00–17:00</p>
+    </div>
+  </div>
+
+  <!-- Лайтбокс товара: клик по карточке → фото крупно + детали -->
+  <div class="pv" id="prodView" hidden>
+    <div class="pv__backdrop" data-close></div>
+    <div class="pv__panel" role="dialog" aria-modal="true" aria-label="Карточка товара">
+      <button class="pv__x" type="button" data-close aria-label="Закрыть">&times;</button>
+      <div class="pv__media" id="pvMedia"></div>
+      <div class="pv__info">
+        <span class="pv__brand" id="pvBrand"></span>
+        <h3 class="pv__name" id="pvName"></h3>
+        <p class="pv__sub" id="pvSub"></p>
+        <div class="pv__meta" id="pvMeta"></div>
+        <p class="pv__desc" id="pvDesc"></p>
+        <div class="pv__cta">
+          <button class="pv__call" id="pvCall" type="button">Запросить цену</button>
+          <a class="pv__page" id="pvPage" href="#">Открыть страницу →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
   (function () {
     var grid = document.getElementById('shopGrid');
@@ -518,6 +559,123 @@
       state.f = b.dataset.f; apply();
     });
     apply();
+  })();
+  </script>
+  <script src="js/products.js"></script>
+  <script>
+  /* Клик по карточке → лайтбокс (фото крупно + детали).
+     CTA (звонок / email) → контактное окно, т.к. tel:/mailto молчат
+     на десктопе без почтового клиента. */
+  (function () {
+    var byName = {};
+    (window.IZKO_PRODUCTS || []).forEach(function (p) { byName[p.name] = p; });
+
+    var cm = document.getElementById('contactModal');
+    var pv = document.getElementById('prodView');
+    var pvMedia = document.getElementById('pvMedia');
+    var pvBrand = document.getElementById('pvBrand');
+    var pvName  = document.getElementById('pvName');
+    var pvSub   = document.getElementById('pvSub');
+    var pvMeta  = document.getElementById('pvMeta');
+    var pvDesc  = document.getElementById('pvDesc');
+    var pvPage  = document.getElementById('pvPage');
+    var grid    = document.getElementById('shopGrid');
+
+    function lock()   { document.body.classList.add('modal-open'); }
+    function unlock() { if (cm.hidden && pv.hidden) document.body.classList.remove('modal-open'); }
+    function openContact() { cm.hidden = false; lock(); }
+    function closeContact() { cm.hidden = true; unlock(); }
+    function closeView()    { pv.hidden = true; unlock(); }
+
+    function txt(el) { return el ? el.textContent.trim() : ''; }
+
+    function openView(card) {
+      var name = txt(card.querySelector('.p-name'));
+      var prod = byName[name] || {};
+      pvBrand.textContent = txt(card.querySelector('.p-brand'));
+      pvName.textContent  = name;
+      pvSub.textContent   = txt(card.querySelector('.p-sub'));
+      var metaEl = card.querySelector('.p-meta');
+      pvMeta.innerHTML = metaEl ? metaEl.innerHTML : '';
+      pvDesc.textContent = prod.desc || '';
+
+      var img = card.querySelector('.p-media img');
+      if (img) {
+        var m = document.createElement('img');
+        m.src = img.getAttribute('src');
+        m.alt = img.getAttribute('alt') || name;
+        pvMedia.innerHTML = '';
+        pvMedia.appendChild(m);
+      } else {
+        var tile = card.querySelector('.p-tile');
+        var code = tile ? txt(tile.querySelector('.tile-code')) : '';
+        var tsub = tile ? txt(tile.querySelector('.tile-sub')) : '';
+        pvMedia.innerHTML = '<div class="pv__ph"><span class="pv__ph-code"></span>' +
+          '<span class="pv__ph-sub"></span><span class="pv__ph-note">Фото добавляется</span></div>';
+        pvMedia.querySelector('.pv__ph-code').textContent = code;
+        pvMedia.querySelector('.pv__ph-sub').textContent = tsub;
+      }
+
+      var link = card.querySelector('.p-name-link') || card.querySelector('a.p-more');
+      var href = prod.href || (link ? link.getAttribute('href') : null);
+      if (href) { pvPage.href = href; pvPage.hidden = false; }
+      else { pvPage.hidden = true; }
+
+      pv.hidden = false; lock();
+    }
+
+    /* карточка целиком кликабельна; кнопка «Запросить цену» → контакт */
+    grid.addEventListener('click', function (e) {
+      if (e.target.closest('.p-call')) { e.preventDefault(); openContact(); return; }
+      var card = e.target.closest('.p-card'); if (!card) return;
+      e.preventDefault();
+      openView(card);
+    });
+
+    /* CTA-полоса + «Запросить цену» в лайтбоксе → контакт */
+    [].forEach.call(document.querySelectorAll('.cta-band__actions a, #pvCall'), function (el) {
+      el.addEventListener('click', function (e) { e.preventDefault(); openContact(); });
+    });
+
+    /* закрытие */
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-close]')) return;
+      if (e.target.closest('#contactModal')) closeContact();
+      else if (e.target.closest('#prodView')) closeView();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!cm.hidden) closeContact();
+      else if (!pv.hidden) closeView();
+    });
+
+    /* копирование телефона / email */
+    cm.addEventListener('click', function (e) {
+      var b = e.target.closest('.cmodal__copy'); if (!b) return;
+      var val = b.getAttribute('data-copy');
+      function done() {
+        var t = b.textContent; b.textContent = 'Скопировано ✓'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea'); ta.value = val;
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+
+    /* заметная кнопка «Подробнее» на каждой карточке (в т.ч. без ссылки) */
+    [].forEach.call(grid.querySelectorAll('.p-card'), function (card) {
+      var cta = card.querySelector('.p-cta');
+      if (cta && !cta.querySelector('.p-more')) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'p-more'; b.textContent = 'Подробнее →';
+        cta.appendChild(b);
+      }
+    });
   })();
   </script>
   <script src="js/catalog.js" defer></script>
