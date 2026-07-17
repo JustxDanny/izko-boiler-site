@@ -657,13 +657,19 @@
         var t = b.textContent; b.textContent = 'Скопировано ✓'; b.classList.add('done');
         setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1600);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(done, function () {});
-      } else {
-        var ta = document.createElement('textarea'); ta.value = val;
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = val; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (err) {}
+        var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
         document.body.removeChild(ta);
+        return ok;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done, function () { if (fallback()) done(); });
+      } else if (fallback()) {
+        done();
       }
     });
 
