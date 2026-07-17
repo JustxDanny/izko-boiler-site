@@ -8,7 +8,6 @@ Disallow: /*.bak$
 Disallow: /*.backup_*
 Disallow: /*.archived$
 Disallow: /lead.php
-Disallow: /[redacted-admin-slug].php
 
 # Yandex-specific: dedup tracked URLs (utm/click IDs) so they don't fragment ranking
 # Crawl-delay removed — Yandex (2018) and Google (2019) both ignore it

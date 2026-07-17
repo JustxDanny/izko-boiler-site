@@ -13,3 +13,13 @@ temp_screenshots/
 video/*.mov
 *.bak-*
 catalog
+
+# safety net: secrets & data must never be committed
+.env
+.env.*
+*.sqlite3
+.htpasswd*
+*.key
+*.pem
+*.credentials
+.claude/reviews/

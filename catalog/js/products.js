@@ -1,0 +1,108 @@
+/* ЕДИНЫЙ источник данных каталога — 20 продуктов двух линеек.
+   Дублирует и заменяет собой: hardcoded-карточки, data/*.json (осиротевшие),
+   inline ALL_PRODUCTS в sravnit. Подключается новым /catalog/ и демо-страницами. */
+window.IZKO_PRODUCTS = [
+  /* ── Богатырь · Котельные «Буран» ─────────────────────────── */
+  { id: 'buran-k', brand: 'Богатырь', group: 'kotelnye', code: '03.К', name: 'Буран К',
+    sub: 'Базовая серия на твёрдом топливе', power: '0,1–1,0 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
+    desc: 'Модульная котельная с ручной подачей: школы, ФАПы, фермы. 100% заводская готовность.',
+    img: '/img/projects/boiler-solid-fuel.jpg', href: '/catalog/kotelnye/buran-k.html' },
+  { id: 'buran-ka', brand: 'Богатырь', group: 'kotelnye', code: '03.КА', name: 'Буран КА',
+    sub: 'Механизированная подача топлива', power: '0,3–7,56 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
+    desc: 'Шнековая подача из бункера 3–12 м³, модуляция 30–100%. Загрузка раз в смену.',
+    img: '/img/family-bogatyr.jpg', href: '/catalog/kotelnye/buran-ka.html' },
+  { id: 'buran-g', brand: 'Богатырь', group: 'kotelnye', code: '03.Г', name: 'Буран Г',
+    sub: 'Газ и жидкое топливо, полный автомат', power: '0,5–4,0 МВт', fuel: 'Газ / Мазут', fuelKey: 'gaz',
+    desc: 'Двухтопливное исполнение газ↔дизель, каскад 2–4 котлов, КПД до 93%.',
+    img: '/img/projects/boiler-gas-roof.jpg', href: '/catalog/kotelnye/buran-g.html' },
+
+  /* ── Богатырь · Промышленные котлы ────────────────────────── */
+  { id: '07-01', brand: 'Богатырь', group: 'kotly', code: '07.01', name: 'Безнакипные 2-х шатровые',
+    sub: 'Классика без накипи', power: '0,1–0,8 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
+    desc: 'Работа без водоподготовки, двухшатровая топка, ресурс 20+ лет.',
+    img: null, href: '/catalog/kotly/07-01-beznakipnye-2sh.html' },
+  { id: '07-02', brand: 'Богатырь', group: 'kotly', code: '07.02', name: 'Дымогарные на раме',
+    sub: 'Лёгкие, без фундамента', power: '0,1–0,6 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
+    desc: 'Лёгкая обмуровка (−30% массы), монтаж без фундамента, чистка за 15 минут.',
+    img: null, href: '/catalog/kotly/07-02-dymogarnye-rama.html' },
+  { id: '07-03', brand: 'Богатырь', group: 'kotly', code: '07.03', name: 'Котлы коллекторные',
+    sub: 'Высокий КПД на угле', power: '0,2–1,2 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
+    desc: 'Экранированная топка, КПД до 82% на угле, давление до 1,0 МПа.',
+    img: null, href: '/catalog/kotly/07-03-kollektornye.html' },
+  { id: '07-04', brand: 'Богатырь', group: 'kotly', code: '07.04', name: 'Твёрдотопливные, мех. загрузка',
+    sub: 'Один оператор — несколько котлов', power: '0,3–3,0 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
+    desc: 'Шнековая подача, бункер 3–12 м³, один оператор ведёт 3–4 котла.',
+    img: null, href: '/catalog/kotly/07-04-tverdotoplivnye-mekh.html' },
+  { id: '07-05', brand: 'Богатырь', group: 'kotly', code: '07.05', name: 'Дымогарные 0,5–2,2 МВт',
+    sub: 'Газ и жидкое топливо, КПД 92%', power: '0,5–2,2 МВт', fuel: 'Газ / Мазут', fuelKey: 'gaz',
+    desc: 'Трёхходовая схема, горелки ELCO/Weishaupt или отечественные.',
+    img: null, href: '/catalog/kotly/07-05-dymogarnye-gaz.html' },
+  { id: '07-06', brand: 'Богатырь', group: 'kotly', code: '07.06', name: 'На древесных отходах',
+    sub: 'Опил и щепа влажностью до 55%', power: '0,5–3,0 МВт', fuel: 'Опил / Щепа', fuelKey: 'opil',
+    desc: 'Подвижная колосниковая решётка, себестоимость тепла в 3–5 раз ниже газа.',
+    img: null, href: '/catalog/kotly/07-06-drevesnye-otkhody.html' },
+  { id: '07-07', brand: 'Богатырь', group: 'kotly', code: '07.07', name: 'Безнакипные 4,65–7,56 МВт',
+    sub: 'Флагман для крупной промышленности', power: '4,65–7,56 МВт', fuel: 'Газ / Мазут', fuelKey: 'gaz',
+    desc: 'Безнакипная конструкция, масса 12–28 т, гарантия 36 месяцев.',
+    img: null, href: '/catalog/kotly/07-07-beznakipnye-bolshie.html' },
+
+  /* ── ИЗКО · Водоснабжение ─────────────────────────────────── */
+  { id: 'kolonka', brand: 'ИЗКО', group: 'voda', code: 'ВС.01', name: 'Поворотная водоразборная колонка',
+    sub: 'Сталь, эксплуатация до −40°C', power: null, fuel: null, fuelKey: null,
+    desc: 'Для площадок без централизованного водопровода. Полностью стальная.',
+    img: '/img/products/vodosnabzhenie/povorotnaya-kolonka.jpg', href: null },
+  { id: 'vodochistka', brand: 'ИЗКО', group: 'voda', code: 'ВС.02', name: 'Блочно-модульные установки водоочистки',
+    sub: 'Питьевая вода для посёлков', power: null, fuel: null, fuelKey: null,
+    desc: 'Готовый блок водоочистки для сёл, посёлков и промплощадок.',
+    img: '/img/products/vodosnabzhenie/blochno-modulnye-v2.jpg', href: null },
+
+  /* ── ИЗКО · Водоотведение ─────────────────────────────────── */
+  { id: 'los', brand: 'ИЗКО', group: 'stoki', code: 'ВО.01', name: 'Локальные очистные сооружения',
+    sub: 'ЛОС полной заводской готовности', power: null, fuel: null, fuelKey: null,
+    desc: 'Очистка хозяйственно-бытовых стоков для объектов без центральной канализации.',
+    img: '/img/products/vodootvedenie/localnye-ochistnye-sooruzheniya.jpg', href: null },
+  { id: 'kolca', brand: 'ИЗКО', group: 'stoki', code: 'ВО.02', name: 'Кольца коллекторные ЖБИ',
+    sub: 'ГОСТ 8020-90', power: null, fuel: null, fuelKey: null,
+    desc: 'Железобетонные кольца для колодцев и коллекторов по ГОСТ.',
+    img: '/img/products/vodootvedenie/kollektornye-kolca.jpg', href: null },
+
+  /* ── ИЗКО · Металлоконструкции ────────────────────────────── */
+  { id: 'metall', brand: 'ИЗКО', group: 'metall', code: 'МК.01', name: 'Металлоконструкции под заказ',
+    sub: 'НАКС · лазер Bystronic · ±0,1 мм', power: null, fuel: null, fuelKey: null,
+    desc: 'Фермы, колонны, балки, лестницы по чертежам заказчика. Сварка Lincoln Electric.',
+    img: '/img/products/metallokonstrukcii/metallokonstrukcii.jpg', href: null },
+
+  /* ── ИЗКО · Благоустройство ───────────────────────────────── */
+  { id: 'uzp', brand: 'ИЗКО', group: 'blago', code: 'БЛ.01', name: 'УЗП',
+    sub: 'Устройства защиты пешеходов', power: null, fuel: null, fuelKey: null,
+    desc: 'Элементы городской инфраструктуры для безопасности пешеходных зон.',
+    img: '/img/products/blagoustrojstvo/uzp.jpg', href: null },
+  { id: 'rezinokord', brand: 'ИЗКО', group: 'blago', code: 'БЛ.02', name: 'Резинокордовый настил',
+    sub: 'Переезды и переходы', power: null, fuel: null, fuelKey: null,
+    desc: 'Настилы для ж/д переездов и технологических переходов.',
+    img: '/img/products/blagoustrojstvo/rezinokordovoe-pokrytie.jpg', href: null },
+  { id: 'kroshka', brand: 'ИЗКО', group: 'blago', code: 'БЛ.03', name: 'Покрытие из резиновой крошки',
+    sub: 'Площадки и дорожки', power: null, fuel: null, fuelKey: null,
+    desc: 'Травмобезопасные покрытия детских и спортивных площадок.',
+    img: '/img/products/blagoustrojstvo/pokrytie-rezinovaya-kroshka.jpg', href: null },
+  { id: 'tko', brand: 'ИЗКО', group: 'blago', code: 'БЛ.04', name: 'Закрытые контейнерные площадки',
+    sub: 'ЖБИ, 24 объекта по Удмуртии', power: null, fuel: null, fuelKey: null,
+    desc: 'Закрытые площадки сбора ТКО из железобетона, металлокаркас.',
+    img: '/img/projects/urban-tko.jpg', href: null },
+
+  /* ── ИЗКО · Энергосбережение ──────────────────────────────── */
+  { id: 'vru', brand: 'ИЗКО', group: 'energo', code: 'ЭН.01', name: 'ВРУ под заказ',
+    sub: 'Вводные распределительные устройства', power: null, fuel: null, fuelKey: null,
+    desc: 'ВРУ с учётом технических требований конкретного объекта.',
+    img: '/img/products/energosberezhenie/vru.jpg', href: null },
+];
+
+window.IZKO_GROUPS = {
+  kotelnye: { label: 'Котельные «Буран»', brand: 'Богатырь' },
+  kotly:    { label: 'Промышленные котлы', brand: 'Богатырь' },
+  voda:     { label: 'Водоснабжение', brand: 'ИЗКО' },
+  stoki:    { label: 'Водоотведение', brand: 'ИЗКО' },
+  metall:   { label: 'Металлоконструкции', brand: 'ИЗКО' },
+  blago:    { label: 'Благоустройство', brand: 'ИЗКО' },
+  energo:   { label: 'Энергосбережение', brand: 'ИЗКО' },
+};

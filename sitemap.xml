@@ -21,14 +21,6 @@
     </image:image>
   </url>
 
-  <!-- Legacy product category pages (top-level /products/) -->
-  <url><loc>https://test.izko18.ru/products/energosberezhenie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
-  <url><loc>https://test.izko18.ru/products/blagoustrojstvo.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
-  <url><loc>https://test.izko18.ru/products/vodosnabzhenie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
-  <url><loc>https://test.izko18.ru/products/vodootvedenie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
-  <url><loc>https://test.izko18.ru/products/metallokonstrukcii.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
-  <url><loc>https://test.izko18.ru/products/dop-oborudovanie.html</loc><lastmod>2026-05-05</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
-
   <!-- Catalog landing -->
   <url><loc>https://test.izko18.ru/catalog/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
 
