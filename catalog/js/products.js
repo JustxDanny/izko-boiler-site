@@ -47,14 +47,14 @@ window.IZKO_PRODUCTS = [
     img: null, href: '/catalog/kotly/07-07-beznakipnye-bolshie.html' },
 
   /* ── ИЗКО · Водоснабжение ─────────────────────────────────── */
-  { id: 'kolonka', brand: 'ИЗКО', group: 'voda', code: 'ВС.01', name: 'Поворотная водоразборная колонка',
-    sub: 'Сталь, эксплуатация до −40°C', power: null, fuel: null, fuelKey: null,
-    desc: 'Для площадок без централизованного водопровода. Полностью стальная.',
-    img: '/img/products/vodosnabzhenie/povorotnaya-kolonka.jpg', href: null },
   { id: 'vodochistka', brand: 'ИЗКО', group: 'voda', code: 'ВС.02', name: 'Блочно-модульные установки водоочистки',
     sub: 'Питьевая вода для посёлков', power: null, fuel: null, fuelKey: null,
     desc: 'Готовый блок водоочистки для сёл, посёлков и промплощадок.',
     img: '/img/products/vodosnabzhenie/blochno-modulnye-v2.jpg', href: null },
+  { id: 'kolonka', brand: 'ИЗКО', group: 'voda', code: 'ВС.01', name: 'Поворотная водоразборная колонка',
+    sub: 'Сталь, эксплуатация до −40°C', power: null, fuel: null, fuelKey: null,
+    desc: 'Для площадок без централизованного водопровода. Полностью стальная.',
+    img: '/img/products/vodosnabzhenie/kolonka-vodorazbornaya.jpg', href: null },
 
   /* ── ИЗКО · Водоотведение ─────────────────────────────────── */
   { id: 'los', brand: 'ИЗКО', group: 'stoki', code: 'ВО.01', name: 'Локальные очистные сооружения',
