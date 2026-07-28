@@ -1427,3 +1427,40 @@ body.modal-open { overflow: hidden; }
   white-space: nowrap; background: transparent; transition: all .2s;
 }
 .p-more:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold-lt); }
+
+/* ══ MOBILE FLUID PASS (2026-07-23) ═══════════════════════════
+   The sticky filter bar wrapped its 8 category chips onto 8 rows,
+   so on a 393×852 phone it occupied ~450px — filters + the fixed
+   call-strip left barely 200px of visible grid. Turn each chip row
+   into a single-line horizontal scroller.
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .shop-filters { padding: .55rem 0; margin-top: .8rem; }
+
+  .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* let the chips run to the container edge, then fade out */
+    padding-bottom: .15rem;
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent 100%);
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip-row + .chip-row { margin-top: .4rem; }
+
+  .chip { flex: 0 0 auto; white-space: nowrap; padding: .5rem .95rem; }
+  .chip-row .row-lbl { flex: 0 0 auto; white-space: nowrap; }
+
+  /* per-chip counts already carry this number; the trailing
+     "Показано: 20 из 20" only cost a line inside the scroller */
+  .shop-count { display: none; }
+
+  /* touch targets under the 44px minimum */
+  .site-nav .nav-toggle,
+  .nav-toggle { width: 42px; height: 42px; }
+  .theme-toggle { min-height: 38px; }
+  .breadcrumb a { display: inline-block; padding: .5rem 0; }
+}

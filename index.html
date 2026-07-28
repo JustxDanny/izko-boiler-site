@@ -1149,14 +1149,19 @@
       position: relative; z-index: 2;
     }
     .contact-info .chapter { align-items: flex-start; text-align: left; }
-    .contact-info .chapter-rule-line:first-child { flex: 0 0 60px; }
+    /* symmetric rule → "Связаться с нами" tag sits on the column centre axis,
+       so the badge (also centred, below) lines up directly under it */
+    .contact-info .chapter-rule-line:first-child { flex: 1; }
     .contact-info > p { color: var(--muted); line-height: 1.85; margin-bottom: 2.25rem; }
     /* Alexei's badge replaces the text heading; 50% radius crops the JPG's
        black corners so the disc sits directly on the section bg */
     .contact-badge {
       width: min(300px, 72%); height: auto;
       border-radius: 50%;
-      margin: 0.75rem 0 0.5rem 0.75cm;
+      display: block;
+      /* centred on the column so it lines up under the "Связаться с нами"
+         heading (was shifted 0.75cm right, ~114px left of the heading centre) */
+      margin: 0.75rem auto 0.5rem;
       box-shadow: 0 0 70px var(--gold-glow), 0 20px 48px rgba(0, 0, 0, 0.45);
     }
 
@@ -1265,7 +1270,7 @@
          #families / #video (which are centered). Was left-aligned for the
          desktop 2-col layout; !important overrides the about-right inline
          styles on this breakpoint. */
-      .contact-badge { margin-left: 0; } /* desktop-only x-shift; stay centered here */
+      .contact-badge { margin-left: auto; margin-right: auto; } /* stay centred single-column */
       .about-text .chapter, .about-right .chapter, .contact-info .chapter {
         align-items: center !important; text-align: center !important;
       }
@@ -3036,6 +3041,91 @@
     @media (max-width: 480px) {
       .sec-cta-closing { padding: 4rem 1.25rem; }
     }
+
+    /* ═══ MOBILE FLUID PASS (2026-07-23) ═══════════════════════
+       Last block in the sheet on purpose — these override the
+       per-component mobile rules above.
+       ═════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* Stats — the 130px label cap plus .stat{overflow:hidden}
+         clipped long RU words ("ПРОИЗВОДСТВЕННЫЙ" lost its tail). */
+      .stat { padding: 1.75rem 0.85rem; }
+      .stat-label {
+        max-width: 100%;
+        letter-spacing: 0.06em;
+        overflow-wrap: anywhere;
+      }
+
+      /* Projects slider — the two flanking arrows plus 2rem of gaps
+         ate ~27% of a 393px viewport, squeezing the card to ~245px
+         and breaking the headline one-word-per-line. Float the arrows
+         over the photo so the card spans the full column. */
+      .proj-slider-outer { gap: 0; position: relative; }
+      .proj-nav-btn {
+        position: absolute; top: 110px;
+        transform: translateY(-50%);
+        width: 44px; height: 44px;
+        z-index: 5;
+        background: rgba(11, 13, 18, 0.72);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      .proj-prev { left: 0.5rem; }
+      .proj-next { right: 0.5rem; }
+      .proj-slide-body h3 {
+        font-size: 1.2rem; line-height: 1.25; letter-spacing: 0.02em;
+      }
+      .proj-expand-btn { min-height: 44px; padding: 0.55rem 0; opacity: 0.85; }
+
+      /* Touch targets below the 44px minimum */
+      .family-link {
+        min-height: 44px; align-items: center; padding-bottom: 0.45rem;
+        /* "ПЕРЕЙТИ В КАТАЛОГ БОГАТЫРЯ" wrapped and stranded its arrow */
+        font-size: 0.76rem; letter-spacing: 0.08em;
+      }
+      .nav-hamburger { width: 42px; height: 42px; }
+      .theme-toggle { min-height: 38px; }
+      .cta { min-height: 44px; }
+
+      /* Hero ticker label rendered at 11.8px — under the 12px floor */
+      .hero-tick-frame .tf-lbl { font-size: max(12px, 0.64rem); }
+    }
+
+    /* Contact — mobile had a centred header + badge above left-aligned
+       copy and info rows; that split is what read as "spread out".
+       Centre the whole left column. Breakpoint matches the 1060px where
+       .contact-inner collapses to one column — the split existed at every
+       single-column width, not just phones. */
+    @media (max-width: 1060px) {
+      .contact-info { text-align: center; }
+      .contact-info > p {
+        text-align: center;
+        max-width: 34ch;
+        margin-left: auto; margin-right: auto;
+        margin-bottom: 2rem;
+      }
+      .cinfo { align-items: center; gap: 1.35rem; }
+      .ci {
+        flex-direction: column; align-items: center;
+        text-align: center; gap: 0.5rem;
+        max-width: 30ch; margin: 0 auto;
+      }
+      .ci-lbl { letter-spacing: 0.14em; }
+      .ci-val { font-size: 0.95rem; }
+      /* phone / email links were 22px tall */
+      .ci-val a {
+        display: inline-block; min-height: 44px;
+        padding: 0.6rem 0.5rem; line-height: 1.4;
+      }
+      /* the centred info block ran straight into the left-aligned form —
+         give the switch a visible seam instead of an abrupt jump */
+      .contact-inner { gap: 2.75rem; }
+      .contact-inner .form {
+        border-top: 1px solid var(--border);
+        padding-top: 2.25rem;
+      }
+    }
   </style>
 
   <!-- YANDEX-METRIKA-PLACEHOLDER
@@ -3654,7 +3744,7 @@
       <div class="chapter reveal-l">
 
         <div class="chapter-rule" style="width:100%">
-          <div class="chapter-rule-line" style="flex:0 0 60px"></div>
+          <div class="chapter-rule-line" style="flex:1"></div>
           <div class="chapter-tag">
             <span class="diamond"></span>
             <span class="label">Связаться с нами</span>
