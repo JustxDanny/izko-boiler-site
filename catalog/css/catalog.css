@@ -1464,3 +1464,442 @@ body.modal-open { overflow: hidden; }
   .theme-toggle { min-height: 38px; }
   .breadcrumb a { display: inline-block; padding: .5rem 0; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   ХАБ ИЗКО — «заводской лукбук» (редизайн 2026-07)
+   Бенто-сетка фото-плиток для /catalog/izko/. Аддитивно, скоуп:
+     .cat-hub--photo · .trust-strip--rail · .cta-band--split
+   ДОБАВЛЯТЬ В КОНЕЦ catalog.css — часть переопределений побеждает
+   базу порядком каскада при равной специфичности.
+   Плитки сохраняют .cat-hub__card: reveal/stagger из catalog.js
+   работают без правок JS (stagger-delay из базы выше по
+   специфичности и переживает нашу transition-шортку).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Секция и шапка индекса ── */
+.cat-hub.cat-hub--photo { padding-block: 44px 56px; }
+
+.hub-head {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.hub-head__eyebrow {
+  font-family: var(--font-display);
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--text);
+}
+.hub-head__rule { flex: 1 1 40px; height: 1px; background: var(--border-g); align-self: center; }
+.hub-head__data {
+  font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+
+/* ── Сетка (mobile-first) ── */
+.cat-hub--photo .cat-hub__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* ── Плитка: сброс базовой карточки хаба ── */
+.cat-hub--photo .cat-hub__card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  min-height: 250px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  /* только opacity/transform: reveal жив, border-color меняется
+     мгновенно (nth-child stagger-delay не тормозит hover) */
+  transition: opacity .6s ease, transform .6s ease;
+}
+.cat-hub--photo .hub-t--lead { min-height: 300px; }
+.cat-hub--photo .cat-hub__card:hover {
+  transform: none;              /* плитка не прыгает — работает зум кадра */
+  background: var(--bg2);
+  border-color: var(--border-g);
+}
+.cat-hub--photo .cat-hub__card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ── Кадр + светотень ── */
+.hub-media { position: absolute; inset: 0; }
+.hub-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.92) contrast(1.04);
+  transition: transform .7s cubic-bezier(.22, .61, .36, 1);
+}
+/* тональный унификатор: белые рендеры и живые фото — один ряд.
+   Скримы намеренно тёмные в ОБЕИХ темах — текст на фото всегда светлый */
+.hub-media::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(15, 18, 26, .16);
+  transition: background .35s ease;
+}
+.hub-media::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9,11,16,.5) 0%, rgba(9,11,16,.08) 26%, rgba(9,11,16,0) 42%),
+    linear-gradient(180deg, rgba(9,11,16,0) 38%, rgba(9,11,16,.52) 66%, rgba(9,11,16,.9) 100%);
+}
+.cat-hub--photo .cat-hub__card:hover .hub-media img { transform: scale(1.05); }
+.cat-hub--photo .cat-hub__card:hover .hub-media::before { background: rgba(15, 18, 26, .3); }
+
+/* кадрирование под конкретные снимки */
+.hub-media--vs img { object-position: 50% 45%; }  /* блочно-модульная станция */
+.hub-media--vo img { object-position: 50% 55%; }  /* очистные сооружения      */
+.hub-media--mk img { object-position: 50% 32%; }  /* каркас: балки + небо     */
+.hub-media--bl img { object-position: 50% 60%; }  /* УЗП в нижней трети кадра */
+/* ВРУ: у кадра белые поля — базовый зум выталкивает их за обрез */
+.hub-media--en img { object-position: 50% 42%; transform: scale(1.12); }
+.cat-hub--photo .cat-hub__card:hover .hub-media--en img { transform: scale(1.17); }
+
+/* ── Номер 01–06 — эхо золотого подчёрка логотипа ── */
+.hub-num {
+  position: absolute; top: 14px; left: 16px; z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 3vw + 1.5rem, 4.1rem);
+  line-height: .95;
+  letter-spacing: .01em;
+  color: #F5F7FF;
+  text-shadow: 0 2px 22px rgba(8, 10, 15, .55);
+}
+.hub-num::after {
+  content: ''; display: block;
+  width: .6em; height: 3px;
+  margin-top: 8px;
+  background: var(--gold);
+}
+
+/* ── Чип количества (рисунок как у .p-brand на витрине) ── */
+.hub-chip {
+  position: absolute; top: 20px; right: 16px; z-index: 2;
+  font-family: var(--font-body);
+  font-size: .66rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold-lt);
+  background: rgba(11, 13, 18, .68);
+  border: 1px solid rgba(201, 164, 53, .4);
+  border-radius: 30px;
+  padding: .3rem .7rem;
+  white-space: nowrap;
+}
+
+/* ── Текст поверх кадра ── */
+.hub-body {
+  position: relative; z-index: 2;
+  margin-top: auto;
+  padding: 0 16px 18px;
+}
+.cat-hub--photo .cat-hub__card h2 {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(1.25rem, .9vw + 1rem, 1.6rem);
+  letter-spacing: .04em;
+  margin: 0 0 8px;
+  padding-bottom: 7px;
+  color: #F5F7FF;
+}
+/* золотой подчёрк — та же кривая, что у ссылок в шапке сайта */
+.cat-hub--photo .cat-hub__card h2::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .42s cubic-bezier(.16, 1, .3, 1);
+}
+.cat-hub--photo .cat-hub__card:hover h2::after { transform: scaleX(1); }
+.cat-hub--photo .cat-hub__card p {
+  flex: none;
+  margin: 0 0 12px;
+  font-size: .84rem;
+  line-height: 1.55;
+  color: rgba(222, 229, 245, .82);
+  max-width: 54ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: opacity .25s ease;
+}
+.hub-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold-lt);
+  transition: gap var(--trans);
+}
+.hub-cta::after { content: '→'; }
+.cat-hub--photo .cat-hub__card:hover .hub-cta { gap: 14px; }
+
+/* ── Hover: «Состав раздела» — панель с реальными названиями изделий.
+   Только hover/клавиатура (прогрессивное улучшение): на тачах описание
+   и так перечисляет изделия, информация не заперта за ховером. ── */
+.hub-swap { position: relative; }
+.hub-list {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 12px 14px 10px;
+  background: rgba(11, 13, 18, .84);
+  border: 1px solid rgba(201, 164, 53, .28);
+  border-radius: var(--r);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
+}
+.hub-list li {
+  display: flex; gap: 10px; align-items: baseline;
+  padding: 5px 0;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: .76rem; line-height: 1.4;
+  color: #E9ECF5;
+}
+.hub-list li i {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: .64rem; letter-spacing: .1em;
+  color: var(--gold-lt);
+  flex-shrink: 0;
+}
+.hub-list li.hub-list__hd {
+  border-top: 0;
+  padding: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: .6rem; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold-lt);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cat-hub--photo a.cat-hub__card:hover .hub-swap p { opacity: 0; }
+  .cat-hub--photo a.cat-hub__card:hover .hub-list {
+    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+  }
+}
+.cat-hub--photo .cat-hub__card:focus-visible .hub-swap p { opacity: 0; }
+.cat-hub--photo .cat-hub__card:focus-visible .hub-list {
+  opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+}
+
+/* ── 06 · Доп. оборудование — плашка «по запросу» (фото нет).
+   Пунктир + инженерная штриховка кодируют «состав определяется
+   проектом». div, не ссылка: внутри три CTA. ── */
+.cat-hub--photo .cat-hub__card.hub-band {
+  grid-column: 1 / -1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 0;
+  padding: 22px 20px;
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 13px);
+  border: 1px dashed var(--border-g);
+}
+.cat-hub--photo .cat-hub__card.hub-band:hover {
+  background-color: var(--card);
+  border-color: var(--border-g);
+}
+.hub-band__num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 1.6vw + 1.5rem, 2.9rem);
+  line-height: .95;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.hub-band__num::after {
+  content: ''; display: block;
+  width: .6em; height: 3px;
+  margin-top: 7px;
+  background: var(--gold);
+}
+.hub-band__txt { min-width: 0; }
+.hub-band__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cat-hub--photo .cat-hub__card.hub-band h2 {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--text);
+  margin: 0;
+  padding-bottom: 0;
+}
+.cat-hub--photo .cat-hub__card.hub-band h2::after { display: none; }
+.hub-chip--inline {
+  position: static;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border-color: var(--border-g);
+}
+.cat-hub--photo .cat-hub__card.hub-band p {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  color: var(--muted-lt);
+  font-size: .86rem;
+  max-width: 60ch;
+  margin: 6px 0 0;
+}
+.hub-band__actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.hub-band__more {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px;                     /* touch target */
+  font-family: var(--font-display);
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gold);
+  transition: gap var(--trans), color var(--trans);
+}
+.hub-band__more::after { content: '→'; }
+.hub-band__more:hover { gap: 14px; color: var(--gold-lt); }
+.hub-band__more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ── Планшет: 2 колонки, лид во всю ширину ── */
+@media (min-width: 640px) {
+  .cat-hub--photo .cat-hub__grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .cat-hub--photo .cat-hub__card { min-height: 280px; }
+  .cat-hub--photo .hub-t--lead { grid-column: 1 / -1; min-height: 350px; }
+  .hub-body { padding: 0 20px 20px; }
+  .hub-num { top: 18px; left: 20px; }
+  .hub-chip { top: 24px; right: 20px; }
+}
+
+/* ── Десктоп: бенто 4+2 / 2+2+2 / полоса ── */
+@media (min-width: 1024px) {
+  .cat-hub.cat-hub--photo { padding-block: 64px 72px; }
+  .hub-head { margin-bottom: 28px; }
+  .cat-hub--photo .cat-hub__grid { grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .cat-hub--photo .cat-hub__card { grid-column: span 2; min-height: 330px; }
+  .cat-hub--photo .hub-t--lead { grid-column: span 4; min-height: 440px; }
+  .cat-hub--photo .hub-t--lead p { font-size: .92rem; }
+  .cat-hub--photo .cat-hub__card.hub-band {
+    grid-column: 1 / -1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    padding: 28px 34px;
+  }
+  .hub-band__actions { margin-left: auto; flex-shrink: 0; }
+  .hub-body { padding: 0 26px 24px; }
+}
+
+/* ── Полоса доверия: левые золотые корешки, счётчик включён ── */
+.trust-strip--rail .trust-strip__grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 20px;
+  text-align: left;
+}
+.trust-strip--rail .trust-stat {
+  border-left: 2px solid var(--gold-dp);
+  padding-left: 14px;
+}
+.trust-strip--rail .trust-stat__num {
+  font-size: clamp(1.8rem, 1.4vw + 1.3rem, 2.3rem);
+  margin-bottom: 4px;
+}
+.trust-strip--rail .trust-stat__label {
+  color: var(--muted-lt);
+  font-size: .8rem;
+}
+/* телефон-стат: свой класс значения — на .trust-stat__num счётчик
+   из catalog.js превратил бы «8-800» в «8800-» */
+a.trust-stat--tel { display: block; text-decoration: none; }
+.trust-stat__tel {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 1.4vw + 1.3rem, 2.3rem);
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 6px;
+  transition: color .25s ease;
+}
+.trust-stat--tel:hover .trust-stat__tel { color: var(--gold-lt); }
+.trust-stat--tel:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (min-width: 900px) {
+  .trust-strip--rail .trust-strip__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── CTA-полоса: сплит, телефон набран как логотип ── */
+.cta-band--split { text-align: left; }
+.cta-band--split .cta-band__inner { display: grid; gap: 30px; }
+.cta-band--split h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  margin-bottom: 10px;
+}
+.cta-band--split .cta-band__txt p {
+  margin: 0;
+  margin-inline: 0;
+  max-width: 46ch;
+}
+.cta-band__phone {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2vw + 1rem, 2.5rem);
+  letter-spacing: .04em;
+  line-height: 1.1;
+  color: var(--text);
+  border-bottom: 3px solid var(--gold);   /* эхо подчёрка логотипа */
+  padding-bottom: 4px;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+.cta-band__phone:hover { color: var(--gold-lt); }
+.cta-band__phone:focus-visible {
+  color: var(--gold-lt);
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.cta-band__note {
+  display: block;
+  font-size: .78rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.cta-band--split .cta-band__actions {
+  justify-content: flex-start;
+  margin-top: 22px;
+}
+@media (min-width: 900px) {
+  .cta-band--split .cta-band__inner {
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 48px;
+  }
+  .cta-band__contact { justify-self: end; }
+}
+
+/* ── Светлая тема ──
+   Фото-плитки намеренно одинаковы в обеих темах (светлый текст на
+   тёмном скриме — как .p-brand на витрине). Ниже — только золото
+   на светлом фоне: контраст добирает --gold-dp. */
+[data-theme="light"] .hub-chip--inline { color: var(--gold-dp); }
+[data-theme="light"] .hub-band__more { color: var(--gold-dp); }
+[data-theme="light"] .hub-band__more:hover { color: var(--gold); }
+[data-theme="light"] .trust-strip--rail .trust-stat__num,
+[data-theme="light"] .trust-stat__tel { color: var(--gold-dp); }
+[data-theme="light"] .trust-stat--tel:hover .trust-stat__tel { color: var(--gold); }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .hub-media img,
+  .hub-media::before,
+  .cat-hub--photo .cat-hub__card h2::after,
+  .cat-hub--photo .cat-hub__card p,
+  .hub-list,
+  .hub-cta,
+  .hub-band__more,
+  .cta-band__phone,
+  .trust-stat__tel { transition: none; }
+  .cat-hub--photo .cat-hub__card:hover .hub-media img { transform: none; }
+  /* ВРУ: базовый зум прячет белые поля кадра — держим его всегда */
+  .hub-media--en img,
+  .cat-hub--photo .cat-hub__card:hover .hub-media--en img { transform: scale(1.12); }
+}
