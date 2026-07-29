@@ -1162,39 +1162,7 @@ input, select { font: inherit; }
 }
 
 /* ── Доверие / Статистика ──────────────────────────────────── */
-.trust-strip {
-  padding-block: 48px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg2);
-}
-.trust-strip__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  text-align: center;
-}
-.trust-stat__num {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--gold);
-  display: block;
-  line-height: 1;
-  margin-bottom: 6px;
-}
-.trust-stat__label {
-  font-size: 0.82rem;
-  color: rgba(201, 164, 53, 0.72);
-  line-height: 1.4;
-}
 
-@media (max-width: 768px) {
-  .trust-strip__grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
-}
-@media (max-width: 480px) {
-  .trust-strip__grid { grid-template-columns: 1fr; }
-}
 
 /* ── CTA-полоса ────────────────────────────────────────────── */
 .cta-band {
@@ -1231,12 +1199,49 @@ input, select { font: inherit; }
    умолчанию (спец-случай в HTML), поэтому JS не нужен. */
 .cta-band { position: relative; padding-block: 64px 76px; border-top: 1px solid var(--border); }
 .cta-band > .container { position: relative; }
+/* Логотип + явная кнопка «наверх». Сетка 2×2: сверху шестерёнка и
+   ИЗКО, снизу стрелка ровно под шестерёнкой и подпись под словом.
+   Подпись видна всегда, а не по наведению: на телефоне наведения нет,
+   а понять назначение нужно с первого взгляда. */
 .cta-band__home {
   position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  display: inline-flex; align-items: center; gap: .5rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "ico mark" "up lbl";
+  align-items: center; justify-content: start;
+  gap: .4rem .55rem;
   text-decoration: none; opacity: .85;
   transition: opacity .3s ease;
 }
+.cta-band__home img       { grid-area: ico; }
+.cta-band__home .logo-mark { grid-area: mark; }
+.cta-band__up  { grid-area: up; justify-self: center; }
+.cta-band__up-lbl { grid-area: lbl; }
+
+.cta-band__up {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px;
+  border: 1px solid var(--border-g); border-radius: 50%;
+  color: var(--gold); background: transparent;
+  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.cta-band__up svg { width: 15px; height: 15px; display: block; }
+.cta-band__up-lbl {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+  transition: color .25s ease;
+}
+/* реакция на всю ссылку целиком — и на наведение, и на клавиатуру */
+.cta-band__home:hover .cta-band__up,
+.cta-band__home:focus-visible .cta-band__up {
+  background: var(--gold-dim); border-color: var(--gold);
+  transform: translateY(-3px);
+}
+.cta-band__home:hover .cta-band__up-lbl,
+.cta-band__home:focus-visible .cta-band__up-lbl { color: var(--gold); }
+[data-theme="light"] .cta-band__up { color: var(--gold-dp); }
+[data-theme="light"] .cta-band__home:hover .cta-band__up-lbl { color: var(--gold-dp); }
 .cta-band__home:hover { opacity: 1; }
 .cta-band__home img { display: block; width: 44px; height: auto; transition: transform .35s ease; }
 .cta-band__home:hover img { transform: rotate(18deg); }
@@ -1254,34 +1259,22 @@ input, select { font: inherit; }
 @media (max-width: 1024px) {
   .cta-band__home {
     position: static; transform: none;
-    display: flex; justify-content: center;
+    justify-content: center;      /* сетка та же, просто по центру полосы */
     margin-bottom: 26px;
   }
-  .cta-band--split .cta-band__home { justify-content: flex-start; }
+  .cta-band--split .cta-band__home { justify-content: start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cta-band__home, .cta-band__home img { transition: none; }
+  .cta-band__home, .cta-band__home img,
+  .cta-band__up, .cta-band__up-lbl { transition: none; }
   .cta-band__home:hover img { transform: none; }
+  .cta-band__home:hover .cta-band__up,
+  .cta-band__home:focus-visible .cta-band__up { transform: none; }
 }
 
 /* Правовая полоса — один в один с подвалом главной (её Daniel
    утвердил как есть), чтобы низ страницы совпадал на всём сайте.
    Логотипа здесь нет: он стоит выше, в CTA-полосе, и ведёт наверх. */
-.site-legal {
-  background: var(--bg2);
-  border-top: 1px solid var(--border);
-  padding-block: 22px;
-}
-.site-legal__inner {
-  display: flex; justify-content: space-between;
-  gap: 10px 40px; flex-wrap: wrap;
-}
-.site-legal p { font-size: .85rem; color: var(--muted); line-height: 1.8; margin: 0; }
-.site-legal p:last-child { text-align: right; }
-@media (max-width: 700px) {
-  .site-legal__inner { justify-content: center; }
-  .site-legal p, .site-legal p:last-child { text-align: center; }
-}
 
 /* ── Подвал (используется только демо-страницами /catalog/demo-*) ── */
 .site-footer {
@@ -1405,7 +1398,6 @@ input, select { font: inherit; }
   background: radial-gradient(ellipse at center, var(--bg2) 0%, var(--bg) 70%);
 }
 [data-theme="light"] .related-section,
-[data-theme="light"] .trust-strip,
 [data-theme="light"] .site-footer {
   background: var(--bg2);
 }
@@ -1488,10 +1480,6 @@ input, select { font: inherit; }
 .cat-hub__grid .cat-hub__card.reveal:nth-child(5) { transition-delay: 320ms; }
 .cat-hub__grid .cat-hub__card.reveal:nth-child(6) { transition-delay: 400ms; }
 
-.trust-strip__grid .trust-stat.reveal:nth-child(1) { transition-delay: 0ms; }
-.trust-strip__grid .trust-stat.reveal:nth-child(2) { transition-delay: 100ms; }
-.trust-strip__grid .trust-stat.reveal:nth-child(3) { transition-delay: 200ms; }
-.trust-strip__grid .trust-stat.reveal:nth-child(4) { transition-delay: 300ms; }
 
 /* Disable reveals on reduced-motion */
 @media (prefers-reduced-motion: reduce) {
@@ -1694,42 +1682,6 @@ body.modal-open { overflow: hidden; }
 
 /* ── Десктоп: бенто 4+2 / 2+2+2 / полоса ── */
 
-/* ── Полоса доверия: левые золотые корешки, счётчик включён ── */
-.trust-strip--rail .trust-strip__grid {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 26px 20px;
-  text-align: left;
-}
-.trust-strip--rail .trust-stat {
-  border-left: 2px solid var(--gold-dp);
-  padding-left: 14px;
-}
-.trust-strip--rail .trust-stat__num {
-  font-size: clamp(1.8rem, 1.4vw + 1.3rem, 2.3rem);
-  margin-bottom: 4px;
-}
-.trust-strip--rail .trust-stat__label {
-  color: var(--muted-lt);
-  font-size: .8rem;
-}
-/* телефон-стат: свой класс значения — на .trust-stat__num счётчик
-   из catalog.js превратил бы «8-800» в «8800-» */
-a.trust-stat--tel { display: block; text-decoration: none; }
-.trust-stat__tel {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.8rem, 1.4vw + 1.3rem, 2.3rem);
-  line-height: 1;
-  color: var(--gold);
-  margin-bottom: 6px;
-  transition: color .25s ease;
-}
-.trust-stat--tel:hover .trust-stat__tel { color: var(--gold-lt); }
-.trust-stat--tel:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-@media (min-width: 900px) {
-  .trust-strip--rail .trust-strip__grid { grid-template-columns: repeat(4, 1fr); }
-}
 
 /* ── CTA-полоса: сплит, телефон набран как логотип ── */
 .cta-band--split { text-align: left; }
@@ -1785,10 +1737,6 @@ a.trust-stat--tel { display: block; text-decoration: none; }
    Фото-плитки намеренно одинаковы в обеих темах (светлый текст на
    тёмном скриме — как .p-brand на витрине). Ниже — только золото
    на светлом фоне: контраст добирает --gold-dp. */
-[data-theme="light"] .trust-strip--rail .trust-stat__num,
-[data-theme="light"] .trust-stat__tel { color: var(--gold-dp); }
-[data-theme="light"] .trust-stat--tel:hover .trust-stat__tel { color: var(--gold); }
-
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   .hub-media img,
@@ -1799,7 +1747,6 @@ a.trust-stat--tel { display: block; text-decoration: none; }
   .hub-cta,
   .hub-band__more,
   .cta-band__phone,
-  .trust-stat__tel { transition: none; }
   /* ВРУ: базовый зум прячет белые поля кадра — держим его всегда */
   .hub-media--en img,
 }

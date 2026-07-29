@@ -324,43 +324,8 @@
   });
 })();
 
-/* ── Number counter for trust stats ── */
-(function() {
-  var stats = document.querySelectorAll('.trust-stat__num');
-  if (!stats.length) return;
-
-  function countUp(el) {
-    var raw = el.textContent.trim();
-    var suffix = raw.replace(/[\d,.]/g, '');  /* +, лет, etc */
-    var num = parseFloat(raw.replace(/[^\d.]/g, ''));
-    if (isNaN(num) || num < 2 || num > 99999) return; /* skip "ИЖ", phone strings, and other non-stat text */
-    var duration = 1200;
-    var start = performance.now();
-    function frame(now) {
-      var progress = Math.min((now - start) / duration, 1);
-      var ease = 1 - Math.pow(1 - progress, 3); /* ease-out cubic */
-      var current = Math.round(num * ease);
-      el.textContent = current + suffix;
-      if (progress < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  if (!('IntersectionObserver' in window)) {
-    stats.forEach(countUp); return;
-  }
-
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        countUp(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  stats.forEach(function(el) { observer.observe(el); });
-})();
+/* Счётчик полосы доверия удалён вместе с самой полосой (29.07.2026):
+   анимированные цифры остались только на главной, у неё свой блок. */
 
 /* ── Контекстная заявка ───────────────────────────────────────
    Каждая ссылка «Написать / Обратный звонок / Написать на email»
