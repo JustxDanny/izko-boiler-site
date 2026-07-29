@@ -33,11 +33,55 @@
         }
 
         applyFilters();
+        syncUrl(true);
       });
     });
 
     const cards = [].slice.call(document.querySelectorAll('.prod-card'));
     const grid  = document.querySelector('.prod-grid');
+
+    /* Состояние фильтра в адресе — «Назад» отменяет выбор, ссылкой на
+       отфильтрованную выдачу можно поделиться. Ключ параметра совпадает
+       с data-filter-type, поэтому новые фасеты подхватятся сами. */
+    function known(type, value) {
+      return !!document.querySelector('.chip[data-filter-type="' + type + '"][data-filter-value="' + CSS.escape(value) + '"]');
+    }
+    (function readUrl() {
+      const qs = new URLSearchParams(location.search);
+      pills.forEach(function (p) {
+        const t = p.dataset.filterType;
+        const v = qs.get(t);
+        if (v && v !== 'all' && known(t, v)) active[t] = v;
+      });
+      pills.forEach(function (p) {
+        const t = p.dataset.filterType;
+        p.classList.toggle('on', (active[t] || 'all') === p.dataset.filterValue);
+      });
+    }());
+
+    function syncUrl(push) {
+      if (!history.replaceState) return;
+      const qs = new URLSearchParams(location.search);
+      const types = new Set([].map.call(pills, function (p) { return p.dataset.filterType; }));
+      types.forEach(function (t) { if (active[t]) qs.set(t, active[t]); else qs.delete(t); });
+      const url = location.pathname + (qs.toString() ? '?' + qs : '') + location.hash;
+      if (url === location.pathname + location.search + location.hash) return;
+      history[push ? 'pushState' : 'replaceState'](Object.assign({}, active), '', url);
+    }
+
+    window.addEventListener('popstate', function () {
+      Object.keys(active).forEach(function (k) { delete active[k]; });
+      const qs = new URLSearchParams(location.search);
+      pills.forEach(function (p) {
+        const t = p.dataset.filterType, v = qs.get(t);
+        if (v && v !== 'all' && known(t, v)) active[t] = v;
+      });
+      pills.forEach(function (p) {
+        const t = p.dataset.filterType;
+        p.classList.toggle('on', (active[t] || 'all') === p.dataset.filterValue);
+      });
+      applyFilters();
+    });
 
     function matches(card, state) {
       return Object.keys(state).every(function (type) {
@@ -92,6 +136,7 @@
       Object.keys(active).forEach(function (k) { delete active[k]; });
       pills.forEach(function (p) { p.classList.toggle('on', p.dataset.filterValue === 'all'); });
       applyFilters();
+      syncUrl(true);
     }
 
     var reset = document.querySelector('.shop-reset');

@@ -556,6 +556,33 @@
       ? FAMILIES[famKey] : null;
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* Состояние фильтра живёт в адресе: «Назад» отменяет выбор, ссылку
+       на отфильтрованную выдачу можно отправить коллеге. Раньше выбор
+       существовал только в памяти вкладки и терялся при перезагрузке. */
+    var qs0 = new URLSearchParams(location.search);
+    function validGroup(g) { return g && groupChips.querySelector('.chip[data-g="' + g + '"]'); }
+    function validFuel(f)  { return f && fuelRow.querySelector('.chip[data-f="' + f + '"]'); }
+    if (validGroup(qs0.get('g'))) state.g = qs0.get('g');
+    if (validFuel(qs0.get('f')))  state.f = qs0.get('f');
+
+    function syncUrl(push) {
+      if (!history.replaceState) return;
+      var qs = new URLSearchParams(location.search);
+      if (state.g === 'all') qs.delete('g'); else qs.set('g', state.g);
+      if (state.f === 'all') qs.delete('f'); else qs.set('f', state.f);
+      var url = location.pathname + (qs.toString() ? '?' + qs : '') + location.hash;
+      if (url === location.pathname + location.search + location.hash) return;
+      history[push ? 'pushState' : 'replaceState']({ g: state.g, f: state.f }, '', url);
+    }
+
+    window.addEventListener('popstate', function (e) {
+      var st = e.state || {};
+      var qs = new URLSearchParams(location.search);
+      state.g = validGroup(st.g || qs.get('g')) ? (st.g || qs.get('g')) : 'all';
+      state.f = validFuel(st.f || qs.get('f'))  ? (st.f || qs.get('f'))  : 'all';
+      apply(false);
+    });
+
     function inFamily(c) { return !fam || fam.groups.indexOf(c.dataset.g) !== -1; }
 
     function fits(c, g, f) {
@@ -627,7 +654,7 @@
         '<a href="tel:+78007078114">+7 (800) 707-81-14</a>' +
         '<button type="button">Сбросить фильтры</button>';
       box.querySelector('button').addEventListener('click', function () {
-        state.g = 'all'; state.f = 'all'; apply(true);
+        state.g = 'all'; state.f = 'all'; apply(true); syncUrl(true);
       });
       grid.appendChild(box);
     }
@@ -639,11 +666,11 @@
 
     groupChips.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
-      state.g = b.dataset.g; state.f = 'all'; apply(true);
+      state.g = b.dataset.g; state.f = 'all'; apply(true); syncUrl(true);
     });
     fuelRow.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
-      state.f = b.dataset.f; apply(true);
+      state.f = b.dataset.f; apply(true); syncUrl(true);
     });
 
     if (fam) {
@@ -803,6 +830,6 @@
     });
   })();
   </script>
-  <script src="js/catalog.js?v=c02e6fd2" defer></script>
+  <script src="js/catalog.js?v=5df563ce" defer></script>
 </body>
 </html>
