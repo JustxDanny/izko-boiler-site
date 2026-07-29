@@ -250,7 +250,7 @@
       --ember:      #D97B3C;
       --steel:      #6080A8;
       --text:       #ECF0FF;
-      --muted:      #6A7A9A;
+      --muted:      #7C90B2;   /* было #6A7A9A — 3,71:1 на карточке */
       --muted-lt:   #9AAAC8;
       --border:     rgba(255, 255, 255, 0.07);
       --border-g:   rgba(201, 164, 53, 0.22);
@@ -351,7 +351,7 @@
       padding-bottom: 0.2rem;
       margin-right: -0.12em;
     }
-    .logo-mark em { font-style: normal; color: var(--gold); }
+    .logo-mark em { font-style: normal; color: var(--gold-ink); }
 
     .nav-links {
       display: flex; gap: 2.4rem; list-style: none;
@@ -383,7 +383,7 @@
     .nav-links a .nav-num {
       font-family: var(--font-display);
       font-size: 0.56rem;
-      color: var(--gold); opacity: 0.6;
+      color: var(--gold-ink); opacity: 0.6;
       margin-right: 0.45rem;
       letter-spacing: 0.14em;
       vertical-align: top;
@@ -396,7 +396,7 @@
       color: var(--text); letter-spacing: 0.03em;
       white-space: nowrap;
     }
-    .nav-ph:hover { color: var(--gold); }
+    .nav-ph:hover { color: var(--gold-ink); }
 
     .cta {
       display: inline-flex; align-items: center; gap: 0.5rem;
@@ -493,7 +493,7 @@
     }
     .hero-mark-text em {
       font-style: normal;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
 
     /* Locale strip — small, replaces eyebrow */
@@ -504,7 +504,7 @@
       font-size: 0.82rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       opacity: 0; animation: up 0.7s ease 0.4s forwards;
     }
     .hero-locale .line {
@@ -525,7 +525,7 @@
       max-width: 580px;
       opacity: 0; animation: up 0.8s ease 0.55s forwards;
     }
-    .hero-wordmark .gilt { color: var(--gold); font-weight: 600; }
+    .hero-wordmark .gilt { color: var(--gold-ink); font-weight: 600; }
 
     /* Pillars — 3 columns, name + sub-description (group 05 + 06 sublines) */
     .hero-pillars-grid {
@@ -616,7 +616,7 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
     .hc-thumb:hover {
-      border-color: var(--gold);
+      border-color: var(--gold-ink);
       transform: translateY(-2px);
       z-index: 2;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 164, 53, 0.25);
@@ -644,7 +644,7 @@
     }
     .hc-video:hover {
       transform: translateY(-3px);
-      border-color: var(--gold);
+      border-color: var(--gold-ink);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 164, 53, 0.22), 0 0 60px rgba(201, 164, 53, 0.12);
     }
     .hc-video-poster {
@@ -679,7 +679,7 @@
       font-size: 0.66rem;
       letter-spacing: 0.26em;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-ink);
       background: rgba(11, 13, 18, 0.7);
       padding: 0.42rem 0.95rem;
       border-radius: 3px;
@@ -781,7 +781,7 @@
     .stat-n {
       font-family: var(--font-display);
       font-size: 3.4rem; font-weight: 600;
-      color: var(--gold); line-height: 1;
+      color: var(--gold-ink); line-height: 1;
     }
     .stat-unit { font-size: 1.8rem; }
     .stat-label {
@@ -819,13 +819,13 @@
       font-family: var(--font-body);
       font-size: 1.4rem; font-weight: 700;
       letter-spacing: 0.24em; text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
     .chapter-num {
       font-family: var(--font-display);
       font-size: 0.82rem; font-weight: 400;
       letter-spacing: 0.22em;
-      color: var(--gold); opacity: 0.55;
+      color: var(--gold-ink); opacity: 0.55;
       margin-bottom: 0.9rem;
       display: inline-flex; align-items: center; gap: 0.55rem;
     }
@@ -911,7 +911,7 @@
       display: flex; align-items: center; justify-content: center;
       background: var(--gold-dim); border-radius: 10px;
       margin-bottom: 1.25rem;
-      font-size: 1.2rem; color: var(--gold);
+      font-size: 1.2rem; color: var(--gold-ink);
       transition: all 0.35s ease;
     }
     .prod-card:hover .prod-ic {
@@ -950,7 +950,7 @@
       display: inline-flex; align-items: center; gap: 0.5rem;
       margin-top: 1.25rem;
       font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--gold); opacity: 0.55;
+      color: var(--gold-ink); opacity: 0.55;
       font-family: var(--font-body); font-weight: 700;
       transition: opacity 0.3s, gap 0.3s;
     }
@@ -1005,7 +1005,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold); opacity: 0.75;
+      color: var(--gold-ink); opacity: 0.75;
       margin-top: 0.75rem;
       font-weight: 700;
     }
@@ -1021,7 +1021,7 @@
       box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 30px var(--gold-dim);
     }
     .feat-ic {
-      font-size: 1.3rem; color: var(--gold);
+      font-size: 1.3rem; color: var(--gold-ink);
       margin-bottom: 0.65rem; opacity: 0.85;
     }
     .feat h4 {
@@ -1042,7 +1042,7 @@
       width: 52px; height: 52px; border-radius: 50%;
       background: var(--card);
       border: 1px solid var(--border-g);
-      color: var(--gold);
+      color: var(--gold-ink);
       font-size: 1.1rem;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
@@ -1103,7 +1103,7 @@
       font-family: var(--font-body);
       font-size: 0.72rem; font-weight: 700;
       letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--gold); opacity: 0.75;
+      color: var(--gold-ink); opacity: 0.75;
     }
     .proj-slide-body h3 {
       font-family: var(--font-display);
@@ -1116,7 +1116,7 @@
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: var(--font-body);
       font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--gold); opacity: 0.65;
+      color: var(--gold-ink); opacity: 0.65;
       background: none; border: none; cursor: pointer;
       transition: opacity 0.25s, gap 0.25s;
       padding: 0;
@@ -1130,7 +1130,7 @@
       gap: 0.85rem;
       border: 2px dashed var(--border-g);
     }
-    .proj-placeholder .ico { font-size: 2.5rem; color: var(--gold); opacity: 0.3; }
+    .proj-placeholder .ico { font-size: 2.5rem; color: var(--gold-ink); opacity: 0.3; }
     .proj-placeholder span {
       font-family: var(--font-body);
       font-size: 0.75rem; letter-spacing: 0.14em;
@@ -1198,13 +1198,13 @@
       width: 40px; height: 40px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       background: var(--gold-dim); border-radius: 10px;
-      color: var(--gold); font-size: 1.25rem;
+      color: var(--gold-ink); font-size: 1.25rem;
       border: 1px solid var(--border-g);
     }
     .ci-lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
     .ci-val { font-size: 0.96rem; color: var(--text); margin-top: 0.12rem; line-height: 1.5; }
     .ci-val a { color: var(--text); transition: color 0.25s; }
-    .ci-val a:hover { color: var(--gold); }
+    .ci-val a:hover { color: var(--gold-ink); }
 
     /* Form */
     .form { display: flex; flex-direction: column; gap: 1rem; }
@@ -1275,7 +1275,7 @@
       line-height: 1;
       margin-right: -0.12em;
     }
-    .ft-logo em { font-style: normal; color: var(--gold); }
+    .ft-logo em { font-style: normal; color: var(--gold-ink); }
     .ft-mid { font-size: 0.85rem; color: var(--muted); text-align: center; line-height: 1.8; }
     .ft-rt { font-size: 0.85rem; color: var(--muted); text-align: right; line-height: 1.8; }
 
@@ -1438,7 +1438,7 @@
       cursor: pointer; font-size: 0.8rem;
       transition: background 0.25s, color 0.25s;
     }
-    .hg-nav:hover { background: rgba(201,164,53,0.22); color: var(--gold); }
+    .hg-nav:hover { background: rgba(201,164,53,0.22); color: var(--gold-ink); }
     .hg-prev { left: 0.6rem; }
     .hg-next { right: 0.6rem; }
     .hg-dots {
@@ -1515,7 +1515,7 @@
       gap: 0.75rem;
       border: 2px dashed var(--border-g);
     }
-    .about-ph .ico { font-size: 2rem; color: var(--gold); opacity: 0.3; }
+    .about-ph .ico { font-size: 2rem; color: var(--gold-ink); opacity: 0.3; }
     .about-ph span {
       font-size: 0.7rem; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--muted);
@@ -1541,7 +1541,7 @@
       cursor: pointer; font-size: 0.75rem;
       transition: background 0.25s;
     }
-    .about-sl-nav:hover { background: rgba(201,164,53,0.22); color: var(--gold); }
+    .about-sl-nav:hover { background: rgba(201,164,53,0.22); color: var(--gold-ink); }
     .about-sl-prev { left: 0.5rem; }
     .about-sl-next { right: 0.5rem; }
     .about-sl-dots {
@@ -1597,18 +1597,18 @@
       color: var(--text); font-family: var(--font-body);
       transition: border-color 0.25s ease, background 0.25s ease;
     }
-    .map-facade__load:hover { border-color: var(--gold); background: var(--gold-dim); }
+    .map-facade__load:hover { border-color: var(--gold-ink); background: var(--gold-dim); }
     .map-facade__load:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .map-facade__pin { display: inline-flex; color: var(--gold); }
+    .map-facade__pin { display: inline-flex; color: var(--gold-ink); }
     .map-facade__pin svg { width: 30px; height: 30px; display: block; }
     .map-facade__txt { display: flex; flex-direction: column; gap: 0.15rem; }
     .map-facade__txt b { font-size: 0.95rem; font-weight: 600; }
     .map-facade__txt span {
       font-size: 0.74rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--gold);
+      text-transform: uppercase; color: var(--gold-ink);
     }
     .map-facade__ext { font-size: 0.82rem; color: var(--muted); }
-    .map-facade__ext:hover { color: var(--gold); }
+    .map-facade__ext:hover { color: var(--gold-ink); }
     @media (prefers-reduced-motion: reduce) { .map-facade__load { transition: none; } }
 
     /* ═══ FEATURED PRODUCT (Теплоснабжение) ═══════════════════ */
@@ -1627,7 +1627,7 @@
       position: relative; z-index: 2;
     }
     .prod-featured:hover {
-      border-color: var(--gold);
+      border-color: var(--gold-ink);
       box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 60px rgba(201,164,53,0.08);
       transform: translateY(-3px);
     }
@@ -1701,7 +1701,7 @@
       display: inline-flex; align-items: center; gap: 0.4rem;
       font-family: var(--font-body);
       font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--gold);
+      text-transform: uppercase; color: var(--gold-ink);
       margin-bottom: 0.75rem;
     }
     .prod-feat-body .prod-ic {
@@ -1722,7 +1722,7 @@
       min-width: 5rem;
     }
     .pfs-val {
-      font-size: 1.3rem; font-weight: 800; color: var(--gold);
+      font-size: 1.3rem; font-weight: 800; color: var(--gold-ink);
       line-height: 1.1; letter-spacing: -0.01em;
     }
     .pfs-lbl {
@@ -1774,7 +1774,7 @@
       background: rgba(11,13,18,0.75);
       border: 1px solid var(--border-g);
       border-radius: 50%;
-      color: var(--gold);
+      color: var(--gold-ink);
       cursor: pointer;
       font-size: 1.1rem;
       backdrop-filter: blur(8px);
@@ -1794,7 +1794,7 @@
       font-family: var(--font-display);
       font-size: 0.66rem; letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold); opacity: 0.85;
+      color: var(--gold-ink); opacity: 0.85;
       background: rgba(11,13,18,0.7);
       border: 1px solid var(--border-g);
       border-radius: 4px;
@@ -1820,7 +1820,7 @@
       font-size: 0.9rem;
       transition: background 0.2s, color 0.2s;
     }
-    .g-lb-close:hover { background: var(--gold-dim); color: var(--gold); }
+    .g-lb-close:hover { background: var(--gold-dim); color: var(--gold-ink); }
     .g-lb-media {
       width: 100%;
       max-height: 60vh;
@@ -1841,7 +1841,7 @@
       gap: 1rem; padding: 4rem;
       color: var(--muted);
     }
-    .g-lb-ph .ico { font-size: 3rem; opacity: 0.3; color: var(--gold); }
+    .g-lb-ph .ico { font-size: 3rem; opacity: 0.3; color: var(--gold-ink); }
     .g-lb-ph span { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
     .g-lb-info {
       padding: 1.5rem 1.75rem 1.75rem;
@@ -1859,12 +1859,13 @@
       --card:      #FFFFFF;
       --card-h:    #F8F4EE;
       --gold:      #9A7710;
+      --gold-ink:  #7A5D0C;   /* 5,3:1 на bg, 6,2:1 на card */
       --gold-lt:   #C9A435;
       --gold-dim:  rgba(154,119,16,0.10);
       --gold-glow: rgba(154,119,16,0.16);
       --steel:     #4A6080;
       --text:      #18191E;
-      --muted:     #57636E;
+      --muted:     #4E5966;   /* было #57636E — 4,85:1 на bg2 */
       --muted-lt:  #374252;
       --border:    rgba(0,0,0,0.09);
       --border-g:  rgba(154,119,16,0.22);
@@ -1921,13 +1922,13 @@
     [data-theme="light"] .family-link { color: #5C4008; border-color: #5C4008; }
     [data-theme="light"] .pillar-name { color: #FFFFFF; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
     [data-theme="light"] .pillar-desc { color: rgba(255,255,255,0.82); text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
-    [data-theme="light"] .stat-n { color: var(--gold); }
+    [data-theme="light"] .stat-n { color: var(--gold-ink); }
     [data-theme="light"] .stat-unit { color: #5C4008; }
     [data-theme="light"] .stat-label { color: #374252; }
     [data-theme="light"] .tf-num,
     [data-theme="light"] .tf-lbl { color: rgba(24,25,30,0.7); }
     [data-theme="light"] .hero-wordmark { color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
-    [data-theme="light"] .hero-wordmark .gilt { color: var(--gold); text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
+    [data-theme="light"] .hero-wordmark .gilt { color: var(--gold-ink); text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
     [data-theme="light"] .hero-mark-text { color: #FFFFFF; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
     [data-theme="light"] .hero-locale span { color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
     [data-theme="light"] .prod-kpi-val { color: #5C4008; }
@@ -1961,7 +1962,7 @@
       transition: all 0.3s ease;
       white-space: nowrap; flex-shrink: 0;
     }
-    .theme-toggle:hover { border-color: var(--gold); color: var(--text); }
+    .theme-toggle:hover { border-color: var(--gold-ink); color: var(--text); }
     .theme-toggle-icon { font-size: 0.9rem; line-height: 1; }
     .theme-toggle-lbl { display: none; }
     @media (min-width: 520px) { .theme-toggle-lbl { display: inline; } }
@@ -2108,7 +2109,7 @@
       transition: width 0.35s var(--ease-out);
     }
     #chapterIndicator .ci-item.ci-active {
-      color: var(--gold); opacity: 1;
+      color: var(--gold-ink); opacity: 1;
     }
     #chapterIndicator .ci-item.ci-active::after { width: 32px; }
     #chapterIndicator .ci-item:hover { color: var(--gold-lt); opacity: 0.9; }
@@ -2197,7 +2198,7 @@
       white-space: nowrap;
       transition: color 0.3s;
     }
-    .marquee-item:hover { color: var(--gold); }
+    .marquee-item:hover { color: var(--gold-ink); }
     .marquee-item .mq-dot {
       width: 6px; height: 6px; flex-shrink: 0;
       background: var(--gold); opacity: 0.55;
@@ -2206,7 +2207,7 @@
     .marquee-item .mq-num {
       font-family: var(--font-display);
       font-size: 0.7rem;
-      color: var(--gold); opacity: 0.65;
+      color: var(--gold-ink); opacity: 0.65;
       letter-spacing: 0.2em;
     }
     @keyframes marquee {
@@ -2261,7 +2262,7 @@
       font-family: var(--font-display);
       font-size: 0.7rem; font-weight: 400;
       letter-spacing: 0.24em; text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
     .teplo-kicker::before {
       content: '';
@@ -2282,7 +2283,7 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 500;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
     .teplo-head-rule {
       height: 1px; align-self: center;
@@ -2306,7 +2307,7 @@
       font-size: 0.66rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold); opacity: 0.8;
+      color: var(--gold-ink); opacity: 0.8;
       margin-top: 0.55rem;
       font-weight: 700;
     }
@@ -2362,7 +2363,7 @@
       backdrop-filter: blur(6px);
       border: 1px solid rgba(201, 164, 53, 0.28);
       border-radius: 50%;
-      color: var(--gold);
+      color: var(--gold-ink);
       font-size: 0.75rem;
       opacity: 0.85;
     }
@@ -2433,7 +2434,7 @@
       display: flex; align-items: center; gap: 0.3rem;
       font-size: 0.68rem; font-weight: 600;
       letter-spacing: 0.06em;
-      color: var(--gold); opacity: 0.8;
+      color: var(--gold-ink); opacity: 0.8;
     }
     .teplo-detail-label {
       font-size: 0.58rem; font-weight: 700;
@@ -2458,7 +2459,7 @@
       transition: transform 0.35s var(--ease-out);
     }
     .teplo-card:hover .teplo-link {
-      color: var(--gold);
+      color: var(--gold-ink);
       gap: 0.85rem;
     }
     .teplo-card:hover .teplo-link i {
@@ -2514,7 +2515,7 @@
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: all 0.25s;
     }
-    .teplo-modal-close:hover { background: rgba(201,164,53,0.2); color: var(--gold); }
+    .teplo-modal-close:hover { background: rgba(201,164,53,0.2); color: var(--gold-ink); }
     .teplo-modal-img {
       width: 100%; height: 280px; object-fit: cover; object-position: center;
       border-radius: 16px 16px 0 0; display: block;
@@ -2531,7 +2532,7 @@
       display: inline-flex; align-items: center; gap: 0.4rem;
       font-size: 0.72rem; font-weight: 700;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--gold); opacity: 0.9;
+      color: var(--gold-ink); opacity: 0.9;
       margin-bottom: 1.5rem;
     }
     .teplo-modal-fuel-badge i { font-size: 0.8rem; }
@@ -2541,7 +2542,7 @@
       font-family: var(--font-display);
       font-size: 0.68rem; font-weight: 400;
       letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--gold); opacity: 0.7;
+      color: var(--gold-ink); opacity: 0.7;
       margin-bottom: 0.6rem;
       padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--border);
@@ -2566,7 +2567,7 @@
     .teplo-spec-value {
       font-family: var(--font-display);
       font-size: 1.05rem; font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
     .teplo-modal-cta {
       margin-top: 1.5rem; text-align: center;
@@ -2643,7 +2644,7 @@
       font-size: 0.66rem; font-weight: 400;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--gold); opacity: 0.55;
+      color: var(--gold-ink); opacity: 0.55;
       padding: 0 1.2rem;
       white-space: nowrap;
     }
@@ -2662,7 +2663,7 @@
       font-family: var(--font-display);
       font-size: 0.65rem; font-weight: 400;
       letter-spacing: 0.26em; text-transform: uppercase;
-      color: var(--gold); opacity: 0.85;
+      color: var(--gold-ink); opacity: 0.85;
     }
     .hero-tick-frame .tf-bar {
       flex: 1; height: 10px;
@@ -2863,7 +2864,7 @@
     .prod-kpi-val {
       font-family: var(--font-display);
       font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 600; color: var(--gold);
+      font-weight: 600; color: var(--gold-ink);
       line-height: 1; margin-bottom: 0.5rem;
     }
     .prod-kpi-lbl {
@@ -2932,7 +2933,7 @@
       font-family: var(--font-body);
       font-size: 0.72rem; font-weight: 700;
       letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1rem;
+      color: var(--gold-ink); margin-bottom: 1rem;
       display: block;
     }
     .family-name {
@@ -2953,13 +2954,13 @@
       font-family: var(--font-body);
       font-size: 0.82rem; font-weight: 700;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       border-bottom: 1px solid rgba(201, 164, 53, 0.35);
       padding-bottom: 0.2rem;
       align-self: flex-start;
       transition: gap 0.3s, border-color 0.3s;
     }
-    .family-link:hover { gap: 0.9rem; border-color: var(--gold); }
+    .family-link:hover { gap: 0.9rem; border-color: var(--gold-ink); }
 
     /* Вся плитка семейства кликабельна (2026-07-29) — паттерн
        stretched-link: ссылка остаётся настоящей <a> (клавиатура,
@@ -2967,7 +2968,7 @@
        растягивается на всю карточку. Никакого JS. */
     .family-row { position: relative; cursor: pointer; }
     .family-link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
-    .family-row:hover .family-link { gap: 0.9rem; border-color: var(--gold); }
+    .family-row:hover .family-link { gap: 0.9rem; border-color: var(--gold-ink); }
     .family-row:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
     .family-link:focus-visible { outline: none; }
 
@@ -3050,7 +3051,7 @@
       font-family: var(--font-body);
       font-size: 0.7rem; font-weight: 700;
       letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold); opacity: 0.8;
+      color: var(--gold-ink); opacity: 0.8;
       margin-bottom: 0.55rem;
     }
     .case-title {
@@ -3166,7 +3167,7 @@
       font-family: var(--font-display);
       font-size: .66rem; font-weight: 600;
       letter-spacing: .18em; text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       margin-bottom: 8px; white-space: nowrap;
     }
     .mm-panel .mm-col a {
@@ -3175,7 +3176,7 @@
       transition: color .2s, padding-left .25s, border-color .25s;
     }
     .mm-panel .mm-col a:hover {
-      color: var(--gold); padding-left: 10px; border-left-color: var(--gold);
+      color: var(--gold-ink); padding-left: 10px; border-left-color: var(--gold-ink);
     }
     .mm-col--cta { border-left: 1px solid var(--border); padding-left: 30px; }
     .mm-tel {
@@ -3183,7 +3184,7 @@
       font-size: 1.15rem !important; color: var(--text) !important;
       margin-top: 4px;
     }
-    .mm-panel .mm-col a.mm-tel:hover { padding-left: 0; border-left-color: transparent; color: var(--gold) !important; }
+    .mm-panel .mm-col a.mm-tel:hover { padding-left: 0; border-left-color: transparent; color: var(--gold-ink) !important; }
     .mm-note { font-size: .68rem; color: var(--muted); margin-top: 2px; }
     @media (max-width: 1060px) { .mm-panel, .mm-caret { display: none; } }
     @media (prefers-reduced-motion: reduce) {
@@ -3524,7 +3525,7 @@
     }
     /* пуск/пауза — заливкой; громкость и «развернуть» остаются контурными */
     .hv-btn .ico.is-fill { fill: currentColor; stroke: none; }
-    .hv-btn:hover { color: var(--gold); background: rgba(255,255,255,0.14); transform: scale(1.08); }
+    .hv-btn:hover { color: var(--gold-ink); background: rgba(255,255,255,0.14); transform: scale(1.08); }
     .hv-btn:active { transform: scale(0.95); }
     /* attention pulse on the mute button until the user clicks it once
        (default state is muted — without a nudge, ~half of users never
@@ -3534,7 +3535,7 @@
       50%      { box-shadow: 0 0 0 9px rgba(201,164,53,0); }
     }
     .hv-btn.is-pulse {
-      background: rgba(201,164,53,0.18); color: var(--gold);
+      background: rgba(201,164,53,0.18); color: var(--gold-ink);
       animation: hvMutePulse 1.8s ease-out infinite;
     }
     .hv-vol {
