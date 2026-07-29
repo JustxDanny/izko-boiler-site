@@ -2317,3 +2317,61 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
    странице каталога ради одной строки «Цена по запросу». Цена набрана
    тем же display-шрифтом, что и остальные числа сайта. */
 .pdp-price__amount { font-family: var(--font-display); font-style: normal; }
+
+/* ═══ ДВИЖЕНИЕ (2026-07-29) ═══════════════════════════════════
+   Три приёма, каждый обязан нести смысл, а не украшать. Порты идей
+   с 21st.dev на голый CSS/JS: React в статику не тянем.
+   Всё на токенах --ease-* / --dur-* и глушится prefers-reduced-motion.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1. Штангенциркуль. Уголки-засечки сходятся на карточке при наведении —
+      как губки инструмента на детали. Заодно дешевле, чем сейчас:
+      трансформировать рамку в 14px вместо scale() картинки на 768px,
+      что на слабых ноутбуках заметно. */
+.p-card::before, .p-card::after,
+.prod-card::before, .prod-card::after {
+  content: ''; position: absolute; z-index: 3;
+  width: 14px; height: 14px;
+  border: 0 solid var(--gold);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out),
+              inset var(--dur-base) var(--ease-out);
+}
+.p-card::before, .prod-card::before {
+  top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px;
+}
+.p-card::after, .prod-card::after {
+  bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px;
+}
+.p-card:hover::before, .prod-card:hover::before { opacity: 1; top: 6px; left: 6px; }
+.p-card:hover::after,  .prod-card:hover::after  { opacity: 1; bottom: 6px; right: 6px; }
+.p-card:has(:focus-visible)::before, .prod-card:has(:focus-visible)::before { opacity: 1; top: 6px; left: 6px; }
+.p-card:has(:focus-visible)::after,  .prod-card:has(:focus-visible)::after  { opacity: 1; bottom: 6px; right: 6px; }
+
+/* 2. Чертёж прорисовывается. На страницах котлов лежат настоящие
+      инженерные схемы — не иллюстрация, а часть описания товара.
+      Линии затягиваются при появлении: страница как будто чертит их
+      при тебе. Длину каждой линии считает JS, здесь только переход. */
+.pdp-hero__visual svg [data-draw] {
+  transition: stroke-dashoffset .75s var(--ease-smooth);
+}
+
+/* 3. Проводка взгляда по строке сравнения. Плотная таблица
+      характеристик — рабочий инструмент снабженца; подсветка тянется
+      слева направо и помогает не потерять строку между колонками. */
+.compare-table tbody tr { position: relative; }
+.compare-table tbody tr::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--gold-dim);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.compare-table tbody tr:hover::after,
+.compare-table tbody tr:focus-within::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .p-card::before, .p-card::after,
+  .prod-card::before, .prod-card::after,
+  .compare-table tbody tr::after,
+  .pdp-hero__visual svg [data-draw] { transition: none; }
+}

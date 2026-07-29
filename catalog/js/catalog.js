@@ -496,3 +496,57 @@
   pv.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pv.hidden) close(); });
 })();
+
+/* ── Чертёж прорисовывается ────────────────────────────────────────────
+   На страницах котлов в героя вложена настоящая инженерная схема. Это
+   часть описания товара, а не украшение, поэтому её и стоит показать
+   как чертёж: линии затягиваются одна за другой при появлении блока.
+
+   Длину каждой фигуры берём у самого браузера (getTotalLength), затем
+   заводим её в stroke-dasharray/dashoffset. Порт идеи draw-svg с
+   21st.dev на голый CSS/JS.
+
+   Осторожно: у элементов без обводки затяжка не видна, а текст трогать
+   нельзя вовсе — поэтому фильтруем по наличию stroke. */
+(function () {
+  var host = document.querySelector('.pdp-hero__visual svg');
+  if (!host) return;
+
+  var shapes = [].filter.call(
+    host.querySelectorAll('path, line, rect, circle, ellipse, polyline, polygon'),
+    function (el) {
+      var s = getComputedStyle(el).stroke;
+      return s && s !== 'none' && typeof el.getTotalLength === 'function';
+    });
+  if (!shapes.length) return;
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prepared = [];
+  shapes.forEach(function (el) {
+    var len = 0;
+    try { len = el.getTotalLength(); } catch (e) { return; }
+    if (!len || len > 6000) return;              /* защита от вырожденных фигур */
+    el.setAttribute('data-draw', '');
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = reduce ? 0 : len;
+    prepared.push(el);
+  });
+  if (!prepared.length || reduce) return;
+
+  function draw() {
+    prepared.forEach(function (el, i) {
+      el.style.transitionDelay = Math.min(i * 55, 900) + 'ms';
+      el.style.strokeDashoffset = 0;
+    });
+  }
+
+  if (!('IntersectionObserver' in window)) { draw(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      draw();
+      io.disconnect();
+    });
+  }, { threshold: 0.25 });
+  io.observe(host);
+})();
