@@ -1495,6 +1495,15 @@ input, select { font: inherit; }
   transform: none;
 }
 
+/* Раскрытие без сдвига — для элементов, которые являются предками
+   растянутой ссылки. Правка выше чинила клик, но взамен давала скачок
+   раскладки: на границе анимации ::after переезжал с размеров тела ряда
+   на размеры всего ряда. 0,166 CLS на ряд, до 0,72 за прокрутку.
+   Здесь transform не появляется вообще ни на одном кадре. */
+.reveal.reveal--fade,
+.reveal.reveal--fade.in-view { transform: none; }
+.reveal.reveal--fade { transition: opacity .6s var(--ease-out); }
+
 /* Stagger siblings via nth-child delay */
 .cat-hub__grid .cat-hub__card.reveal:nth-child(1) { transition-delay: 0ms; }
 .cat-hub__grid .cat-hub__card.reveal:nth-child(2) { transition-delay: 80ms; }

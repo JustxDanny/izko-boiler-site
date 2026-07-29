@@ -1534,10 +1534,45 @@
       border: 1px solid var(--border-g);
       position: relative; z-index: 2;
     }
+    /* Одна высота на фасад и на подставляемый iframe — иначе подмена
+       двигает раскладку (на мобиле ловилось 282 -> 242px). */
+    .map-wrap { --map-h: 420px; }
+    @media (max-width: 768px) { .map-wrap { --map-h: 280px; } }
     .map-wrap iframe {
-      display: block; width: 100%; height: 420px; border: none;
+      display: block; width: 100%; height: var(--map-h); border: none;
     }
-    @media (max-width: 768px) { .map-wrap iframe { height: 280px; } }
+
+    /* Фасад карты — то, что видно до клика. Держит ту же высоту, что и
+       виджет, поэтому подстановка iframe не двигает раскладку. */
+    .map-facade {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.1rem;
+      height: var(--map-h); padding: 2rem 1.5rem; text-align: center;
+      background:
+        repeating-linear-gradient(135deg, rgba(201,164,53,.05) 0 1px, transparent 1px 16px),
+        var(--card);
+    }
+    .map-facade__load {
+      display: inline-flex; align-items: center; gap: 0.9rem;
+      min-height: 44px; padding: 0.9rem 1.6rem;
+      background: transparent; border: 1px solid var(--border-g);
+      border-radius: 14px; cursor: pointer; text-align: left;
+      color: var(--text); font-family: var(--font-body);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .map-facade__load:hover { border-color: var(--gold); background: var(--gold-dim); }
+    .map-facade__load:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .map-facade__pin { display: inline-flex; color: var(--gold); }
+    .map-facade__pin svg { width: 30px; height: 30px; display: block; }
+    .map-facade__txt { display: flex; flex-direction: column; gap: 0.15rem; }
+    .map-facade__txt b { font-size: 0.95rem; font-weight: 600; }
+    .map-facade__txt span {
+      font-size: 0.74rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .map-facade__ext { font-size: 0.82rem; color: var(--muted); }
+    .map-facade__ext:hover { color: var(--gold); }
+    @media (prefers-reduced-motion: reduce) { .map-facade__load { transition: none; } }
 
     /* ═══ FEATURED PRODUCT (Теплоснабжение) ═══════════════════ */
     .prod-featured {
@@ -2731,7 +2766,9 @@
       .stat-n { font-size: 2.4rem; }
       .stat   { padding: 1.5rem 0.75rem; }
 
-      .map-wrap iframe { height: 240px; }
+      /* высоту держит --map-h на .map-wrap: фасад и подставляемый
+         iframe обязаны совпадать, иначе подмена двигает раскладку */
+      .map-wrap { --map-h: 240px; }
 
       footer { padding: 1.5rem 1rem; }
       .teplo-modal-overlay, .g-lb-overlay { padding: 0.75rem; }
@@ -3945,18 +3982,47 @@
     </form>
   </div>
 
-  <!-- Yandex Map -->
+  <!-- Карта: фасад вместо живого виджета.
+       Виджет Яндекса тянул ~1,7 МБ скриптов и своих шрифтов при КАЖДОМ
+       заходе на главную — loading="lazy" на iframe это не сдерживал.
+       Теперь карта грузится только по клику, и только у тех, кому она
+       действительно нужна. Адрес и ссылка на Яндекс.Карты доступны сразу. -->
   <div class="map-wrap">
-    <iframe
-      src="https://yandex.ru/map-widget/v1/?ll=53.34121%2C56.8934&z=16&l=map&pt=53.34121%2C56.8934%2Cpm2rdm"
-      width="100%"
-      height="400"
-      frameborder="0"
-      allowfullscreen
-      loading="lazy"
-      title="ИЗКО на карте"
-    ></iframe>
+    <div class="map-facade" id="mapFacade">
+      <button class="map-facade__load" type="button" id="mapLoad"
+              aria-label="Загрузить интерактивную карту">
+        <span class="map-facade__pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </span>
+        <span class="map-facade__txt">
+          <b>г. Ижевск, Воткинское шоссе, 284/4</b>
+          <span>Показать карту</span>
+        </span>
+      </button>
+      <a class="map-facade__ext" href="https://yandex.ru/maps/?ll=53.34121%2C56.8934&amp;z=16&amp;pt=53.34121%2C56.8934%2Cpm2rdm"
+         target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах →</a>
+    </div>
   </div>
+  <script>
+    /* Клик подставляет тот же виджет, что стоял здесь раньше. */
+    (function () {
+      var btn = document.getElementById('mapLoad');
+      var box = document.getElementById('mapFacade');
+      if (!btn || !box) return;
+      btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://yandex.ru/map-widget/v1/?ll=53.34121%2C56.8934&z=16&l=map&pt=53.34121%2C56.8934%2Cpm2rdm';
+        f.width = '100%'; f.height = '400'; f.frameBorder = '0';
+        f.allowFullscreen = true; f.title = 'ИЗКО на карте';
+        f.loading = 'eager';
+        box.replaceWith(f);
+      });
+    })();
+  </script>
 </section>
 
 <!-- ════ FOOTER ════════════════════════════════════════════ -->

@@ -289,6 +289,16 @@
   );
   targets.forEach(function(el) { el.classList.add('reveal'); });
 
+  /* Тело ряда раскрываем ТОЛЬКО прозрачностью. Любой transform на
+     .srow__body делает его содержащим блоком для растянутой ссылки
+     .srow__link::after{inset:0}; когда .in-view снимает transform,
+     псевдоэлемент скачком меняет размер с 672×249 на 1200×273 — это
+     0,166 CLS на каждый ряд и до 0,72 при прокрутке страницы.
+     Направленный сдвиг остаётся на .srow__media — она ссылке не предок. */
+  document.querySelectorAll('.srow__body').forEach(function (el) {
+    el.classList.add('reveal--fade');
+  });
+
   if (!('IntersectionObserver' in window)) {
     targets.forEach(function(el) { el.classList.add('in-view'); });
     return;
