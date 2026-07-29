@@ -35,6 +35,18 @@
   --r:            6px;
   --r-lg:         12px;
   --trans:        0.22s ease;
+
+  /* Шкала движения (CLAUDE-design.md §7). До этого кривые Безье были
+     вписаны в правила по месту — одна и та же анимация имела три
+     разных тайминга в разных частях листа. */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);   /* появление, оседает */
+  --ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);    /* нейтральные переходы */
+  --dur-fast:     .15s;   /* ховер кнопки, кольцо фокуса */
+  --dur-base:     .25s;   /* обычные переходы UI */
+  --dur-slow:     .5s;    /* крупные блоки, раскрытие секции */
+
+  /* Минимальная зона нажатия (§2.5 / §6, Apple HIG) */
+  --tap:          44px;
 }
 
 /* ── Reset ─────────────────────────────────────────────────── */
@@ -209,7 +221,15 @@ input, select { font: inherit; }
   white-space: nowrap; flex-shrink: 0;
 }
 .theme-toggle:hover { border-color: var(--gold); color: var(--text); }
-.theme-toggle-icon { font-size: 0.9rem; line-height: 1; }
+/* Иконка темы — inline-SVG вместо эмодзи ☀️/🌙: эмодзи рисуются
+   шрифтом ОС, поэтому на Windows, macOS и Android кнопка выглядела
+   по-разному и не подчинялась цвету текста. Обе лежат в разметке,
+   нужную показывает тема — JS ничего не подменяет. */
+.theme-toggle-icon { display: inline-flex; line-height: 0; color: currentColor; }
+.theme-toggle-icon .ti { width: 16px; height: 16px; display: block; }
+.theme-toggle-icon .ti--moon { display: none; }
+[data-theme="light"] .theme-toggle-icon .ti--sun  { display: none; }
+[data-theme="light"] .theme-toggle-icon .ti--moon { display: block; }
 .theme-toggle-lbl { display: none; }
 @media (min-width: 520px) { .theme-toggle-lbl { display: inline; } }
 
@@ -572,8 +592,11 @@ input, select { font: inherit; }
     padding: .6rem 1rem; display: flex; gap: 1rem; align-items: center; justify-content: center; }
   [data-theme="light"] .call-strip { background: rgba(245,243,238,.97); }
   .call-strip .cs-txt { color: var(--muted-lt); font-size: .82rem; }
-  .call-strip a { background: var(--gold); color: #0B0D12; font-weight: 700; font-size: .85rem;
+  .call-strip a { display: inline-flex; align-items: center; gap: .45rem;
+    min-height: var(--tap);
+    background: var(--gold); color: #0B0D12; font-weight: 700; font-size: .85rem;
     border-radius: 30px; padding: .5rem 1.3rem; text-decoration: none; white-space: nowrap; }
+  .call-strip .cs-ico { width: 17px; height: 17px; flex: 0 0 auto; }
   body:has(.call-strip) { padding-bottom: 58px; }
 }
 
@@ -2187,3 +2210,79 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 @media (min-width: 769px) and (max-width: 1024px) {
   .shop-filters .shop-count { display: block; margin-top: .4rem; text-align: right; }
 }
+
+/* ═══ ПРОХОД ПО CLAUDE-design.md (2026-07-29) ═══════════════════
+   Аудит уже собранного каталога против глобального дизайн-справочника.
+   Здесь только то, что реально нарушалось. ══════════════════════ */
+
+/* §4 — переносы в заголовках. balance выравнивает строки заголовка,
+   pretty не оставляет одинокое слово последней строкой в тексте.
+   Самая дешёвая правка с заметным эффектом на длинных русских словах
+   («Металлоконструкции», «Энергосбережение»). */
+h1, h2, .sec__head h2, .cat-head h1, .shop-head h1, .pdp-hero__name,
+.prod-section__title, .cta-band h2 { text-wrap: balance; }
+h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
+.cat-head__lede, .sec__lede, .shop-head .lede, .p-sub, .prod-card__desc,
+.srow__body p, .scard__body p, .cta-band p { text-wrap: pretty; }
+
+/* §2.5 / §6 — зона нажатия не меньше 44×44 на сенсорных экранах.
+   Ограничено pointer:coarse намеренно: на мышке те же кнопки должны
+   оставаться компактными, иначе левая рейка и карточки распухают. */
+@media (pointer: coarse) {
+  /* (а) элементы, у которых свой display уже задан и завязан на
+     брейкпоинт — трогаем ТОЛЬКО размер. Раньше здесь стоял общий
+     display:inline-flex, и он воскрешал бургер на 1061–1440px:
+     кнопка снова появлялась и вылезала за правый край. */
+  .compare-check, .nav-toggle, .theme-toggle, .cta-band__home,
+  .shop-reset.on, .chip { min-height: var(--tap); }
+  .nav-toggle, .theme-toggle { min-width: var(--tap); justify-content: center; }
+  .chip { padding-block: .55rem; }
+  .compare-check { gap: .5rem; }
+
+  /* (б) строчные ссылки и кнопки — им display нужен, чтобы высота
+     вообще применилась. Все они видны на любом брейкпоинте. */
+  .p-call, .p-more, .prod-card__link,
+  .compare-bar__reset, .compare-bar__btn,
+  .fam-hero__all, .sec__more > * {
+    min-height: var(--tap);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  /* .p-name-link и .srow__link намеренно не трогаем: они живут внутри
+     <h3>, и inline-flex сломал бы перенос длинных названий. Порог
+     нажатия там держит сама карточка — она кликабельна целиком. */
+}
+
+/* §7 — кнопка «наверх» была 30×30, ниже собственного порога. */
+.cta-band__up { width: 38px; height: 38px; }
+@media (pointer: coarse) { .cta-band__up { width: var(--tap); height: var(--tap); } }
+.cta-band__up svg { width: 17px; height: 17px; }
+
+/* §7 — переводим на общие токены движения то, что трогали в этом проходе */
+.p-call, .p-more, .nav-cta, .chip, .cta-band__up, .cta-band__up-lbl,
+.theme-toggle, .shop-empty button {
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+
+/* §16 — сброс фильтров прямо в рейке. Раньше снять выбор можно было
+   только вернувшись к «Всё» или через пустую выдачу. */
+.shop-reset {
+  display: none; align-items: center; gap: .4rem;
+  margin-top: 1rem; padding: .45rem 0;
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--font-body); font-size: .78rem; font-weight: 600;
+  letter-spacing: .04em; color: var(--muted-lt);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.shop-reset.on { display: inline-flex; }
+.shop-reset:hover { color: var(--gold); }
+.shop-reset:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.shop-reset svg { width: 14px; height: 14px; flex: 0 0 auto; }
+[data-theme="light"] .shop-reset:hover { color: var(--gold-dp); }
+@media (max-width: 1024px) { .shop-reset { margin-top: .3rem; margin-left: auto; } }
+@media (pointer: coarse) { .shop-reset.on { min-height: var(--tap); } }
+
+/* §2.4 — третье семейство (Cormorant Garamond) грузилось на КАЖДОЙ
+   странице каталога ради одной строки «Цена по запросу». Цена набрана
+   тем же display-шрифтом, что и остальные числа сайта. */
+.pdp-price__amount { font-family: var(--font-display); font-style: normal; }

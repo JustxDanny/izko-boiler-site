@@ -81,12 +81,21 @@
         p.setAttribute('aria-pressed', String(p.classList.contains('on')));
       });
 
-      if (grid) showEmpty(grid, visible === 0, function () {
-        Object.keys(active).forEach(function (k) { delete active[k]; });
-        pills.forEach(function (p) { p.classList.toggle('on', p.dataset.filterValue === 'all'); });
-        applyFilters();
-      });
+      /* «Сбросить фильтры» видна только когда есть что сбрасывать */
+      var reset = document.querySelector('.shop-reset');
+      if (reset) reset.classList.toggle('on', Object.keys(active).length > 0);
+
+      if (grid) showEmpty(grid, visible === 0, clearAll);
     }
+
+    function clearAll() {
+      Object.keys(active).forEach(function (k) { delete active[k]; });
+      pills.forEach(function (p) { p.classList.toggle('on', p.dataset.filterValue === 'all'); });
+      applyFilters();
+    }
+
+    var reset = document.querySelector('.shop-reset');
+    if (reset) reset.addEventListener('click', clearAll);
 
     applyFilters();
   }
@@ -303,17 +312,15 @@
   if(!btn) return;
   var root = document.documentElement;
   var KEY = 'izko-theme';
+  /* Иконку больше не подменяем из JS: в кнопке лежат обе (солнце и месяц),
+     нужную показывает CSS по data-theme. Эмодзи ушли — они рисуются
+     шрифтом системы и на каждой ОС выглядят по-своему. */
   function apply(t){
     root.setAttribute('data-theme',t);
-    var icon = btn.querySelector('.theme-toggle-icon');
     var lbl = btn.querySelector('.theme-toggle-lbl');
-    if(t==='light'){
-      if(icon) icon.textContent = '\u{1F319}';
-      if(lbl) lbl.textContent = 'Тёмная';
-    } else {
-      if(icon) icon.innerHTML = '&#9728;&#65039;';
-      if(lbl) lbl.textContent = 'Светлая';
-    }
+    if(lbl) lbl.textContent = (t === 'light') ? 'Тёмная' : 'Светлая';
+    btn.setAttribute('aria-pressed', String(t === 'light'));
+    btn.setAttribute('title', (t === 'light') ? 'Включить тёмную тему' : 'Включить светлую тему');
     try{ localStorage.setItem(KEY,t); }catch(e){}
   }
   var saved='dark';
