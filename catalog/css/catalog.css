@@ -1,3 +1,25 @@
+/* ═══ ШРИФТЫ — свои, подмножеством, с метрически подогнанным запасным ═══
+   Раньше грузились с fonts.googleapis.com + fonts.gstatic.com: два чужих
+   origin'а на критическом пути, 12 файлов, 213 КБ, и подмена прилетала
+   на ~2,1 с. Oswald примерно на 20% уже Arial, поэтому в момент подмены
+   заголовки перевёрстывались — это давало ВЕСЬ оставшийся CLS сайта
+   (0,138 desk / 0,175 mob на главной).
+   Теперь 6 файлов, 92 КБ, свой origin. Запасной Arial сжат size-adjust'ом
+   до ширины реального шрифта, метрики строки выровнены override'ами —
+   подмена перестаёт двигать текст. Пересобрать: _ops/fonts-build.py ═══ */
+@font-face{font-family:'Oswald';src:url(/fonts/oswald-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Oswald';src:url(/fonts/oswald-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Oswald';src:url(/fonts/oswald-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url(/fonts/manrope-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url(/fonts/manrope-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url(/fonts/manrope-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:400;size-adjust:80.2%;ascent-override:148.8%;descent-override:36.0%;line-gap-override:0%}
+@font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:600;size-adjust:89.1%;ascent-override:133.9%;descent-override:32.4%;line-gap-override:0%}
+@font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:700;size-adjust:91.5%;ascent-override:130.4%;descent-override:31.6%;line-gap-override:0%}
+@font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:400;size-adjust:102.3%;ascent-override:104.2%;descent-override:29.3%;line-gap-override:0%}
+@font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:600;size-adjust:105.8%;ascent-override:100.7%;descent-override:28.3%;line-gap-override:0%}
+@font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:700;size-adjust:107.5%;ascent-override:99.1%;descent-override:27.9%;line-gap-override:0%}
+
 /* ============================================================
    ИЗКО — Каталог оборудования
    catalog.css — все стили каталога
@@ -22,8 +44,8 @@
   --muted-lt:     #9AAAC8;
   --border:       rgba(255, 255, 255, 0.07);
   --border-g:     rgba(201, 164, 53, 0.22);
-  --font-display: 'Oswald', sans-serif;
-  --font-body:    'Manrope', 'PT Sans', sans-serif;
+  --font-display: 'Oswald', 'Oswald Fallback', sans-serif;
+  --font-body:    'Manrope', 'Manrope Fallback', sans-serif;
   --nav-h:        60px;
 
   /* Шкала заголовков — одна на весь каталог. До этого H1 гулял по

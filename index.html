@@ -176,15 +176,11 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <!-- Async-load fonts + icons via preload-then-swap. Removes render-blocking
        on these CSS files so first paint isn't gated on Google Fonts + Font
        Awesome (saves ~150-300ms FCP/LCP on weak networks). font-display:swap
        in the Google Fonts URL keeps text legible during the swap. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;1,500&display=swap" /></noscript>
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" /></noscript>
 
@@ -197,7 +193,30 @@
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
   <script>/* perf-lite: слабое железо → без grain/embers/tracer (CSS выше) */
   try{var _c=navigator.hardwareConcurrency,_m=navigator.deviceMemory;if((_c&&_c<=4)||(_m&&_m<=4))document.documentElement.classList.add('perf-lite');}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
   <style>
+    /* ═══ ШРИФТЫ — свои, подмножеством, с метрически подогнанным запасным ═══
+       Раньше грузились с fonts.googleapis.com + fonts.gstatic.com: два чужих
+       origin'а на критическом пути, 12 файлов, 213 КБ, и подмена прилетала
+       на ~2,1 с. Oswald примерно на 20% уже Arial, поэтому в момент подмены
+       заголовки перевёрстывались — это давало ВЕСЬ оставшийся CLS сайта
+       (0,138 desk / 0,175 mob на главной).
+       Теперь 6 файлов, 92 КБ, свой origin. Запасной Arial сжат size-adjust'ом
+       до ширины реального шрифта, метрики строки выровнены override'ами —
+       подмена перестаёт двигать текст. Пересобрать: _ops/fonts-build.py ═══ */
+    @font-face{font-family:'Oswald';src:url(/fonts/oswald-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:'Oswald';src:url(/fonts/oswald-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+    @font-face{font-family:'Oswald';src:url(/fonts/oswald-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+    @font-face{font-family:'Manrope';src:url(/fonts/manrope-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:'Manrope';src:url(/fonts/manrope-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+    @font-face{font-family:'Manrope';src:url(/fonts/manrope-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+    @font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:400;size-adjust:80.2%;ascent-override:148.8%;descent-override:36.0%;line-gap-override:0%}
+    @font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:600;size-adjust:89.1%;ascent-override:133.9%;descent-override:32.4%;line-gap-override:0%}
+    @font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:700;size-adjust:91.5%;ascent-override:130.4%;descent-override:31.6%;line-gap-override:0%}
+    @font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:400;size-adjust:102.3%;ascent-override:104.2%;descent-override:29.3%;line-gap-override:0%}
+    @font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:600;size-adjust:105.8%;ascent-override:100.7%;descent-override:28.3%;line-gap-override:0%}
+    @font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:700;size-adjust:107.5%;ascent-override:99.1%;descent-override:27.9%;line-gap-override:0%}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -218,9 +237,9 @@
       --border:     rgba(255, 255, 255, 0.07);
       --border-g:   rgba(201, 164, 53, 0.22);
 
-      --font-display: 'Oswald', sans-serif;
-      --font-body:    'Manrope', 'PT Sans', sans-serif;
-      --font-serif:   'Cormorant Garamond', Georgia, serif;
+      --font-display: 'Oswald', 'Oswald Fallback', sans-serif;
+      --font-body:    'Manrope', 'Manrope Fallback', sans-serif;
+      --font-serif:   Georgia, 'Times New Roman', serif;
       --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
       --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
     }
@@ -2603,7 +2622,7 @@
     }
     .tick-rule-label {
       font-family: var(--font-display);
-      font-size: 0.66rem; font-weight: 300;
+      font-size: 0.66rem; font-weight: 400;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold); opacity: 0.55;
@@ -2623,7 +2642,7 @@
     }
     .hero-tick-frame .tf-num {
       font-family: var(--font-display);
-      font-size: 0.65rem; font-weight: 300;
+      font-size: 0.65rem; font-weight: 400;
       letter-spacing: 0.26em; text-transform: uppercase;
       color: var(--gold); opacity: 0.85;
     }
