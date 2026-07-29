@@ -550,3 +550,70 @@
   }, { threshold: 0.25 });
   io.observe(host);
 })();
+
+/* ── «Запросить цену» одинаково на всех страницах ──────────────────────
+   Кнопка на карточках — обычная ссылка tel:. На телефоне это правильно:
+   тап набирает номер. На десктопе tel: чаще всего не делает НИЧЕГО —
+   и главный призыв к действию на /catalog/izko/ и /catalog/bogatyr/
+   молча не срабатывал. В витрине /catalog/ это уже было решено
+   контактным окном, но окно жило только там.
+
+   Здесь окно собирается в разметке и вешается на все .p-call и
+   .cta-band__actions на любой странице каталога. На сенсорном экране
+   не вмешиваемся — там набор номера работает и он быстрее. */
+(function () {
+  if (document.getElementById('contactModal')) return;   /* витрина: своё окно */
+  var calls = document.querySelectorAll('.p-call, .cta-band__actions a[href^="tel:"]');
+  if (!calls.length) return;
+
+  var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (coarse) return;                                    /* телефон — пусть звонит */
+
+  var cm = document.createElement('div');
+  cm.className = 'cmodal'; cm.id = 'contactModal'; cm.hidden = true;
+  cm.innerHTML =
+    '<div class="cmodal__backdrop" data-close></div>' +
+    '<div class="cmodal__panel" role="dialog" aria-modal="true" aria-labelledby="cmTitle2">' +
+      '<button class="cmodal__x" type="button" data-close aria-label="Закрыть">&times;</button>' +
+      '<h3 id="cmTitle2">Свяжитесь с нами</h3>' +
+      '<p class="cmodal__lede">Позвоните или напишите — подберём оборудование и посчитаем стоимость. Бесплатно.</p>' +
+      '<div class="cmodal__row"><span class="cmodal__lbl">Телефон</span>' +
+        '<a class="cmodal__val" href="tel:+78007078114">+7 (800) 707-81-14</a>' +
+        '<button class="cmodal__copy" type="button" data-copy="+78007078114">Копировать</button></div>' +
+      '<div class="cmodal__row"><span class="cmodal__lbl">E-mail</span>' +
+        '<a class="cmodal__val" href="mailto:info@izko18.ru">info@izko18.ru</a>' +
+        '<button class="cmodal__copy" type="button" data-copy="info@izko18.ru">Копировать</button></div>' +
+      '<p class="cmodal__addr">г. Ижевск, Воткинское шоссе, 284/4</p>' +
+    '</div>';
+  document.body.appendChild(cm);
+
+  var opener = null;
+  function open(from) {
+    opener = from || null;
+    cm.hidden = false;
+    document.body.style.overflow = 'hidden';
+    cm.querySelector('.cmodal__x').focus();
+  }
+  function close() {
+    cm.hidden = true;
+    document.body.style.overflow = '';
+    if (opener) { opener.focus(); opener = null; }
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.p-call, .cta-band__actions a[href^="tel:"]');
+    if (a) { e.preventDefault(); open(a); return; }
+    if (e.target.closest('#contactModal [data-close]')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cm.hidden) close(); });
+
+  /* копирование номера/почты — на десктопе это чаще нужнее, чем клик */
+  cm.addEventListener('click', function (e) {
+    var b = e.target.closest('.cmodal__copy'); if (!b) return;
+    var val = b.getAttribute('data-copy'), old = b.textContent;
+    function done() { b.textContent = 'Скопировано ✓'; setTimeout(function () { b.textContent = old; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(done, function () {});
+    }
+  });
+})();
