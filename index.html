@@ -181,8 +181,6 @@
        on these CSS files so first paint isn't gated on Google Fonts + Font
        Awesome (saves ~150-300ms FCP/LCP on weak networks). font-display:swap
        in the Google Fonts URL keeps text legible during the swap. -->
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" /></noscript>
 
   <!-- Parallax dependencies (D1 hero scroll-parallax) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -196,6 +194,26 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
   <style>
+    /* Иконка темы — тот же спрайт; эмодзи рисовались шрифтом ОС и
+       выглядели по-разному на каждой платформе (§2.7). */
+    .theme-toggle-icon { display: inline-flex; line-height: 0; color: currentColor; }
+    .theme-toggle-icon .ti { width: 16px; height: 16px; display: block;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle-icon .ti--moon { display: none; }
+    [data-theme="light"] .theme-toggle-icon .ti--sun  { display: none; }
+    [data-theme="light"] .theme-toggle-icon .ti--moon { display: block; }
+    /* Иконки — инлайновый спрайт Lucide вместо Font Awesome.
+       FA стоил 100 КБ CSS + 153 КБ шрифта ради двух десятков глифов, и
+       до его загрузки кнопки стояли пустыми. Спрайт лежит в разметке,
+       поэтому иконка есть в первом же кадре. Цвет наследуется от текста. */
+    .ico {
+      width: 1em; height: 1em;
+      display: inline-block; vertical-align: -0.125em;
+      flex: 0 0 auto;
+      fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
     /* ═══ ШРИФТЫ — свои, подмножеством, с метрически подогнанным запасным ═══
        Раньше грузились с fonts.googleapis.com + fonts.gstatic.com: два чужих
        origin'а на критическом пути, 12 файлов, 213 КБ, и подмена прилетала
@@ -1112,7 +1130,7 @@
       gap: 0.85rem;
       border: 2px dashed var(--border-g);
     }
-    .proj-placeholder i { font-size: 2.5rem; color: var(--gold); opacity: 0.3; }
+    .proj-placeholder .ico { font-size: 2.5rem; color: var(--gold); opacity: 0.3; }
     .proj-placeholder span {
       font-family: var(--font-body);
       font-size: 0.75rem; letter-spacing: 0.14em;
@@ -1180,7 +1198,7 @@
       width: 40px; height: 40px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       background: var(--gold-dim); border-radius: 10px;
-      color: var(--gold); font-size: 0.9rem;
+      color: var(--gold); font-size: 1.25rem;
       border: 1px solid var(--border-g);
     }
     .ci-lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -1497,7 +1515,7 @@
       gap: 0.75rem;
       border: 2px dashed var(--border-g);
     }
-    .about-ph i { font-size: 2rem; color: var(--gold); opacity: 0.3; }
+    .about-ph .ico { font-size: 2rem; color: var(--gold); opacity: 0.3; }
     .about-ph span {
       font-size: 0.7rem; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--muted);
@@ -1823,7 +1841,7 @@
       gap: 1rem; padding: 4rem;
       color: var(--muted);
     }
-    .g-lb-ph i { font-size: 3rem; opacity: 0.3; color: var(--gold); }
+    .g-lb-ph .ico { font-size: 3rem; opacity: 0.3; color: var(--gold); }
     .g-lb-ph span { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
     .g-lb-info {
       padding: 1.5rem 1.75rem 1.75rem;
@@ -3281,6 +3299,7 @@
   -->
 </head>
 <body>
+<svg class="i-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol><symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="m21 3-7 7" /> <path d="m3 21 7-7" /> <path d="M9 21H3v-6" /></symbol><symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3" /> <path d="M21 8h-3a2 2 0 0 1-2-2V3" /> <path d="M3 16h3a2 2 0 0 1 2 2v3" /> <path d="M16 21v-3a2 2 0 0 1 2-2h3" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <line x1="22" x2="16" y1="9" y2="15" /> <line x1="16" x2="22" y1="9" y2="15" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol></svg>
 
 <!-- Scroll progress bar -->
 <div id="progressBar"></div>
@@ -3341,7 +3360,7 @@
   <div class="nav-r">
     <a class="nav-ph" href="tel:+78007078114">+7 (800) 707-81-14</a>
     <button class="theme-toggle" id="themeToggle" title="Сменить тему">
-      <span class="theme-toggle-icon">&#9728;&#65039;</span>
+      <span class="theme-toggle-icon" aria-hidden="true"><svg class="ti ti--sun" viewBox="0 0 24 24"><use href="#i-sun"></use></svg><svg class="ti ti--moon" viewBox="0 0 24 24"><use href="#i-moon"></use></svg></span>
       <span class="theme-toggle-lbl">Светлая</span>
     </button>
     <a href="#contact" class="cta">Заказать звонок</a>
@@ -3408,8 +3427,8 @@
     </div>
 
     <div class="hero-actions">
-      <a href="/catalog/" class="cta cta-soft">Каталог оборудования <i class="fas fa-arrow-right"></i></a>
-      <a href="#contact" class="cta"><i class="fas fa-phone"></i> Заказать звонок</a>
+      <a href="/catalog/" class="cta cta-soft">Каталог оборудования <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+      <a href="#contact" class="cta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> Заказать звонок</a>
     </div>
   </div>
 
@@ -3448,13 +3467,23 @@
       transition: opacity 0.25s, background 0.25s;
     }
     .hv-play-overlay:hover { background: rgba(0,0,0,0.18); }
-    .hv-play-overlay i {
-      width: 30%; height: 30%; min-width: 44px; min-height: 44px;
-      max-width: 84px; max-height: 84px;
+    /* Диск рисуется на самой иконке: было .hv-play-overlay i, но <i>
+       больше нет. box-sizing + padding, иначе треугольник упрётся в края.
+       Заливка, а не обводка — у транспортных значков плеера так принято,
+       контурный треугольник читается как рамка кнопки, а не как действие. */
+    /* Диск на обёртке, а не на самом svg: у замещаемого элемента
+       max-width ведёт себя непредсказуемо — диск раздувало до 190px
+       при потолке в 84. Заливка вместо обводки: контурный треугольник
+       читается как рамка кнопки, а не как «воспроизвести». */
+    .hv-play-disc {
+      width: 30%; min-width: 44px; max-width: 84px; aspect-ratio: 1;
       border-radius: 50%; background: var(--gold); color: #0B0D12;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; padding-left: 5px;
       box-shadow: 0 6px 22px rgba(201,164,53,0.5);
+    }
+    .hv-play-disc .ico {
+      width: 44%; height: 44%; margin-left: 6%;
+      fill: currentColor; stroke: none;
     }
     .hv-box.is-playing .hv-play-overlay { opacity: 0; pointer-events: none; }
     .hv-ctrls {
@@ -3490,9 +3519,11 @@
       background: none; border: 0; cursor: pointer; color: #fff;
       width: 34px; height: 34px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.95rem; flex-shrink: 0;
+      font-size: 1.1rem; flex-shrink: 0;
       transition: color 0.18s, background 0.18s, transform 0.15s;
     }
+    /* пуск/пауза — заливкой; громкость и «развернуть» остаются контурными */
+    .hv-btn .ico.is-fill { fill: currentColor; stroke: none; }
     .hv-btn:hover { color: var(--gold); background: rgba(255,255,255,0.14); transform: scale(1.08); }
     .hv-btn:active { transform: scale(0.95); }
     /* attention pulse on the mute button until the user clicks it once
@@ -3574,18 +3605,18 @@
       <source src="/video/izko-promo.mp4" type="video/mp4">
     </video>
     <button class="hv-play-overlay" id="hvPlayOverlay" type="button" aria-label="Смотреть видео">
-      <i class="fas fa-play"></i>
+      <span class="hv-play-disc"><svg class="ico is-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></span>
     </button>
     <div class="hv-ctrls" id="hvCtrls">
       <input class="hv-seek" id="vidSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотка видео">
       <div class="hv-row">
-        <button class="hv-btn" id="vidPlay" type="button" aria-label="Пуск / пауза"><i class="fas fa-play"></i></button>
-        <button class="hv-btn is-pulse" id="vidMute" type="button" aria-label="Включить звук" aria-pressed="true"><i class="fas fa-volume-xmark"></i></button>
+        <button class="hv-btn" id="vidPlay" type="button" aria-label="Пуск / пауза"><svg class="ico is-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></button>
+        <button class="hv-btn is-pulse" id="vidMute" type="button" aria-label="Включить звук" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-volume-x"></use></svg></button>
         <input class="hv-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Громкость">
         <span class="hv-time" id="vidTime">0:00 / 0:00</span>
         <span class="hv-spacer"></span>
         <span class="hv-hint" id="hvHint">Включить звук</span>
-        <button class="hv-btn" id="vidFs" type="button" aria-label="Крупно / свернуть"><i class="fas fa-expand"></i></button>
+        <button class="hv-btn" id="vidFs" type="button" aria-label="Крупно / свернуть"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-maximize"></use></svg></button>
       </div>
     </div>
   </div>
@@ -3666,11 +3697,11 @@
     function syncPlay(){
       var p = !v.paused && !v.ended;
       box.classList.toggle('is-playing', p);
-      play.querySelector('i').className = 'fas ' + (p ? 'fa-pause' : 'fa-play');
+      play.querySelector('use').setAttribute('href', p ? '#i-pause' : '#i-play');
     }
     function syncMute(){
       var off = v.muted || v.volume === 0;
-      mute.querySelector('i').className = 'fas ' + (off ? 'fa-volume-xmark' : 'fa-volume-high');
+      mute.querySelector('use').setAttribute('href', off ? '#i-volume-x' : '#i-volume-2');
       mute.setAttribute('aria-pressed', off ? 'true' : 'false');
     }
     var hint = document.getElementById('hvHint');
@@ -3714,7 +3745,7 @@
       document.body.classList.add('hv-open');   // kills grain/embers over the video
       box.style.top = box.style.height = box.style.width = '';  // let .hv-expanded CSS size it
       expanded = true;
-      fs.querySelector('i').className = 'fas fa-compress';
+      fs.querySelector('use').setAttribute('href', '#i-minimize');
     }
     function collapse(){
       if(!expanded) return;
@@ -3726,7 +3757,7 @@
       document.body.classList.remove('hv-open');
       expanded = false;
       sizeToHero();
-      fs.querySelector('i').className = 'fas fa-expand';
+      fs.querySelector('use').setAttribute('href', '#i-maximize');
     }
     box.addEventListener('click', function(){ expanded ? collapse() : expand(); });
     fs.addEventListener('click', function(e){ e.stopPropagation(); expanded ? collapse() : expand(); });
@@ -3816,7 +3847,7 @@
         <cite>— Принцип ИЗКО</cite>
       </blockquote>
       <a href="#contact" class="cta reveal d4" style="margin-top:2rem; display:inline-flex;">
-        Написать нам <i class="fas fa-arrow-right"></i>
+        Написать нам <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
       </a>
     </div>
 
@@ -3838,7 +3869,7 @@
            wires click to the centered #gLightbox. TODO_DANIEL: replace
            photos and edit the desc text under each completed project. -->
       <div class="proj-slider-outer">
-        <button class="proj-nav-btn proj-prev" id="projPrev" aria-label="Предыдущий"><i class="fas fa-chevron-left"></i></button>
+        <button class="proj-nav-btn proj-prev" id="projPrev" aria-label="Предыдущий"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg></button>
         <div class="proj-slider-viewport">
           <div class="proj-slider-track" id="projTrack"
                data-slides='[
@@ -3849,7 +3880,7 @@
                ]'>
           </div>
         </div>
-        <button class="proj-nav-btn proj-next" id="projNext" aria-label="Следующий"><i class="fas fa-chevron-right"></i></button>
+        <button class="proj-nav-btn proj-next" id="projNext" aria-label="Следующий"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></button>
       </div>
       <div class="proj-slider-dots" id="projDots"></div>
     </div>
@@ -3883,7 +3914,7 @@
       <span class="family-kicker">Каталог продукции</span>
       <h3 class="family-name">ИЗКО</h3>
       <p class="family-story">Водоснабжение, водоотведение, металлоконструкции, благоустройство, энергосбережение. Шесть направлений, комплексное решение и собственные разработки под объект.</p>
-      <a href="/catalog/izko/" class="family-link" aria-label="Подробнее — каталог ИЗКО">Подробнее <i class="fas fa-arrow-right"></i></a>
+      <a href="/catalog/izko/" class="family-link" aria-label="Подробнее — каталог ИЗКО">Подробнее <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
     </div>
   </div>
 
@@ -3896,7 +3927,7 @@
       <span class="family-kicker">Каталог продукции</span>
       <h3 class="family-name">Богатырь</h3>
       <p class="family-story">Модульные котельные и промышленные котлы. 9 моделей мощностью от 0,1 до 10 МВт — твёрдое топливо, газ, индукционный нагрев. Заводская готовность за 2–5 дней.</p>
-      <a href="/catalog/bogatyr/" class="family-link" aria-label="Подробнее — каталог Богатырь">Подробнее <i class="fas fa-arrow-right"></i></a>
+      <a href="/catalog/bogatyr/" class="family-link" aria-label="Подробнее — каталог Богатырь">Подробнее <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
     </div>
   </div>
 
@@ -3927,14 +3958,14 @@
       </p>
       <div class="cinfo">
         <div class="ci reveal d2">
-          <div class="ci-icon"><i class="fas fa-location-dot"></i></div>
+          <div class="ci-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-map-pin"></use></svg></div>
           <div>
             <div class="ci-lbl">Адрес</div>
             <div class="ci-val">г. Ижевск УР, Воткинское шоссе 284/4</div>
           </div>
         </div>
         <div class="ci reveal d3">
-          <div class="ci-icon"><i class="fas fa-phone"></i></div>
+          <div class="ci-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg></div>
           <div>
             <div class="ci-lbl">Телефон</div>
             <div class="ci-val">
@@ -3943,14 +3974,14 @@
           </div>
         </div>
         <div class="ci reveal d4">
-          <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+          <div class="ci-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg></div>
           <div>
             <div class="ci-lbl">Email</div>
             <div class="ci-val"><a href="mailto:info@izko18.ru">info@izko18.ru</a></div>
           </div>
         </div>
         <div class="ci reveal d5">
-          <div class="ci-icon"><i class="fas fa-clock"></i></div>
+          <div class="ci-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg></div>
           <div>
             <div class="ci-lbl">Режим работы</div>
             <div class="ci-val">Пн–Пт, 9:00–18:00 (МСК)</div>
@@ -3996,7 +4027,7 @@
         <textarea id="fldMsg" placeholder="Опишите ваш запрос, требования или вопрос..."></textarea>
       </div>
       <button type="submit" class="cta submit-btn">
-        Отправить заявку <i class="fas fa-paper-plane"></i>
+        Отправить заявку <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg>
       </button>
     </form>
   </div>
@@ -4060,15 +4091,15 @@
 <!-- ═══ GLOBAL LIGHTBOX ═══════════════════════════════════ -->
 <div id="gLightbox" class="g-lb" aria-hidden="true">
   <div class="g-lb-overlay" id="gLbOverlay"></div>
-  <button class="g-lb-arrow g-lb-prev" id="gLbPrev" aria-label="Предыдущий"><i class="fas fa-chevron-left"></i></button>
-  <button class="g-lb-arrow g-lb-next" id="gLbNext" aria-label="Следующий"><i class="fas fa-chevron-right"></i></button>
+  <button class="g-lb-arrow g-lb-prev" id="gLbPrev" aria-label="Предыдущий"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg></button>
+  <button class="g-lb-arrow g-lb-next" id="gLbNext" aria-label="Следующий"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></button>
   <div class="g-lb-box">
     <span class="g-lb-counter" id="gLbCounter" style="display:none"></span>
-    <button class="g-lb-close" id="gLbClose" aria-label="Закрыть"><i class="fas fa-times"></i></button>
+    <button class="g-lb-close" id="gLbClose" aria-label="Закрыть"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
     <div class="g-lb-media">
       <img id="gLbImg" src="" alt="" style="display:none">
       <div id="gLbPh" class="g-lb-ph" style="display:none">
-        <i class="fas fa-image"></i>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"></use></svg>
         <span>Фото будет добавлено</span>
       </div>
     </div>
@@ -4256,17 +4287,14 @@
     if(!btn) return;
     var root = document.documentElement;
     var KEY  = 'izko-theme';
+    /* \u0418\u043a\u043e\u043d\u043a\u0443 \u043d\u0435 \u043f\u043e\u0434\u043c\u0435\u043d\u044f\u0435\u043c \u0438\u0437 JS: \u043e\u0431\u0435 \u043b\u0435\u0436\u0430\u0442 \u0432 \u043a\u043d\u043e\u043f\u043a\u0435, \u043d\u0443\u0436\u043d\u0443\u044e
+       \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 CSS \u043f\u043e data-theme. */
     function apply(t){
       root.setAttribute('data-theme',t);
-      var icon = btn.querySelector('.theme-toggle-icon');
-      var lbl  = btn.querySelector('.theme-toggle-lbl');
-      if(t==='light'){
-        if(icon) icon.textContent = '\u{1F319}';
-        if(lbl)  lbl.textContent  = '\u0422\u0451\u043c\u043d\u0430\u044f';
-      } else {
-        if(icon) icon.textContent = '\u2600\uFE0F';
-        if(lbl)  lbl.textContent  = '\u0421\u0432\u0435\u0442\u043b\u0430\u044f';
-      }
+      var lbl = btn.querySelector('.theme-toggle-lbl');
+      if(lbl) lbl.textContent = (t==='light') ? '\u0422\u0451\u043c\u043d\u0430\u044f' : '\u0421\u0432\u0435\u0442\u043b\u0430\u044f';
+      btn.setAttribute('aria-pressed', String(t==='light'));
+      btn.setAttribute('title', (t==='light') ? '\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0442\u0451\u043c\u043d\u0443\u044e \u0442\u0435\u043c\u0443' : '\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0441\u0432\u0435\u0442\u043b\u0443\u044e \u0442\u0435\u043c\u0443');
       try{ localStorage.setItem(KEY,t); }catch(e){}
     }
     var saved='dark';
@@ -4485,7 +4513,7 @@
       } else {
         var ph = document.createElement('div');
         ph.className = 'proj-placeholder';
-        ph.innerHTML = '<i class="fas fa-image"></i><span>Добавьте фото проекта</span>';
+        ph.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"></use></svg><span>Добавьте фото проекта</span>';
         imgWrap.appendChild(ph);
       }
       slide.appendChild(imgWrap);
@@ -4495,7 +4523,7 @@
       body.innerHTML = '<span class="proj-tag">' + (s.tag||'') + '</span>' +
         '<h3>' + (s.title||'') + '</h3>' +
         '<p>' + (s.desc||'') + '</p>' +
-        '<button class="proj-expand-btn">Подробнее <i class="fas fa-expand-alt"></i></button>';
+        '<button class="proj-expand-btn">Подробнее <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-maximize-2"></use></svg></button>';
       slide.appendChild(body);
 
       /* Слайд — интерактивный блок с фото и описанием, но был просто

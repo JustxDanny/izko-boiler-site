@@ -37,10 +37,29 @@
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
   <style>
+    /* Иконка темы — тот же спрайт; эмодзи рисовались шрифтом ОС и
+       выглядели по-разному на каждой платформе (§2.7). */
+    .theme-toggle-icon { display: inline-flex; line-height: 0; color: currentColor; }
+    .theme-toggle-icon .ti { width: 16px; height: 16px; display: block;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle-icon .ti--moon { display: none; }
+    [data-theme="light"] .theme-toggle-icon .ti--sun  { display: none; }
+    [data-theme="light"] .theme-toggle-icon .ti--moon { display: block; }
+    /* Иконки — инлайновый спрайт Lucide вместо Font Awesome.
+       FA стоил 100 КБ CSS + 153 КБ шрифта ради двух десятков глифов, и
+       до его загрузки кнопки стояли пустыми. Спрайт лежит в разметке,
+       поэтому иконка есть в первом же кадре. Цвет наследуется от текста. */
+    .ico {
+      width: 1em; height: 1em;
+      display: inline-block; vertical-align: -0.125em;
+      flex: 0 0 auto;
+      fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
     /* ═══ ШРИФТЫ — свои, подмножеством, с метрически подогнанным запасным ═══
        Раньше грузились с fonts.googleapis.com + fonts.gstatic.com: два чужих
        origin'а на критическом пути, 12 файлов, 213 КБ, и подмена прилетала
@@ -247,7 +266,7 @@
       transition: color 0.25s;
     }
     .back-link:hover { color: var(--gold); }
-    .back-link i { font-size: 0.7rem; }
+    .back-link .ico { font-size: 0.8rem; }
 
     /* ─── CTA STRIP ─── */
     .cta-strip {
@@ -459,6 +478,7 @@
   </style>
 </head>
 <body>
+<svg class="i-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol></svg>
 
 <nav id="nav">
   <a href="/" class="logo">ИЗ<em>КО</em></a>
@@ -470,7 +490,7 @@
   <div class="nav-r">
     <a class="nav-ph" href="tel:+78007078114">+7 (800) 707-81-14</a>
     <button class="theme-toggle" id="themeToggle" title="Сменить тему">
-      <span class="theme-toggle-icon">&#9728;&#65039;</span>
+      <span class="theme-toggle-icon" aria-hidden="true"><svg class="ti ti--sun" viewBox="0 0 24 24"><use href="#i-sun"></use></svg><svg class="ti ti--moon" viewBox="0 0 24 24"><use href="#i-moon"></use></svg></span>
       <span class="theme-toggle-lbl">Светлая</span>
     </button>
     <a href="/#contact" class="cta">Заказать звонок</a>
@@ -494,13 +514,13 @@
     <span>/</span>
     <span style="color:var(--muted-lt)">Благоустройство</span>
   </div>
-  <div class="pg-icon"><i class="fa-solid fa-city"></i></div>
+  <div class="pg-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-building-2"></use></svg></div>
   <h1 class="pg-title">Благоустройство</h1>
   <p class="pg-subtitle">Оборудование для городской инфраструктуры</p>
 </div>
 
 <div class="back-bar">
-  <a href="/catalog/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Все категории</a>
+  <a href="/catalog/" class="back-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> Все категории</a>
 </div>
 
 <section>
@@ -547,7 +567,7 @@
     <p>Наши специалисты подберут оборудование под ваши задачи</p>
   </div>
   <div class="cta-strip-actions">
-    <a href="tel:+78007078114" class="cta"><i class="fa-solid fa-phone"></i> +7 (800) 707-81-14</a>
+    <a href="tel:+78007078114" class="cta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> +7 (800) 707-81-14</a>
     <a href="/#contact" class="cta" style="background:transparent;border:1px solid var(--border-g);color:var(--muted-lt);">Написать нам</a>
   </div>
 </div>
@@ -584,13 +604,10 @@
     var KEY  = 'izko-theme';
     function apply(t){
       root.setAttribute('data-theme',t);
-      var icon = btn.querySelector('.theme-toggle-icon');
-      var lbl  = btn.querySelector('.theme-toggle-lbl');
+        var lbl  = btn.querySelector('.theme-toggle-lbl');
       if(t==='light'){
-        if(icon) icon.textContent = '\u{1F319}';
-        if(lbl)  lbl.textContent  = '\u0422\u0451\u043c\u043d\u0430\u044f';
+          if(lbl)  lbl.textContent  = '\u0422\u0451\u043c\u043d\u0430\u044f';
       } else {
-        if(icon) icon.textContent = '\u2600\uFE0F';
         if(lbl)  lbl.textContent  = '\u0421\u0432\u0435\u0442\u043b\u0430\u044f';
       }
       try{ localStorage.setItem(KEY,t); }catch(e){}
