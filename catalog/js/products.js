@@ -73,9 +73,9 @@ window.IZKO_PRODUCTS = [
     img: '/img/products/metallokonstrukcii/metallokonstrukcii.jpg', href: null },
 
   /* ── ИЗКО · Благоустройство ───────────────────────────────── */
-  { id: 'uzp', brand: 'ИЗКО', group: 'blago', code: 'БЛ.01', name: 'УЗП',
-    sub: 'Устройства защиты пешеходов', power: null, fuel: null, fuelKey: null,
-    desc: 'Элементы городской инфраструктуры для безопасности пешеходных зон.',
+  { id: 'uzp', brand: 'ИЗКО', group: 'blago', code: 'БЛ.01', name: 'Устройство заграждения переезда (УЗП)',
+    sub: 'Безопасность ж/д переездов', power: null, fuel: null, fuelKey: null,
+    desc: 'Заграждение ж/д переезда: крышка поднимается при запрещающем сигнале светофора.',
     img: '/img/products/blagoustrojstvo/uzp.jpg', href: null },
   { id: 'rezinokord', brand: 'ИЗКО', group: 'blago', code: 'БЛ.02', name: 'Резинокордовый настил',
     sub: 'Переезды и переходы', power: null, fuel: null, fuelKey: null,

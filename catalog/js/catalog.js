@@ -195,7 +195,7 @@
 /* ── Scroll reveals (IntersectionObserver) ── */
 (function() {
   var targets = document.querySelectorAll(
-    '.cat-hub__card, .trust-stat, .cat-head h1, .cat-head p, .cta-band h2, .cta-band p'
+    '.cat-hub__card, .trust-stat, .cat-head h1, .cat-head p, .cta-band h2, .cta-band p, .sec__head, .sec__lede, .srow__media, .srow__body, .scard, .sec-band'
   );
   targets.forEach(function(el) { el.classList.add('reveal'); });
 
@@ -332,4 +332,41 @@
       a.setAttribute('href', 'mailto:' + EMAIL + qs);
     }
   });
+})();
+
+/* ── ИЗКО одностраничный каталог: scroll-spy для .sec-rail ── */
+(function () {
+  var rail = document.querySelector('.sec-rail');
+  if (!rail) return;                                     /* другие страницы каталога: no-op */
+  var motionOK = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var list = rail.querySelector('.sec-rail__list');
+  var links = {};
+  rail.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  /* replaceState только после первого скролла пользователя (или если
+     пришли уже с хэшем) — иначе чистый заход на /catalog/izko/ сразу
+     получал бы #vodosnabzhenie в адресную строку */
+  var armed = !!location.hash;
+  window.addEventListener('scroll', function () { armed = true; }, { passive: true, once: true });
+  var cur = null;
+  function activate(id) {
+    if (id === cur || !links[id]) return;
+    cur = id;
+    rail.querySelectorAll('a').forEach(function (a) { a.classList.remove('is-active'); });
+    var link = links[id];
+    link.classList.add('is-active');
+    if (list && list.scrollWidth > list.clientWidth) {   /* мобильный автоцентр — скроллим РЕЙКУ, не страницу */
+      list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: motionOK ? 'smooth' : 'auto' });
+    }
+    if (armed && history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+  if (!('IntersectionObserver' in window)) return;       /* рейка остаётся статичной, якоря работают */
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) activate(en.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 }); /* полоса в середине вьюпорта — активен ровно один раздел */
+  document.querySelectorAll('.sec[id]').forEach(function (s) { spy.observe(s); });
+  window.addEventListener('scroll', function () {        /* хвост страницы: короткая секция 06 может не попасть в полосу */
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) activate('dop-oborudovanie');
+  }, { passive: true });
 })();

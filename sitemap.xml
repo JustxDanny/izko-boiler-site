@@ -53,13 +53,7 @@
   <url><loc>https://test.izko18.ru/catalog/kotly/07-07-beznakipnye-bolshie.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
 
   <!-- Catalog: ИЗКО family categories -->
-  <url><loc>https://test.izko18.ru/catalog/izko/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://test.izko18.ru/catalog/izko/energosberezhenie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://test.izko18.ru/catalog/izko/blagoustrojstvo/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://test.izko18.ru/catalog/izko/vodosnabzhenie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://test.izko18.ru/catalog/izko/vodootvedenie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://test.izko18.ru/catalog/izko/metallokonstrukcii/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://test.izko18.ru/catalog/izko/dop-oborudovanie/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://test.izko18.ru/catalog/izko/</loc><lastmod>2026-07-29</lastmod><changefreq>monthly</changefreq><priority>0.92</priority><image:image><image:loc>https://test.izko18.ru/img/products/vodosnabzhenie/blochno-modulnye-v2.jpg</image:loc><image:title>Каталог ИЗКО — водоснабжение, водоотведение, металлоконструкции, благоустройство</image:title></image:image></url>
 
   <!-- Compare tool -->
   <url><loc>https://test.izko18.ru/catalog/sravnit/</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
