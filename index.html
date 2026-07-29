@@ -2881,6 +2881,16 @@
     }
     .family-link:hover { gap: 0.9rem; border-color: var(--gold); }
 
+    /* Вся плитка семейства кликабельна (2026-07-29) — паттерн
+       stretched-link: ссылка остаётся настоящей <a> (клавиатура,
+       «открыть в новой вкладке», правый клик), а её ::after
+       растягивается на всю карточку. Никакого JS. */
+    .family-row { position: relative; cursor: pointer; }
+    .family-link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+    .family-row:hover .family-link { gap: 0.9rem; border-color: var(--gold); }
+    .family-row:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .family-link:focus-visible { outline: none; }
+
     @media (max-width: 1024px) {
       .family-row,
       .family-row-mirror {
@@ -3809,7 +3819,7 @@
       <span class="family-kicker">Каталог продукции</span>
       <h3 class="family-name">ИЗКО</h3>
       <p class="family-story">Водоснабжение, водоотведение, металлоконструкции, благоустройство, энергосбережение. Шесть направлений, комплексное решение и собственные разработки под объект.</p>
-      <a href="/catalog/izko/" class="family-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      <a href="/catalog/izko/" class="family-link" aria-label="Подробнее — каталог ИЗКО">Подробнее <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 
@@ -3822,7 +3832,7 @@
       <span class="family-kicker">Каталог продукции</span>
       <h3 class="family-name">Богатырь</h3>
       <p class="family-story">Модульные котельные и промышленные котлы. 9 моделей мощностью от 0,1 до 10 МВт — твёрдое топливо, газ, индукционный нагрев. Заводская готовность за 2–5 дней.</p>
-      <a href="/catalog/?family=bogatyr" class="family-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      <a href="/catalog/?family=bogatyr" class="family-link" aria-label="Подробнее — каталог Богатырь">Подробнее <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 

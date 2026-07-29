@@ -412,17 +412,29 @@ input, select { font: inherit; }
 .p-meta span { font-size: .72rem; border: 1px solid var(--border); border-radius: 20px;
   padding: .14rem .55rem; color: var(--muted-lt); white-space: nowrap; }
 .p-meta span.pow { color: var(--gold); border-color: rgba(201,164,53,.4); }
-.p-cta { display: flex; gap: .6rem; align-items: center; margin-top: auto; padding-top: .9rem; }
-.p-call { flex: 1; text-align: center; background: var(--gold); color: #0B0D12; font-weight: 700;
-  font-size: .8rem; letter-spacing: .05em; border-radius: 30px; padding: .5rem .6rem;
-  text-decoration: none; transition: background .2s; }
-.p-call:hover { background: var(--gold-lt); }
+/* flex-wrap — страховка: с левой рейкой карточка в трёхколоннике ужалась
+   до ~280px, и пара кнопок вплотную подходит к её ширине. Если не влезут,
+   «Подробнее» уходит на вторую строку, а не обрезается краем карточки. */
+.p-cta { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: .9rem; }
+/* CTA-иерархия (2026-07-29): «Запросить цену» на каждой карточке заливкой
+   превращала сетку в стену золотых пилюль. Кнопка остаётся, но контурной —
+   сплошное золото теперь только у страничных CTA (.call-strip, .cta-band,
+   .btn-primary, .pv__call). Паддинг минус 1px компенсирует рамку. */
+.p-call { flex: 1; text-align: center; background: transparent; color: var(--gold);
+  border: 1px solid var(--border-g); font-weight: 600;
+  font-size: .8rem; letter-spacing: .02em; border-radius: 30px; padding: calc(.5rem - 1px) .5rem;
+  text-decoration: none; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+.p-call:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold-lt); }
+[data-theme="light"] .p-call, [data-theme="light"] .p-call:hover { color: var(--gold-dp); }
 .p-more { font-size: .8rem; color: var(--muted-lt); text-decoration: none; white-space: nowrap; }
 .p-more:hover { color: var(--gold); }
 @media (max-width: 560px) {
   .p-body { padding: 10px 11px 12px; }
   .p-name { font-size: .9rem; }
   .p-sub, .p-more { display: none; }
+  /* «Запросить цену» на двухколоночной сетке ломалось на две строки —
+     трекинг и кегль ужимаем ровно настолько, чтобы легло в одну */
+  .p-call { font-size: .74rem; letter-spacing: .02em; padding: calc(.45rem - 1px) .4rem; }
 }
 
 /* мобильная полоса звонка — только на телефонах */
@@ -1421,12 +1433,15 @@ body.modal-open { overflow: hidden; }
   border: 1px solid rgba(201,164,53,.35); opacity: .82; transition: opacity .2s, background .2s;
 }
 .p-card:hover .p-media::after { opacity: 1; background: rgba(11,13,18,.92); }
+/* парная кнопка к .p-call — нейтральная, чтобы пара читалась как
+   «золотой контур = основное, серый контур = второстепенное» */
 .p-more {
-  border: 1px solid var(--border-g); color: var(--gold);
-  border-radius: 30px; padding: .5rem .9rem; font-size: .8rem; font-weight: 600;
+  border: 1px solid var(--border); color: var(--muted-lt);
+  border-radius: 30px; padding: calc(.5rem - 1px) .72rem; font-size: .76rem; font-weight: 600;
   white-space: nowrap; background: transparent; transition: all .2s;
 }
-.p-more:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold-lt); }
+.p-more:hover { background: var(--gold-dim); border-color: var(--border-g); color: var(--gold); }
+[data-theme="light"] .p-more:hover { color: var(--gold-dp); }
 
 /* ══ MOBILE FLUID PASS (2026-07-23) ═══════════════════════════
    The sticky filter bar wrapped its 8 category chips onto 8 rows,
@@ -2009,7 +2024,11 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 .cat-head--tight { padding-bottom: 28px; }
 
 /* ── Секции ── */
-.sec { padding-block: 64px; scroll-margin-top: calc(var(--nav-h) + 64px); }
+/* overflow-x: clip именно здесь, а не только на body: body-клип не
+   доезжал, и translateX(+24px) у нераскрытых reveal--r растягивал
+   страницу до 379px при вьюпорте 375. clip (не hidden) не создаёт
+   контейнер прокрутки — sticky-рейка и scroll-margin не задеты. */
+.sec { padding-block: 64px; scroll-margin-top: calc(var(--nav-h) + 64px); overflow-x: clip; }
 .sec--alt { background: var(--bg2); border-block: 1px solid var(--border); }
 @media (max-width: 768px) { .sec { padding-block: 40px; } }
 
@@ -2041,6 +2060,18 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
   padding: .3rem .7rem;
 }
 .sec__lede { font-size: .9rem; color: var(--muted-lt); max-width: 62ch; margin: -16px 0 32px; }
+
+/* ≤768: шапка секции была flex БЕЗ переноса — «Металлоконструкции» +
+   nowrap-чип «под заказ» давали 515px при вьюпорте 375, и вся страница
+   уезжала вправо. Чип уходит на вторую строку, линейка может сжаться
+   в ноль, длинному слову разрешён перенос. */
+@media (max-width: 768px) {
+  .sec__head { flex-wrap: wrap; gap: 10px 12px; margin-bottom: 22px; }
+  .sec__num { font-size: 2.1rem; }
+  .sec__head h2 { min-width: 0; overflow-wrap: anywhere; }
+  .sec__rule { min-width: 0; }
+  .sec__chip { flex: 0 0 auto; }
+}
 
 /* ── Шаблон A: сплит-ряды ── */
 .srow {
@@ -2178,10 +2209,14 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 .sec-rail__list a:hover, .sec-rail__list a.is-active { color: var(--text); }
 .sec-rail__tel { margin-left: auto; font-size: .85rem; font-weight: 700; color: var(--text); white-space: nowrap; }
 .sec-rail__tel:hover { color: var(--gold); }
-/* 769–1100px: шесть пунктов + телефон не помещаются — телефон прячем,
-   список скроллится (зона переноса шире, чем только мобилка) */
-@media (max-width: 1100px) {
-  .sec-rail__tel { display: none; }
+/* Телефон в рейке прятался только ≤1100px, но шесть пунктов (1181px) +
+   зазор + телефон = 1328px НИКОГДА не влезали в контейнер (макс. 1200px):
+   на 1101–1440px это давало горизонтальный скролл всей страницы (на
+   1366px — 45px), выше — телефон просто вылезал за гутер. Прячем совсем:
+   тот же номер стоит в .nav-phone прямо над рейкой (>768px) и в
+   .call-strip на мобилке. Список скроллим ≤1200px, где он не влезает. */
+.sec-rail__tel { display: none; }
+@media (max-width: 1200px) {
   .sec-rail__list {
     flex-wrap: nowrap; overflow-x: auto;
     overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
@@ -2219,4 +2254,106 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
   .sec-band--mk:hover .sec-band__img { transform: none; }
   .sec__head h2::after { transform: scaleX(1); transition: none; }
   .sec-rail__list a::before { transition: none; }
+}
+
+/* ═══ ЛЕВАЯ РЕЙКА ФИЛЬТРОВ (2026-07-29) ══════════════════════
+   Верхняя липкая полоса чипов уехала в боковое меню: она ехала
+   за скроллом поверх контента и на телефоне съедала до 450px
+   высоты. Взаимодействие — порт vertical-menu с 21st.dev
+   (стрелка выезжает слева, подпись сдвигается и уходит в
+   акцент) на голом CSS: React/Next/Tailwind в статику не тянем,
+   поведение и тайминги (.3s ease-out) идентичны оригиналу.
+   ≤1024px рейка снова разворачивается в горизонтальные чипы —
+   на телефоне колонка слева съела бы пол-экрана. ═════════════ */
+
+@media (min-width: 1025px) {
+  .shop-layout {
+    display: grid; grid-template-columns: 264px minmax(0, 1fr);
+    gap: 0 44px; align-items: start;
+  }
+
+  .shop-filters {
+    position: sticky; top: calc(var(--nav-h) + 20px); z-index: 30;
+    background: none; border-bottom: 0;
+    margin-top: 1.6rem; padding: 0 0 0 1.4rem;
+  }
+  /* заголовки групп */
+  .fside__hd, .shop-filters .row-lbl {
+    display: block; margin: 0 0 .85rem;
+    font-size: .68rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .shop-filters .chip-row {
+    display: flex; flex-direction: column; align-items: stretch;
+    flex-wrap: nowrap; gap: 0;
+  }
+  .shop-filters .chip-row + .chip-row {
+    margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid var(--border);
+  }
+
+  /* пункт: стрелка стоит за левым краем и невидима, подпись
+     сдвинута на её ширину — на hover/активном оба едут вправо */
+  .shop-filters .chip {
+    display: flex; align-items: center; width: 100%;
+    padding: .5rem 0; border: 0; border-radius: 0; background: none;
+    font-size: .9rem; line-height: 1.3; text-align: left; color: var(--muted-lt);
+    transition: color .3s ease;
+  }
+  .shop-filters .chip::before {
+    content: '→'; flex: 0 0 auto;
+    width: 1.15em; margin-right: .3em; font-weight: 700; line-height: 1;
+    opacity: 0; transform: translateX(-100%);
+    transition: transform .3s ease-out, opacity .3s ease-out;
+  }
+  .shop-filters .chip > span {
+    display: block; transform: translateX(-1.45em);
+    transition: transform .3s ease-out;
+  }
+  .shop-filters .chip > small {
+    margin-left: auto; padding-left: .5rem;
+    font-size: .72rem; color: var(--muted); transition: color .3s ease;
+  }
+  .shop-filters .chip:hover,
+  .shop-filters .chip.on            { color: var(--gold); background: none; }
+  .shop-filters .chip.on            { font-weight: 700; }
+  .shop-filters .chip.on > small    { color: var(--gold); }
+  .shop-filters .chip:hover::before,
+  .shop-filters .chip.on::before    { opacity: 1; transform: translateX(0); }
+  .shop-filters .chip:hover > span,
+  .shop-filters .chip.on > span     { transform: translateX(0); }
+  .shop-filters .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .shop-filters .shop-count {
+    display: block; margin: 1.7rem 0 0; padding-top: 1.3rem;
+    border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted);
+  }
+
+  .shop-grid { padding-top: 1.6rem; }
+  /* 264px рейки + 44px зазора: три колонки становятся уже 240px
+     раньше 1280px — там переходим на две */
+  @media (max-width: 1279px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } }
+}
+
+/* JS гасит блок топлива через fuelRow.hidden. Правило .chip-row[hidden]
+   выше по файлу имеет ту же специфичность, что и колоночный
+   .shop-filters .chip-row, но идёт РАНЬШЕ — и проигрывало. Возвращаем. */
+.shop-filters .chip-row[hidden] { display: none; }
+
+/* золото как текст на светлой теме недотягивает по контрасту */
+[data-theme="light"] .shop-filters .chip:hover,
+[data-theme="light"] .shop-filters .chip.on,
+[data-theme="light"] .shop-filters .chip.on > small { color: var(--gold-dp); }
+
+/* ≤1024 — прежняя горизонтальная полоса; она теперь живёт внутри
+   main.container, поэтому фон и нижнюю границу возвращаем в край
+   отрицательным margin'ом */
+@media (max-width: 1024px) {
+  .shop-filters { margin-inline: -20px; padding-inline: 20px; }
+  .fside__hd { display: none; }
+  .shop-filters .row-lbl::after { content: ':'; }
+}
+/* счётчик: на планшете — своей строкой справа, на телефоне по-прежнему
+   скрыт (мобильный проход 2026-07-23 экономил высоту) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .shop-filters .shop-count { display: block; margin-top: .4rem; text-align: right; }
 }

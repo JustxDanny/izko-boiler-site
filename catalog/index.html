@@ -234,30 +234,29 @@
     </div>
   </header>
 
-  <div class="shop-filters">
-    <div class="container">
+  <main class="container shop-layout">
+    <aside class="shop-filters" aria-label="Фильтры каталога">
+      <p class="fside__hd">Категории</p>
       <div class="chip-row" id="groupChips">
-        <button class="chip on" data-g="all">Всё <small>20</small></button>
-        <button class="chip" data-g="kotelnye">Котельные «Буран» <small>3</small></button>
-        <button class="chip" data-g="kotly">Промышленные котлы <small>7</small></button>
-        <button class="chip" data-g="voda">Водоснабжение <small>2</small></button>
-        <button class="chip" data-g="stoki">Водоотведение <small>2</small></button>
-        <button class="chip" data-g="metall">Металлоконструкции <small>1</small></button>
-        <button class="chip" data-g="blago">Благоустройство <small>4</small></button>
-        <button class="chip" data-g="energo">Энергосбережение <small>1</small></button>
+        <button class="chip on" data-g="all"><span>Всё</span> <small>20</small></button>
+        <button class="chip" data-g="kotelnye"><span>Котельные «Буран»</span> <small>3</small></button>
+        <button class="chip" data-g="kotly"><span>Промышленные котлы</span> <small>7</small></button>
+        <button class="chip" data-g="voda"><span>Водоснабжение</span> <small>2</small></button>
+        <button class="chip" data-g="stoki"><span>Водоотведение</span> <small>2</small></button>
+        <button class="chip" data-g="metall"><span>Металлоконструкции</span> <small>1</small></button>
+        <button class="chip" data-g="blago"><span>Благоустройство</span> <small>4</small></button>
+        <button class="chip" data-g="energo"><span>Энергосбережение</span> <small>1</small></button>
       </div>
       <div class="chip-row" id="fuelRow">
-        <span class="row-lbl">Топливо:</span>
-        <button class="chip on" data-f="all">Любое</button>
-        <button class="chip" data-f="gaz">Газ / Мазут</button>
-        <button class="chip" data-f="tv">Уголь / Дрова</button>
-        <button class="chip" data-f="opil">Опил / Щепа</button>
-        <span class="shop-count" id="shopCount"></span>
+        <span class="row-lbl">Топливо</span>
+        <button class="chip on" data-f="all"><span>Любое</span></button>
+        <button class="chip" data-f="gaz"><span>Газ / Мазут</span></button>
+        <button class="chip" data-f="tv"><span>Уголь / Дрова</span></button>
+        <button class="chip" data-f="opil"><span>Опил / Щепа</span></button>
       </div>
-    </div>
-  </div>
+      <span class="shop-count" id="shopCount"></span>
+    </aside>
 
-  <main class="container">
     <div class="shop-grid" id="shopGrid">
       <article class="p-card" data-g="kotelnye" data-f="tv">
         <div class="p-media"><img src="/img/projects/boiler-solid-fuel.jpg" alt="Буран К — Котельные «Буран»" loading="lazy" decoding="async" width="640" height="400"><span class="p-brand">Богатырь</span></div>
