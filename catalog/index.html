@@ -216,6 +216,21 @@
       </nav>
       <h1>Каталог <em>оборудования</em></h1>
       <p class="lede">Котельные и котлы «Богатырь», вода, металл и благоустройство ИЗКО — всё производство завода на одной странице. Цена по запросу, расчёт бесплатно: <a href="tel:+78007078114">+7 (800) 707-81-14</a></p>
+
+      <!-- Семейный герой: показывается только при /catalog/?family=izko|bogatyr -->
+      <div class="fam-hero" id="famHero" hidden>
+        <span class="fam-hero__kicker">Линейка завода</span>
+        <div class="fam-hero__row">
+          <span class="fam-hero__name" id="famName">ИЗКО</span>
+          <span class="fam-hero__meta">
+            <b class="fam-hero__count" id="famCount">0</b>
+            <span id="famCountLbl">позиций</span>
+            <span class="fam-hero__sep" aria-hidden="true"></span>
+            <span>производство Ижевск</span>
+          </span>
+          <a class="fam-hero__all" href="/catalog/">Весь каталог<i>×</i></a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -535,30 +550,106 @@
     var fuelRow = document.getElementById('fuelRow');
     var state = { g: 'all', f: 'all' };
 
-    function apply() {
+    /* ── Семейный фильтр: /catalog/?family=izko|bogatyr ─────────
+       Хаб-страницы семей заменяет отфильтрованная витрина: герой
+       сверху + чипы, скоуп-нутые до групп семьи. Сброс = /catalog/. */
+    var FAMILIES = {
+      izko:    { name: 'ИЗКО',     groups: ['voda', 'stoki', 'metall', 'blago', 'energo'], hasFuel: false },
+      bogatyr: { name: 'Богатырь', groups: ['kotelnye', 'kotly'], hasFuel: true }
+    };
+    var famKey = new URLSearchParams(location.search).get('family');
+    /* hasOwnProperty: ?family=__proto__/toString резолвится в прототип
+       и роняет фильтр — берём только собственные ключи */
+    var fam = (famKey && Object.prototype.hasOwnProperty.call(FAMILIES, famKey))
+      ? FAMILIES[famKey] : null;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function inFamily(c) { return !fam || fam.groups.indexOf(c.dataset.g) !== -1; }
+
+    function plural(n) { /* 1 позиция / 2 позиции / 10 позиций */
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return 'позиция';
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'позиции';
+      return 'позиций';
+    }
+
+    function apply(animate) {
       var boiler = state.g === 'all' || state.g === 'kotelnye' || state.g === 'kotly';
+      if (fam && !fam.hasFuel) boiler = false;
       fuelRow.hidden = !boiler;
       if (!boiler) state.f = 'all';
+      var doAnim = animate && !reduceMotion;
+      if (doAnim) {
+        cards.forEach(function (c) { c.classList.remove('pop'); });
+        void grid.offsetHeight;               /* один reflow на всех — не по карточке */
+      }
       var shown = 0;
       cards.forEach(function (c) {
-        var ok = (state.g === 'all' || c.dataset.g === state.g) &&
+        var ok = inFamily(c) &&
+                 (state.g === 'all' || c.dataset.g === state.g) &&
                  (state.f === 'all' || c.dataset.f === state.f);
         c.classList.toggle('hide', !ok);
-        if (ok) shown++;
+        if (ok) {
+          if (doAnim) {
+            c.style.animationDelay = Math.min(shown * 45, 450) + 'ms';
+            c.classList.add('pop');
+          }
+          shown++;
+        }
       });
-      document.getElementById('shopCount').textContent = 'Показано: ' + shown + ' из ' + cards.length;
+      document.getElementById('shopCount').textContent = 'Показано: ' + shown +
+        (fam ? '' : ' из ' + cards.length);
       [].forEach.call(groupChips.querySelectorAll('.chip'), function (b) { b.classList.toggle('on', b.dataset.g === state.g); });
       [].forEach.call(fuelRow.querySelectorAll('.chip'), function (b) { b.classList.toggle('on', b.dataset.f === state.f); });
+      return shown;
     }
+
     groupChips.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
-      state.g = b.dataset.g; state.f = 'all'; apply();
+      state.g = b.dataset.g; state.f = 'all'; apply(true);
     });
     fuelRow.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
-      state.f = b.dataset.f; apply();
+      state.f = b.dataset.f; apply(true);
     });
-    apply();
+
+    if (fam) {
+      /* чипы: скрыть чужие группы, «Всё» = вся семья */
+      [].forEach.call(groupChips.querySelectorAll('.chip'), function (b) {
+        if (b.dataset.g !== 'all' && fam.groups.indexOf(b.dataset.g) === -1) b.hidden = true;
+      });
+      var famTotal = cards.filter(inFamily).length;
+      var allSmall = groupChips.querySelector('.chip[data-g="all"] small');
+      if (allSmall) allSmall.textContent = famTotal;
+
+      /* герой */
+      var hero = document.getElementById('famHero');
+      document.getElementById('famName').textContent = fam.name;
+      document.getElementById('famCountLbl').textContent = plural(famTotal);
+      hero.hidden = false;
+      document.title = 'Каталог ' + fam.name + ' — ИЗКО';
+
+      var cnt = document.getElementById('famCount');
+      var cntLbl = document.getElementById('famCountLbl');
+      if (reduceMotion) {
+        cnt.textContent = famTotal;
+        hero.classList.add('on', 'no-motion');
+      } else {
+        void hero.offsetHeight;                    /* reflow: transition гарантированно играет */
+        requestAnimationFrame(function () { hero.classList.add('on'); });
+        var D = 900, t0 = null;                    /* count-up */
+        requestAnimationFrame(function tick(now) {
+          if (!t0) t0 = now;
+          var p = Math.min((now - t0) / D, 1), e = 1 - Math.pow(1 - p, 3);
+          var v = Math.round(famTotal * e);
+          cnt.textContent = v;
+          cntLbl.textContent = plural(v);          /* «1 позиция → 10 позиций» без рассинхрона */
+          if (p < 1) requestAnimationFrame(tick);
+        });
+      }
+    }
+
+    apply(!!fam && !reduceMotion);
   })();
   </script>
   <script src="js/products.js"></script>

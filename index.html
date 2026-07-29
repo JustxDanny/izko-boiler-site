@@ -3031,6 +3031,75 @@
       .sec-cta-closing { padding: 4rem 1.25rem; }
     }
 
+    /* ═══ MEGA-MENU «Каталог» (2026-07-29) ════════════════════
+       Десктоп-только: ≤1060px nav-links скрыты, работает мобильное
+       меню — панель не рендерится там вовсе. ══════════════════ */
+    .mm-host { position: relative; }
+    .mm-caret {
+      display: inline-block; font-size: .7em; margin-left: 2px;
+      transition: transform .25s ease; vertical-align: 1px;
+    }
+    .mm-host:focus-within .mm-caret { transform: rotate(180deg); }
+    .mm-panel {
+      position: absolute; top: calc(100% + 16px); left: -24px; z-index: 999;
+      display: flex; gap: 36px;
+      padding: 24px 28px;
+      background: var(--card);
+      border: 1px solid var(--border-g);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+      opacity: 0; visibility: hidden;
+      transform: translateY(10px) scale(.985);
+      transform-origin: top left;
+      transition: opacity .24s ease, transform .24s cubic-bezier(.22,.61,.36,1),
+                  visibility 0s linear .24s;
+    }
+    /* мостик наведения между пунктом и панелью */
+    .mm-panel::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .mm-panel::after {  /* золотая кромка сверху — как у fam-hero в каталоге */
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(90deg, var(--gold), rgba(201,164,53,0) 70%);
+    }
+    /* hover — только на устройствах с настоящим hover: на тач-планшете
+       ≥1060px тап по «Каталог» просто переходит в /catalog/ (валидный
+       фолбэк), без залипшей панели */
+    @media (hover: hover) {
+      .mm-host:hover .mm-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+      .mm-host:hover .mm-caret { transform: rotate(180deg); }
+    }
+    .mm-host:focus-within .mm-panel {
+      opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+    }
+    .mm-col { display: flex; flex-direction: column; gap: 2px; min-width: 175px; }
+    .mm-hd {
+      font-family: var(--font-display);
+      font-size: .66rem; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px; white-space: nowrap;
+    }
+    .mm-panel .mm-col a {
+      font-size: .85rem; color: var(--muted-lt); white-space: nowrap;
+      padding: 5px 0 5px 0; border-left: 2px solid transparent;
+      transition: color .2s, padding-left .25s, border-color .25s;
+    }
+    .mm-panel .mm-col a:hover {
+      color: var(--gold); padding-left: 10px; border-left-color: var(--gold);
+    }
+    .mm-col--cta { border-left: 1px solid var(--border); padding-left: 30px; }
+    .mm-tel {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 1.15rem !important; color: var(--text) !important;
+      margin-top: 4px;
+    }
+    .mm-panel .mm-col a.mm-tel:hover { padding-left: 0; border-left-color: transparent; color: var(--gold) !important; }
+    .mm-note { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+    @media (max-width: 1060px) { .mm-panel, .mm-caret { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .mm-panel, .mm-caret, .mm-panel .mm-col a { transition: none; }
+    }
+
     /* ═══ MOBILE FLUID PASS (2026-07-23) ═══════════════════════
        Last block in the sheet on purpose — these override the
        per-component mobile rules above.
@@ -3154,7 +3223,42 @@
     <span class="logo-mark">ИЗ<em>КО</em></span>
   </a>
   <ul class="nav-links">
-    <li><a href="/catalog/">Каталог</a></li>
+    <li class="mm-host">
+      <a href="/catalog/" aria-haspopup="true">Каталог <span class="mm-caret" aria-hidden="true">▾</span></a>
+      <div class="mm-panel">
+        <div class="mm-col">
+          <span class="mm-hd">Богатырь · тепло</span>
+          <a href="/catalog/?family=bogatyr">Вся линейка Богатырь</a>
+          <a href="/catalog/kotelnye/">Котельные «Буран»</a>
+          <a href="/catalog/kotly/">Промышленные котлы</a>
+        </div>
+        <div class="mm-col">
+          <span class="mm-hd">ИЗКО · коммунальное</span>
+          <a href="/catalog/?family=izko">Вся линейка ИЗКО</a>
+          <a href="/catalog/izko/vodosnabzhenie/">Водоснабжение</a>
+          <a href="/catalog/izko/vodootvedenie/">Водоотведение</a>
+          <a href="/catalog/izko/metallokonstrukcii/">Металлоконструкции</a>
+          <a href="/catalog/izko/blagoustrojstvo/">Благоустройство</a>
+          <a href="/catalog/izko/energosberezhenie/">Энергосбережение</a>
+          <a href="/catalog/izko/dop-oborudovanie/">Доп. оборудование</a>
+        </div>
+        <div class="mm-col mm-col--cta">
+          <span class="mm-hd">Не нашли своё?</span>
+          <a href="/catalog/">Весь каталог →</a>
+          <a href="tel:+78007078114" class="mm-tel">8 800 707-81-14</a>
+          <span class="mm-note">Звонок по России бесплатный</span>
+        </div>
+      </div>
+      <script>
+        /* Esc закрывает мега-меню при клавиатурной навигации:
+           blur снимает :focus-within → панель прячется */
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          var a = document.activeElement;
+          if (a && a.closest && a.closest('.mm-host')) a.blur();
+        });
+      </script>
+    </li>
     <li><a href="#about">Производство</a></li>
     <li><a href="#families">Продукция</a></li>
     <li><a href="#contact">Контакты</a></li>
@@ -3705,7 +3809,7 @@
       <span class="family-kicker">Каталог продукции</span>
       <h3 class="family-name">ИЗКО</h3>
       <p class="family-story">Водоснабжение, водоотведение, металлоконструкции, благоустройство, энергосбережение. Шесть направлений, комплексное решение и собственные разработки под объект.</p>
-      <a href="/catalog/izko/" class="family-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      <a href="/catalog/?family=izko" class="family-link">Подробнее <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 
@@ -3718,7 +3822,7 @@
       <span class="family-kicker">Каталог продукции</span>
       <h3 class="family-name">Богатырь</h3>
       <p class="family-story">Модульные котельные и промышленные котлы. 9 моделей мощностью от 0,1 до 10 МВт — твёрдое топливо, газ, индукционный нагрев. Заводская готовность за 2–5 дней.</p>
-      <a href="/catalog/bogatyr/" class="family-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      <a href="/catalog/?family=bogatyr" class="family-link">Подробнее <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 
