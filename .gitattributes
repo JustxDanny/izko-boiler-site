@@ -1,0 +1,37 @@
+# Профилактика, а не лечение: сейчас в репозитории всё цело.
+#
+# На этой машине core.autocrlf=input. Git сам определяет бинарность по
+# содержимому, и со шрифтами/картинками пока не ошибался. Но полагаться
+# на эвристику там, где ошибка означает молча битый woff2 на проде, не
+# стоит: подмена шрифта на запасной с подогнанными метриками не сдвинет
+# вёрстку, поэтому поломку было бы видно не сразу.
+#
+# Явно помечаем бинарные типы, чтобы конвертация переводов строк к ним
+# не применялась ни при каких настройках клиента.
+*.woff2 binary
+*.woff  binary
+*.ttf   binary
+*.otf   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.mp4   binary
+*.webm  binary
+*.mov   binary
+*.pdf   binary
+*.zip   binary
+
+# Текстовые типы нормализуем к LF в репозитории
+*.html  text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.xml   text eol=lf
+*.txt   text eol=lf
