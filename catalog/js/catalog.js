@@ -2,9 +2,14 @@
 (function () {
   'use strict';
 
-  /* ── Фильтры ──────────────────────────────────────────────── */
+  /* ── Фильтры ──────────────────────────────────────────────────
+     Хабы «Буран» и «Промышленные котлы» пользуются той же левой
+     рейкой, что и витрина /catalog/: те же классы .chip / .on /
+     .shop-count. Раньше здесь была своя верхняя полоса .filter-pill
+     со своим активным классом — фильтры выглядели и вели себя
+     по-разному в зависимости от того, на какой ты странице. */
   function initFilters() {
-    const pills = document.querySelectorAll('.filter-pill');
+    const pills = document.querySelectorAll('.chip[data-filter-type]');
     if (!pills.length) return;
 
     // Состояние активных фильтров по типу
@@ -15,11 +20,11 @@
         const type  = pill.dataset.filterType;
         const value = pill.dataset.filterValue;
 
-        // Снять активность с остальных пилюль того же типа
-        document.querySelectorAll('.filter-pill[data-filter-type="' + type + '"]')
-          .forEach(function (p) { p.classList.remove('is-active'); });
+        // Снять активность с остальных пунктов того же типа
+        document.querySelectorAll('.chip[data-filter-type="' + type + '"]')
+          .forEach(function (p) { p.classList.remove('on'); });
 
-        pill.classList.add('is-active');
+        pill.classList.add('on');
 
         if (value === 'all') {
           delete active[type];
@@ -31,32 +36,74 @@
       });
     });
 
+    const cards = [].slice.call(document.querySelectorAll('.prod-card'));
+    const grid  = document.querySelector('.prod-grid');
+
+    function matches(card, state) {
+      return Object.keys(state).every(function (type) {
+        const v = card.dataset[type];
+        if (!v) return false;
+        // Поддержка множественных значений через запятую (напр. "газ,мазут")
+        return v.split(',').map(function (x) { return x.trim().toLowerCase(); })
+                .indexOf(state[type].toLowerCase()) !== -1;
+      });
+    }
+
     function applyFilters() {
-      const cards = document.querySelectorAll('.prod-card');
       cards.forEach(function (card) {
-        let visible = true;
-        Object.keys(active).forEach(function (type) {
-          const cardValue = card.dataset[type]; // e.g. data-fuel, data-loading
-          if (!cardValue) return;
-          // Поддержка множественных значений через запятую (напр. "газ,мазут")
-          const values = cardValue.split(',').map(function (v) { return v.trim().toLowerCase(); });
-          if (!values.includes(active[type].toLowerCase())) {
-            visible = false;
-          }
-        });
-        card.classList.toggle('is-hidden', !visible);
+        card.classList.toggle('is-hidden', !matches(card, active));
+      });
+      const visible = cards.filter(function (c) { return !c.classList.contains('is-hidden'); }).length;
+
+      /* Счётчики у пунктов пересчитываются от ОСТАЛЬНЫХ активных
+         фасетов: при выбранном «Газ / Мазут» строка «Загрузка» раньше
+         продолжала обещать «Ручная 3», а клик по ней давал ноль. */
+      pills.forEach(function (pill) {
+        const small = pill.querySelector('small');
+        if (!small) return;
+        const type = pill.dataset.filterType, value = pill.dataset.filterValue;
+        const probe = {};
+        Object.keys(active).forEach(function (k) { if (k !== type) probe[k] = active[k]; });
+        if (value !== 'all') probe[type] = value;
+        small.textContent = cards.filter(function (c) { return matches(c, probe); }).length;
       });
 
-      // Обновить счётчик, если есть
-      const countEl = document.querySelector('.prod-section__count');
+      /* «Показано: N» — та же формулировка, что в витрине. Прежний код
+         клеил «серий» к любому числу и на хабе котлов выдавал
+         «7 серий» вместо «7 семейств». */
+      const countEl = document.querySelector('.shop-count');
       if (countEl) {
-        const total   = document.querySelectorAll('.prod-card').length;
-        const visible = document.querySelectorAll('.prod-card:not(.is-hidden)').length;
-        countEl.textContent = visible === total
-          ? total + ' серий'
-          : visible + ' из ' + total;
+        countEl.textContent = 'Показано: ' + visible +
+          (visible === cards.length ? '' : ' из ' + cards.length);
       }
+
+      pills.forEach(function (p) {
+        p.setAttribute('aria-pressed', String(p.classList.contains('on')));
+      });
+
+      if (grid) showEmpty(grid, visible === 0, function () {
+        Object.keys(active).forEach(function (k) { delete active[k]; });
+        pills.forEach(function (p) { p.classList.toggle('on', p.dataset.filterValue === 'all'); });
+        applyFilters();
+      });
     }
+
+    applyFilters();
+  }
+
+  /* Пустая выдача — общий блок для витрины и хабов */
+  function showEmpty(grid, on, reset) {
+    let box = grid.querySelector('.shop-empty');
+    if (!on) { if (box) box.remove(); return; }
+    if (box) return;
+    box = document.createElement('div');
+    box.className = 'shop-empty';
+    box.innerHTML = '<b>Под эти условия ничего не нашлось</b>' +
+      'Снимите один из фильтров или позвоните — подберём по вашим параметрам: ' +
+      '<a href="tel:+78007078114">+7 (800) 707-81-14</a>' +
+      '<button type="button">Сбросить фильтры</button>';
+    box.querySelector('button').addEventListener('click', reset);
+    grid.appendChild(box);
   }
 
   /* ── Сравнение ────────────────────────────────────────────── */
@@ -120,55 +167,89 @@
     const nav = document.querySelector('.tab-nav');
     if (!nav) return;
 
+    function activate(target, pushHash) {
+      if (!nav.querySelector('a[data-tab="' + target + '"]')) return false;
+      nav.querySelectorAll('a[data-tab]').forEach(function (l) {
+        l.classList.toggle('is-active', l.dataset.tab === target);
+      });
+      document.querySelectorAll('.tab-panel').forEach(function (panel) {
+        panel.classList.toggle('is-active', panel.dataset.tab === target);
+      });
+      if (pushHash && history.replaceState) history.replaceState(null, '', '#' + target);
+      return true;
+    }
+
     nav.querySelectorAll('a[data-tab]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = link.dataset.tab;
-
-        // Переключить активную вкладку в nav
-        nav.querySelectorAll('a[data-tab]').forEach(function (l) {
-          l.classList.remove('is-active');
-        });
-        link.classList.add('is-active');
-
-        // Показать нужную панель
-        document.querySelectorAll('.tab-panel').forEach(function (panel) {
-          panel.classList.toggle('is-active', panel.dataset.tab === target);
-        });
+        activate(link.dataset.tab, true);
       });
     });
 
+    /* Прямая ссылка вида …/07-01-….html#specs должна открывать эту
+       вкладку. Панелям выданы id — якорь резолвится, а нужную панель
+       включаем здесь: CSS-правилом :target их показалось бы две. */
+    if (location.hash && activate(location.hash.slice(1), false)) return;
+
     // Активировать первую вкладку при загрузке, если ещё нет активных
-    const hasActive = nav.querySelector('a[data-tab].is-active');
-    if (!hasActive) {
+    if (!nav.querySelector('a[data-tab].is-active')) {
       const first = nav.querySelector('a[data-tab]');
-      if (first) first.click();
+      if (first) activate(first.dataset.tab, false);
     }
   }
 
-  /* ── Мобильное меню ───────────────────────────────────────── */
+  /* ── Мобильное меню ─────────────────────────────────────────
+     Раскрывает отдельную панель #navMobileMenu под шапкой — тот же
+     механизм, что на главной. Раньше здесь разворачивался сам
+     .nav-links в полноэкранный оверлей, и меню открывалось
+     по-разному в зависимости от того, на какой ты странице. */
   function initMobileNav() {
-    const toggle  = document.querySelector('.nav-toggle');
-    const navList = document.querySelector('.nav-links');
-    if (!toggle || !navList) return;
+    const toggle = document.querySelector('.nav-toggle');
+    const menu   = document.getElementById('navMobileMenu');
+    if (!toggle || !menu) return;
 
     toggle.addEventListener('click', function () {
       const expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
-      navList.classList.toggle('is-open', !expanded);
+      menu.classList.toggle('open', !expanded);
     });
 
     // Закрыть при клике по ссылке
-    navList.querySelectorAll('a').forEach(function (a) {
+    menu.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         toggle.setAttribute('aria-expanded', 'false');
-        navList.classList.remove('is-open');
+        menu.classList.remove('open');
+      });
+    });
+
+    // Esc закрывает мега-меню при клавиатурной навигации:
+    // blur снимает :focus-within → панель прячется
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      const a = document.activeElement;
+      if (a && a.closest && a.closest('.mm-host')) a.blur();
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('open');
+    });
+  }
+
+  /* ── Клавиатура на горизонтальной полосе фильтров ────────────
+     ≤1024px ряд чипов прокручивается вбок и большая часть пунктов
+     за краем. Chrome доскроллит только полностью невидимый элемент,
+     поэтому при Tab каждый второй чип оставался полуобрезанным. */
+  function initChipFocusScroll() {
+    document.querySelectorAll('.chip-row').forEach(function (row) {
+      row.addEventListener('focusin', function (e) {
+        if (row.scrollWidth <= row.clientWidth + 1) return;
+        if (!e.target.classList.contains('chip')) return;
+        e.target.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
       });
     });
   }
 
   /* ── Инициализация ────────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', function () {
+    initChipFocusScroll();
     initFilters();
     initCompare();
     initTabs();
@@ -334,39 +415,102 @@
   });
 })();
 
-/* ── ИЗКО одностраничный каталог: scroll-spy для .sec-rail ── */
+/* scroll-spy рейки разделов удалён вместе с самой рейкой (2026-07-29) */
+
+/* ── Карточка-лайтбокс для блоков без собственной страницы ─────────────
+   На /catalog/izko/ у рядов .srow и карточек .scard есть фотография,
+   заголовок и описание — но кликать было не по чему: отдельных страниц
+   у этой линейки нет (шесть старых подстраниц отдают 301 на якоря этой
+   же страницы, ссылаться туда — петля). Блок открывает лайтбокс с
+   крупным фото, описанием и теми же двумя действиями, что в карточке.
+   Разметка окна повторяет #prodView витрины, чтобы стили .pv__* были
+   общими. На /catalog/ не включается — там свой обработчик. */
 (function () {
-  var rail = document.querySelector('.sec-rail');
-  if (!rail) return;                                     /* другие страницы каталога: no-op */
-  var motionOK = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var list = rail.querySelector('.sec-rail__list');
-  var links = {};
-  rail.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    links[a.getAttribute('href').slice(1)] = a;
-  });
-  /* replaceState только после первого скролла пользователя (или если
-     пришли уже с хэшем) — иначе чистый заход на /catalog/izko/ сразу
-     получал бы #vodosnabzhenie в адресную строку */
-  var armed = !!location.hash;
-  window.addEventListener('scroll', function () { armed = true; }, { passive: true, once: true });
-  var cur = null;
-  function activate(id) {
-    if (id === cur || !links[id]) return;
-    cur = id;
-    rail.querySelectorAll('a').forEach(function (a) { a.classList.remove('is-active'); });
-    var link = links[id];
-    link.classList.add('is-active');
-    if (list && list.scrollWidth > list.clientWidth) {   /* мобильный автоцентр — скроллим РЕЙКУ, не страницу */
-      list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: motionOK ? 'smooth' : 'auto' });
+  if (document.getElementById('prodView')) return;          /* витрина: свой лайтбокс */
+  var blocks = [].filter.call(
+    document.querySelectorAll('.srow, .scard'),
+    function (b) { return !b.querySelector('.srow__link') && b.querySelector('h3'); });
+  if (!blocks.length) return;
+
+  var pv = document.createElement('div');
+  pv.className = 'pv'; pv.id = 'blockView'; pv.hidden = true;
+  pv.innerHTML =
+    '<div class="pv__backdrop" data-close></div>' +
+    '<div class="pv__panel" role="dialog" aria-modal="true" aria-label="Карточка товара">' +
+      '<button class="pv__x" type="button" data-close aria-label="Закрыть">&times;</button>' +
+      '<div class="pv__media"></div>' +
+      '<div class="pv__info">' +
+        '<span class="pv__brand">ИЗКО</span>' +
+        '<h3 class="pv__name"></h3>' +
+        '<div class="pv__meta"></div>' +
+        '<p class="pv__desc"></p>' +
+        '<div class="pv__cta"></div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(pv);
+
+  var media = pv.querySelector('.pv__media'),
+      name  = pv.querySelector('.pv__name'),
+      meta  = pv.querySelector('.pv__meta'),
+      desc  = pv.querySelector('.pv__desc'),
+      cta   = pv.querySelector('.pv__cta');
+  var opener = null;
+
+  function open(block) {
+    var img = block.querySelector('img');
+    media.innerHTML = '';
+    if (img) {
+      var m = document.createElement('img');
+      m.src = img.currentSrc || img.src;
+      m.alt = img.getAttribute('alt') || '';
+      media.appendChild(m);
+    } else {
+      var tile = block.querySelector('.p-tile');
+      media.innerHTML = '<div class="pv__ph"><span class="pv__ph-sub"></span>' +
+        '<span class="pv__ph-note">Фото добавляется</span></div>';
+      media.querySelector('.pv__ph-sub').textContent =
+        tile ? tile.textContent.trim() : '';
     }
-    if (armed && history.replaceState) history.replaceState(null, '', '#' + id);
+    name.textContent = block.querySelector('h3').textContent.trim();
+    var m2 = block.querySelector('.p-meta');
+    meta.innerHTML = m2 ? m2.innerHTML : '';
+    var p = block.querySelector('.srow__body > p, .scard__body > p');
+    desc.textContent = p ? p.textContent.trim() : '';
+    cta.innerHTML = '';
+    [].forEach.call(block.querySelectorAll('.srow__cta a'), function (a) {
+      var c = a.cloneNode(true);
+      c.className = /p-call/.test(a.className) ? 'pv__call' : 'pv__page';
+      cta.appendChild(c);
+    });
+    opener = block;
+    pv.hidden = false;
+    document.body.style.overflow = 'hidden';
+    pv.querySelector('.pv__x').focus();
   }
-  if (!('IntersectionObserver' in window)) return;       /* рейка остаётся статичной, якоря работают */
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) activate(en.target.id); });
-  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 }); /* полоса в середине вьюпорта — активен ровно один раздел */
-  document.querySelectorAll('.sec[id]').forEach(function (s) { spy.observe(s); });
-  window.addEventListener('scroll', function () {        /* хвост страницы: короткая секция 06 может не попасть в полосу */
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) activate('dop-oborudovanie');
-  }, { passive: true });
+
+  function close() {
+    pv.hidden = true;
+    document.body.style.overflow = '';
+    if (opener) { opener.focus(); opener = null; }
+  }
+
+  blocks.forEach(function (b) {
+    b.tabIndex = 0;
+    b.setAttribute('role', 'button');
+    var h = b.querySelector('h3');
+    b.setAttribute('aria-label', h.textContent.trim() + ' — подробнее');
+    b.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;            /* «Запросить цену» остаётся собой */
+      open(b);
+    });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target !== b) return;
+      e.preventDefault();
+      open(b);
+    });
+  });
+
+  pv.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pv.hidden) close(); });
 })();

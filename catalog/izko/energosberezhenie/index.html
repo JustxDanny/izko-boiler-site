@@ -50,24 +50,64 @@
 <body>
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 
-<!-- Навигация -->
+<!-- ═══ ГЛОБАЛЬНАЯ ШАПКА — идентична на всех страницах сайта ═══
+     Порядок и подписи менять только здесь + в index.html разом. -->
 <nav class="site-nav">
   <div class="site-nav__inner">
-    <a class="logo" href="/">
-      <img src="/img/logo-icon.png" alt="ИЗКО" class="logo-ico" width="32" height="32">
+    <a class="logo" href="/" aria-label="ИЗКО — на главную">
+      <img src="/img/logo-icon.png" alt="" aria-hidden="true" class="logo-ico" width="32" height="32">
       <span class="logo-mark">ИЗ<em>КО</em></span>
     </a>
     <ul class="nav-links">
-      <li><a href="/">Главная</a></li>
-      <li><a href="/catalog/">Каталог</a></li>
+      <li class="mm-host">
+        <a href="/catalog/" aria-haspopup="true">Каталог <span class="mm-caret" aria-hidden="true">&#9662;</span></a>
+        <div class="mm-panel">
+          <div class="mm-col">
+            <span class="mm-hd">Богатырь · тепло</span>
+            <a href="/catalog/?family=bogatyr">Вся линейка Богатырь</a>
+            <a href="/catalog/kotelnye/">Котельные «Буран»</a>
+            <a href="/catalog/kotly/">Промышленные котлы</a>
+          </div>
+          <div class="mm-col">
+            <span class="mm-hd">ИЗКО · коммунальное</span>
+            <a href="/catalog/?family=izko">Вся линейка ИЗКО</a>
+            <a href="/catalog/izko/#vodosnabzhenie">Водоснабжение</a>
+            <a href="/catalog/izko/#vodootvedenie">Водоотведение</a>
+            <a href="/catalog/izko/#metallokonstrukcii">Металлоконструкции</a>
+            <a href="/catalog/izko/#blagoustrojstvo">Благоустройство</a>
+            <a href="/catalog/izko/#energosberezhenie">Энергосбережение</a>
+            <a href="/catalog/izko/#dop-oborudovanie">Доп. оборудование</a>
+          </div>
+          <div class="mm-col mm-col--cta">
+            <span class="mm-hd">Не нашли своё?</span>
+            <a href="/catalog/">Весь каталог →</a>
+            <a href="tel:+78007078114" class="mm-tel">8 800 707-81-14</a>
+            <span class="mm-note">Звонок по России бесплатный</span>
+          </div>
+        </div>
+      </li>
+      <li><a href="/#about">Производство</a></li>
       <li><a href="/#contact">Контакты</a></li>
     </ul>
-    <a class="nav-phone" href="tel:+78007078114">+7 (800) 707-81-14</a>
-    <button class="nav-toggle" aria-label="Меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-r">
+      <a class="nav-phone" href="tel:+78007078114">+7 (800) 707-81-14</a>
+      <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+        <span class="theme-toggle-icon">&#9728;&#65039;</span>
+        <span class="theme-toggle-lbl">Светлая</span>
+      </button>
+      <a class="nav-cta" href="/#contact">Заказать звонок</a>
+      <button class="nav-toggle" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
+<div class="nav-mobile-menu" id="navMobileMenu">
+  <a href="/catalog/">Каталог</a>
+  <a href="/#about">Производство</a>
+  <a href="/#contact">Контакты</a>
+  <a href="/#contact" class="mob-cta">Заказать звонок</a>
+</div>
 
 <!-- Шапка страницы -->
 <header class="cat-head">
@@ -99,7 +139,6 @@
                loading="lazy"
                style="width:100%;height:100%;object-fit:cover;">
         </div>
-        <span class="cat-hub__card-code">ПОД ЗАКАЗ</span>
         <h2>Вводные распределительные устройства (ВРУ)</h2>
         <p>ВРУ предназначены для приёма и распределения электрической энергии в системах электроснабжения. Производятся под заказ с учётом технических требований объекта.</p>
         <span class="cat-hub__card-cta">Запросить цену</span>
@@ -112,7 +151,11 @@
 <!-- CTA-полоса -->
 <section class="cta-band">
   <div class="container">
-    <h2>Нужна консультация?</h2>
+    <a class="cta-band__home" href="#top" aria-label="Наверх страницы">
+      <img src="/img/logo-icon.png" alt="" aria-hidden="true" width="44" height="44">
+      <span class="logo-mark">ИЗ<em>КО</em></span>
+    </a>
+      <h2>Нужна консультация?</h2>
     <p>Наши специалисты подберут оборудование под ваши задачи и объект.</p>
     <div class="cta-band__actions">
       <a class="btn-primary" href="tel:+78007078114">Позвонить</a>
@@ -120,37 +163,13 @@
     </div>
   </div>
 </section>
-
-<!-- Подвал -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="site-footer__grid">
-      <div class="site-footer__brand">
-        <a class="logo" href="/"><span class="logo-mark">ИЗ<em>КО</em></span></a>
-        <p class="site-footer__tagline">Промышленное оборудование собственного производства. Ижевск, с 2013 года.</p>
-      </div>
-      <div>
-        <p class="site-footer__heading">Каталог</p>
-        <ul class="site-footer__links">
-          <li><a href="/catalog/">Все категории</a></li>
-          <li><a href="/catalog/bogatyr/">Богатырь</a></li>
-          <li><a href="/catalog/izko/">ИЗКО</a></li>
-        </ul>
-      </div>
-      <div class="site-footer__contact">
-        <p class="site-footer__heading">Контакты</p>
-        <p><a href="tel:+78007078114">+7 (800) 707-81-14</a></p>
-        <p><a href="mailto:info@izko18.ru">info@izko18.ru</a></p>
-        <p>г. Ижевск,<br>Воткинское шоссе, 284/4</p>
-      </div>
-    </div>
-    <div class="site-footer__bottom">
-      <span class="site-footer__copy">© 2013–2026 ООО ИЗКО</span>
-      <a href="/" class="site-footer__copy">На главную</a>
-    </div>
+<!-- Узкая правовая полоса — тот же текст, что в подвале главной -->
+<footer class="site-legal">
+  <div class="container site-legal__inner">
+    <p>&copy; 2013&ndash;2026 ИЗКО &middot; Ижевский завод коммунального оборудования<br>г. Ижевск УР, Воткинское шоссе 284/4</p>
+    <p>Продукция сертифицирована<br>Сварочное пр-во аттестовано НАКС</p>
   </div>
 </footer>
-
 <script src="../../js/catalog.js"></script>
 </body>
 </html>

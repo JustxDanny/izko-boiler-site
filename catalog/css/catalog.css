@@ -25,6 +25,13 @@
   --font-display: 'Oswald', sans-serif;
   --font-body:    'Manrope', 'PT Sans', sans-serif;
   --nav-h:        60px;
+
+  /* Шкала заголовков — одна на весь каталог. До этого H1 гулял по
+     страницам (53,2 / 60,8 / 45,6px), а один и тот же уровень H2 имел
+     пять разных значений. */
+  --h1:           clamp(2rem, 5vw, 3.2rem);
+  --h2:           clamp(1.5rem, 2.4vw, 2.1rem);
+
   --r:            6px;
   --r-lg:         12px;
   --trans:        0.22s ease;
@@ -213,24 +220,141 @@ input, select { font: inherit; }
   gap: 1.75rem;
 }
 
-/* Мобильное меню */
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-    position: fixed;
-    inset: var(--nav-h) 0 0 0;
-    background: var(--bg2);
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 36px;
-    z-index: 890;
-  }
-  .nav-links.is-open { display: flex; }
-  .nav-links a { font-size: 1.25rem; }
+/* Кнопка «Заказать звонок» — копия .cta с главной, значение в значение:
+   шапка обязана выглядеть одинаково на всех страницах сайта. */
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.70rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 0.55rem 1.6rem;
+  background: var(--gold); color: #0B0D12;
+  border: none; border-radius: 40px;
+  cursor: pointer; transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.nav-cta:hover {
+  background: var(--gold-lt);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(201, 164, 53, 0.35);
+}
+
+/* ── Мега-меню «Каталог» ────────────────────────────────────
+   Порт из index.html: пункт «Каталог» раскрывается одинаково на
+   главной и в каталоге. Десктоп-только — ≤1060px список скрыт,
+   работает выпадающее мобильное меню. */
+.mm-host { position: relative; }
+.mm-caret {
+  display: inline-block; font-size: .7em; margin-left: 2px;
+  transition: transform .25s ease; vertical-align: 1px;
+}
+.mm-host:focus-within .mm-caret { transform: rotate(180deg); }
+.mm-panel {
+  position: absolute; top: calc(100% + 16px); left: -24px; z-index: 999;
+  display: flex; gap: 36px;
+  padding: 24px 28px;
+  background: var(--card);
+  border: 1px solid var(--border-g);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  opacity: 0; visibility: hidden;
+  transform: translateY(10px) scale(.985);
+  transform-origin: top left;
+  transition: opacity .24s ease, transform .24s cubic-bezier(.22,.61,.36,1),
+              visibility 0s linear .24s;
+}
+.mm-panel::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+.mm-panel::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, var(--gold), rgba(201,164,53,0) 70%);
+}
+@media (hover: hover) {
+  .mm-host:hover .mm-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .mm-host:hover .mm-caret { transform: rotate(180deg); }
+}
+.mm-host:focus-within .mm-panel {
+  opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+}
+.mm-col { display: flex; flex-direction: column; gap: 2px; min-width: 175px; }
+.mm-hd {
+  font-family: var(--font-display);
+  font-size: .66rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px; white-space: nowrap;
+}
+.mm-panel .mm-col a {
+  font-size: .85rem; color: var(--muted-lt); white-space: nowrap;
+  padding: 5px 0; border-left: 2px solid transparent;
+  transition: color .2s, padding-left .25s, border-color .25s;
+}
+.mm-panel .mm-col a:hover {
+  color: var(--gold); padding-left: 10px; border-left-color: var(--gold);
+}
+.mm-col--cta { border-left: 1px solid var(--border); padding-left: 30px; }
+.mm-tel {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.15rem !important; color: var(--text) !important;
+  margin-top: 4px;
+}
+.mm-panel .mm-col a.mm-tel:hover { padding-left: 0; border-left-color: transparent; color: var(--gold) !important; }
+.mm-note { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+
+/* ── Мобильное меню ─────────────────────────────────────────
+   Выпадающая панель под шапкой — как на главной (был полноэкранный
+   оверлей, из-за чего меню открывалось по-разному на разных
+   страницах). Порог 1060px = порог, на котором прячется список. */
+.nav-mobile-menu {
+  display: none; position: fixed;
+  top: var(--nav-h); left: 0; right: 0; z-index: 899;
+  background: rgb(11,13,18);
+  border-bottom: 1px solid var(--border-g);
+  padding: 0.4rem 1.5rem 1.25rem;
+  flex-direction: column;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a {
+  font-family: var(--font-body);
+  font-size: 0.92rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+}
+.nav-mobile-menu a:last-child { border-bottom: none; }
+.nav-mobile-menu a:hover,
+.nav-mobile-menu a:active { color: var(--text); }
+.nav-mobile-menu .mob-cta {
+  margin-top: 0.75rem; text-align: center;
+  color: #0B0D12; border: none;
+  background: var(--gold);
+  padding: 0.75rem 1.6rem;
+  border-radius: 40px;
+  font-weight: 700;
+}
+[data-theme="light"] .nav-mobile-menu { background: rgba(237,238,246,0.97); }
+[data-theme="light"] .nav-mobile-menu a { color: var(--muted); border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .nav-mobile-menu .mob-cta { color: #0B0D12; }
+
+@media (max-width: 1060px) {
+  .nav-links { display: none; }
+  .mm-panel, .mm-caret { display: none; }
   .nav-toggle { display: flex; }
+}
+/* Шапка не сжимается: логотип + три пункта + телефон + тема + кнопка
+   складываются в 1227px, а список появляется уже с 1061px. На
+   1061–1246px «Заказать звонок» уезжала за правый край — и молча, без
+   скролла, потому что шапка position:fixed. Ниже 1250px кнопку прячем:
+   телефон рядом остаётся, а на ≤1060 её дублирует мобильное меню. */
+@media (max-width: 1249px) { .nav-cta { display: none; } }
+@media (max-width: 768px) {
   .nav-phone { display: none; }
+  .nav-r { gap: 0.75rem; }
   .theme-toggle-lbl { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-panel, .mm-caret, .mm-panel .mm-col a, .nav-cta { transition: none; }
 }
 
 /* ── Хлебные крошки ────────────────────────────────────────── */
@@ -260,7 +384,7 @@ input, select { font: inherit; }
 }
 .cat-head h1 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: var(--h1);
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.15;
@@ -306,13 +430,6 @@ input, select { font: inherit; }
   border-color: var(--border-g);
   transform: translateY(-3px);
 }
-.cat-hub__card-code {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  color: var(--gold);
-  margin-bottom: 12px;
-}
 .cat-hub__card h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
@@ -347,8 +464,12 @@ input, select { font: inherit; }
 }
 
 /* ═══ ЕДИНАЯ ВИТРИНА (/catalog/ одностраничный) ═══════════ */
-.shop-head { padding: 2.2rem 0 1rem; }
-.shop-head h1 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.8rem); }
+/* Шапка витрины единственная не отступала от фиксированной панели:
+   хлебные крошки лежали на 18px ПОД ней и были не видны вообще.
+   Отступ сверху теперь такой же, как у .cat-head. */
+.shop-head { padding: calc(var(--nav-h) + 56px) 0 1rem; }
+.shop-head h1 { font-family: var(--font-display); font-size: var(--h1);
+  font-weight: 700; letter-spacing: .04em; line-height: 1.15; }
 .shop-head h1 em { font-style: normal; color: var(--gold); }
 .shop-head .lede { color: var(--muted-lt); margin-top: .5rem; max-width: 680px; }
 .shop-head .lede a { color: var(--gold); text-decoration: none; }
@@ -396,9 +517,15 @@ input, select { font: inherit; }
 .p-tile { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: .3rem;
   background: radial-gradient(120% 120% at 30% 20%, #1d212b 0%, #12151c 60%, #0e1117 100%); }
-.p-tile .tile-code { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700;
-  color: var(--gold); letter-spacing: .06em; }
-.p-tile .tile-sub { font-size: .72rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+/* Артикул (07.01 и т.п.) с плитки-заглушки снят вместе с остальными
+   кодами — подпись осталась одна, поэтому выросла до заголовка.
+   clamp + перенос: на двухколоночной мобильной сетке плитка ~165px,
+   и «ПРОМЫШЛЕННЫЕ КОТЛЫ» одной строкой вылезало за её края. */
+.p-tile .tile-sub { font-family: var(--font-display);
+  font-size: clamp(.72rem, 3.2vw, 1.05rem); font-weight: 600;
+  letter-spacing: .12em; color: var(--muted-lt); text-transform: uppercase;
+  text-align: center; line-height: 1.35; padding: 0 .9rem;
+  max-width: 100%; overflow-wrap: anywhere; }
 [data-theme="light"] .p-tile { background: radial-gradient(120% 120% at 30% 20%, #edeae2 0%, #e2ded4 60%, #d8d3c8 100%); }
 .p-brand { position: absolute; top: 10px; left: 10px; font-size: .66rem; letter-spacing: .12em;
   text-transform: uppercase; background: rgba(11,13,18,.72); color: var(--gold);
@@ -450,57 +577,6 @@ input, select { font: inherit; }
   body:has(.call-strip) { padding-bottom: 58px; }
 }
 
-/* ── Фильтр-бар ────────────────────────────────────────────── */
-.filter-section {
-  padding-block: 32px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg2);
-  position: sticky;
-  top: var(--nav-h);
-  z-index: 50;
-}
-.filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: center;
-}
-.filter-group + .filter-group { margin-top: 12px; }
-.filter-group__label {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  text-transform: uppercase;
-  min-width: 72px;
-}
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.filter-pill {
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  padding-inline: 14px;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  background: transparent;
-  font-size: 0.82rem;
-  font-family: var(--font-body);
-  color: var(--muted-lt);
-  transition: background var(--trans), border-color var(--trans), color var(--trans);
-}
-.filter-pill:hover {
-  border-color: var(--gold-dp);
-  color: var(--text);
-}
-.filter-pill.is-active {
-  background: var(--gold-dim);
-  border-color: var(--gold);
-  color: var(--gold-lt);
-}
-
 /* ── Сетка продуктов ───────────────────────────────────────── */
 .prod-section {
   padding-block: 56px;
@@ -513,13 +589,9 @@ input, select { font: inherit; }
 }
 .prod-section__title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--h2);
   font-weight: 600;
   letter-spacing: 0.04em;
-}
-.prod-section__count {
-  font-size: 0.82rem;
-  color: var(--muted);
 }
 .prod-grid {
   display: grid;
@@ -555,6 +627,20 @@ input, select { font: inherit; }
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
+/* карточки, где вместо схематичной иконки стоит настоящий снимок */
+.prod-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.prod-card:hover .prod-card__img img { transform: scale(1.05); }
+
+/* Кликабельна вся карточка — тот же stretched-link, что у .srow/.scard.
+   Условие :not([href="#"]) намеренное: пока ссылка-заглушка, растягивать
+   её нельзя, иначе клик по карточке прыгал бы в начало страницы. */
+.prod-card { position: relative; }
+.prod-card:has(.prod-card__link:not([href="#"]):not([href=""])) { cursor: pointer; }
+.prod-card__link:not([href="#"]):not([href=""])::after {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+}
+.compare-check { position: relative; z-index: 2; }
+.prod-card:has(.prod-card__link:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
 .prod-card__img img { width: 100%; height: 100%; object-fit: cover; }
 .prod-card__img-placeholder {
   display: flex;
@@ -566,14 +652,6 @@ input, select { font: inherit; }
   width: 48px; height: 48px;
   opacity: 0.18;
 }
-.prod-card__img-code {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0.12em;
-}
-
 .prod-card__body {
   padding: 20px 22px 16px;
   flex: 1;
@@ -642,6 +720,10 @@ input, select { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* wrap + gap: на двухколоночной мобильной сетке карточка ~161px, и
+     пара «Подробнее» + «Сравнить» вылезала за её правый край */
+  flex-wrap: wrap;
+  gap: 8px 12px;
   border-top: 1px solid var(--border);
   padding-top: 14px;
   margin-top: auto;
@@ -759,14 +841,15 @@ input, select { font: inherit; }
   .prod-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
-  .prod-grid { grid-template-columns: 1fr; }
-  .filter-group { gap: 12px; }
+  /* Две колонки, как в витрине: одна и та же карточка не должна быть
+     728px шириной на хабе и 353px на /catalog/ при том же вьюпорте. */
+  .prod-grid { grid-template-columns: repeat(2, 1fr); }
   .prod-section { padding-block: 36px; }
 }
 
 /* ── PDP — Hero ────────────────────────────────────────────── */
 .pdp-head {
-  padding-top: calc(var(--nav-h) + 48px);
+  padding-top: calc(var(--nav-h) + 56px);
   padding-bottom: 0;
   background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
 }
@@ -807,7 +890,7 @@ input, select { font: inherit; }
 }
 .pdp-hero__name {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: var(--h1);
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.1;
@@ -899,7 +982,14 @@ input, select { font: inherit; }
   gap: 0;
   border-bottom: 2px solid var(--border);
   margin-bottom: 36px;
+  /* четыре вкладки на 375px давали 401px и растягивали ВСЮ страницу
+     (шапка уезжала следом). Скроллим сам ряд вкладок, не документ. */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-nav a { flex: 0 0 auto; }
 .tab-nav a {
   display: inline-block;
   padding: 14px 24px;
@@ -918,6 +1008,10 @@ input, select { font: inherit; }
 
 .tab-panel { display: none; }
 .tab-panel.is-active { display: block; }
+/* Ссылки вкладок вели на #desc / #specs / #apply, которых на странице не
+   существовало — работал только JS-перехват клика. Панелям выданы эти id;
+   открытие нужной по хэшу разбирает initTabs (правило :target здесь
+   показало бы ДВЕ панели сразу — активную по разметке и целевую). */
 
 .pdp-body { padding-block: 56px; }
 .pdp-desc {
@@ -1048,10 +1142,14 @@ input, select { font: inherit; }
   .pdp-mobile-cta { display: flex; }
   .pdp-mobile-cta .btn-primary,
   .pdp-mobile-cta .btn-secondary {
-    flex: 1;
+    /* min-width:0 обязателен: без него flex-элемент не сжимается уже
+       своего содержимого, и пара кнопок выносила полосу за 375px */
+    flex: 1 1 0; min-width: 0;
     justify-content: center;
-    padding-inline: 14px;
-    font-size: 0.82rem;
+    padding-inline: 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
   }
   .pdp-hero { grid-template-columns: 1fr; gap: 28px; }
   .pdp-hero__visual { aspect-ratio: 16/9; }
@@ -1106,7 +1204,7 @@ input, select { font: inherit; }
 }
 .cta-band h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: var(--h2);
   font-weight: 600;
   margin-bottom: 12px;
 }
@@ -1125,7 +1223,67 @@ input, select { font: inherit; }
   flex-wrap: wrap;
 }
 
-/* ── Подвал ────────────────────────────────────────────────── */
+/* ── Финал страницы: CTA-полоса + логотип «наверх» ───────────
+   Большой подвал (три колонки ссылок, адрес, копирайт) снят
+   2026-07-29 — на каталожных страницах это был экран текста,
+   который никто не дочитывает. Осталась CTA-полоса; логотип
+   слева возвращает к началу. #top — якорь документа по
+   умолчанию (спец-случай в HTML), поэтому JS не нужен. */
+.cta-band { position: relative; padding-block: 64px 76px; border-top: 1px solid var(--border); }
+.cta-band > .container { position: relative; }
+.cta-band__home {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: .5rem;
+  text-decoration: none; opacity: .85;
+  transition: opacity .3s ease;
+}
+.cta-band__home:hover { opacity: 1; }
+.cta-band__home img { display: block; width: 44px; height: auto; transition: transform .35s ease; }
+.cta-band__home:hover img { transform: rotate(18deg); }
+.cta-band__home .logo-mark { font-size: 1.3rem; border-bottom-width: 3px; padding-bottom: .12rem; }
+.cta-band__home:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 6px; }
+
+/* Сплит-вариант (одностраничник ИЗКО) выровнен по левому краю —
+   абсолютный логотип лёг бы прямо на заголовок. Ставим над ним. */
+.cta-band--split .cta-band__home {
+  position: static; transform: none; margin-bottom: 26px;
+}
+
+/* ≤1024: заголовок дорастает до логотипа — уводим логотип в поток
+   над текстом (по центру, как и вся полоса). */
+@media (max-width: 1024px) {
+  .cta-band__home {
+    position: static; transform: none;
+    display: flex; justify-content: center;
+    margin-bottom: 26px;
+  }
+  .cta-band--split .cta-band__home { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-band__home, .cta-band__home img { transition: none; }
+  .cta-band__home:hover img { transform: none; }
+}
+
+/* Правовая полоса — один в один с подвалом главной (её Daniel
+   утвердил как есть), чтобы низ страницы совпадал на всём сайте.
+   Логотипа здесь нет: он стоит выше, в CTA-полосе, и ведёт наверх. */
+.site-legal {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding-block: 22px;
+}
+.site-legal__inner {
+  display: flex; justify-content: space-between;
+  gap: 10px 40px; flex-wrap: wrap;
+}
+.site-legal p { font-size: .85rem; color: var(--muted); line-height: 1.8; margin: 0; }
+.site-legal p:last-child { text-align: right; }
+@media (max-width: 700px) {
+  .site-legal__inner { justify-content: center; }
+  .site-legal p, .site-legal p:last-child { text-align: center; }
+}
+
+/* ── Подвал (используется только демо-страницами /catalog/demo-*) ── */
 .site-footer {
   background: var(--bg2);
   border-top: 1px solid var(--border);
@@ -1239,9 +1397,6 @@ input, select { font: inherit; }
   background: rgba(237, 238, 246, 0.92);
   border-bottom-color: rgba(0,0,0,0.09);
 }
-[data-theme="light"] .filter-section {
-  background: var(--bg2);
-}
 [data-theme="light"] .pdp-head,
 [data-theme="light"] .cat-head {
   background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
@@ -1315,9 +1470,14 @@ input, select { font: inherit; }
   transform: translateY(24px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
+/* transform: none, а не translateY(0). Любой transform, даже единичная
+   матрица, делает элемент содержащим блоком для абсолютных потомков —
+   и растянутая ссылка карточки (.srow__link::after{inset:0}) считалась
+   от .srow__body вместо всего ряда, из-за чего клик по фотографии
+   никуда не вёл. */
 .reveal.in-view {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Stagger siblings via nth-child delay */
@@ -1396,8 +1556,8 @@ body.modal-open { overflow: hidden; }
 .pv__media img { width: 100%; height: 100%; max-height: 88vh; object-fit: contain; }
 .pv__ph { width: 100%; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
   background: radial-gradient(120% 120% at 30% 20%, #1d212b 0%, #12151c 60%, #0e1117 100%); }
-.pv__ph-code { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--gold); letter-spacing: .06em; }
-.pv__ph-sub { font-size: .74rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.pv__ph-sub { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600;
+  letter-spacing: .16em; color: var(--muted-lt); text-transform: uppercase; }
 .pv__ph-note { font-size: .82rem; color: var(--muted-lt); margin-top: .5rem; }
 .pv__info { padding: 30px 30px 26px; display: flex; flex-direction: column; }
 .pv__brand { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
@@ -1469,9 +1629,15 @@ body.modal-open { overflow: hidden; }
   .chip { flex: 0 0 auto; white-space: nowrap; padding: .5rem .95rem; }
   .chip-row .row-lbl { flex: 0 0 auto; white-space: nowrap; }
 
-  /* per-chip counts already carry this number; the trailing
-     "Показано: 20 из 20" only cost a line inside the scroller */
-  .shop-count { display: none; }
+  /* Строку «Показано: N» на телефоне раньше прятали ради высоты. Но на
+     хабах «Буран» / «Котлы» другого счётчика нет, и после тапа по
+     фильтру карточки просто исчезали без единого подтверждения.
+     Возвращаем — одна строка дешевле немого интерфейса. */
+  .shop-count {
+    display: block; width: 100%;
+    margin: .5rem 0 0; text-align: left;
+    font-size: .78rem; color: var(--muted);
+  }
 
   /* touch targets under the 44px minimum */
   .site-nav .nav-toggle,
@@ -1492,77 +1658,15 @@ body.modal-open { overflow: hidden; }
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Секция и шапка индекса ── */
-.cat-hub.cat-hub--photo { padding-block: 44px 56px; }
 
-.hub-head {
-  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-.hub-head__eyebrow {
-  font-family: var(--font-display);
-  font-size: .8rem; font-weight: 600;
-  letter-spacing: .18em; text-transform: uppercase;
-  color: var(--text);
-}
-.hub-head__rule { flex: 1 1 40px; height: 1px; background: var(--border-g); align-self: center; }
-.hub-head__data {
-  font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--muted); white-space: nowrap;
-}
 
 /* ── Сетка (mobile-first) ── */
-.cat-hub--photo .cat-hub__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
 
 /* ── Плитка: сброс базовой карточки хаба ── */
-.cat-hub--photo .cat-hub__card {
-  position: relative;
-  overflow: hidden;
-  padding: 0;
-  min-height: 250px;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  /* только opacity/transform: reveal жив, border-color меняется
-     мгновенно (nth-child stagger-delay не тормозит hover) */
-  transition: opacity .6s ease, transform .6s ease;
-}
-.cat-hub--photo .hub-t--lead { min-height: 300px; }
-.cat-hub--photo .cat-hub__card:hover {
-  transform: none;              /* плитка не прыгает — работает зум кадра */
-  background: var(--bg2);
-  border-color: var(--border-g);
-}
-.cat-hub--photo .cat-hub__card:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
 
 /* ── Кадр + светотень ── */
-.hub-media { position: absolute; inset: 0; }
-.hub-media img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  filter: saturate(.92) contrast(1.04);
-  transition: transform .7s cubic-bezier(.22, .61, .36, 1);
-}
 /* тональный унификатор: белые рендеры и живые фото — один ряд.
    Скримы намеренно тёмные в ОБЕИХ темах — текст на фото всегда светлый */
-.hub-media::before {
-  content: ''; position: absolute; inset: 0;
-  background: rgba(15, 18, 26, .16);
-  transition: background .35s ease;
-}
-.hub-media::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(9,11,16,.5) 0%, rgba(9,11,16,.08) 26%, rgba(9,11,16,0) 42%),
-    linear-gradient(180deg, rgba(9,11,16,0) 38%, rgba(9,11,16,.52) 66%, rgba(9,11,16,.9) 100%);
-}
-.cat-hub--photo .cat-hub__card:hover .hub-media img { transform: scale(1.05); }
-.cat-hub--photo .cat-hub__card:hover .hub-media::before { background: rgba(15, 18, 26, .3); }
 
 /* кадрирование под конкретные снимки */
 .hub-media--vs img { object-position: 50% 45%; }  /* блочно-модульная станция */
@@ -1570,239 +1674,25 @@ body.modal-open { overflow: hidden; }
 .hub-media--mk img { object-position: 50% 32%; }  /* каркас: балки + небо     */
 .hub-media--bl img { object-position: 50% 60%; }  /* УЗП в нижней трети кадра */
 /* ВРУ: у кадра белые поля — базовый зум выталкивает их за обрез */
-.hub-media--en img { object-position: 50% 42%; transform: scale(1.12); }
-.cat-hub--photo .cat-hub__card:hover .hub-media--en img { transform: scale(1.17); }
 
 /* ── Номер 01–06 — эхо золотого подчёрка логотипа ── */
-.hub-num {
-  position: absolute; top: 14px; left: 16px; z-index: 2;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.5rem, 3vw + 1.5rem, 4.1rem);
-  line-height: .95;
-  letter-spacing: .01em;
-  color: #F5F7FF;
-  text-shadow: 0 2px 22px rgba(8, 10, 15, .55);
-}
-.hub-num::after {
-  content: ''; display: block;
-  width: .6em; height: 3px;
-  margin-top: 8px;
-  background: var(--gold);
-}
 
 /* ── Чип количества (рисунок как у .p-brand на витрине) ── */
-.hub-chip {
-  position: absolute; top: 20px; right: 16px; z-index: 2;
-  font-family: var(--font-body);
-  font-size: .66rem; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase;
-  color: var(--gold-lt);
-  background: rgba(11, 13, 18, .68);
-  border: 1px solid rgba(201, 164, 53, .4);
-  border-radius: 30px;
-  padding: .3rem .7rem;
-  white-space: nowrap;
-}
 
 /* ── Текст поверх кадра ── */
-.hub-body {
-  position: relative; z-index: 2;
-  margin-top: auto;
-  padding: 0 16px 18px;
-}
-.cat-hub--photo .cat-hub__card h2 {
-  position: relative;
-  display: inline-block;
-  font-size: clamp(1.25rem, .9vw + 1rem, 1.6rem);
-  letter-spacing: .04em;
-  margin: 0 0 8px;
-  padding-bottom: 7px;
-  color: #F5F7FF;
-}
 /* золотой подчёрк — та же кривая, что у ссылок в шапке сайта */
-.cat-hub--photo .cat-hub__card h2::after {
-  content: ''; position: absolute; left: 0; bottom: 0;
-  width: 100%; height: 2px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .42s cubic-bezier(.16, 1, .3, 1);
-}
-.cat-hub--photo .cat-hub__card:hover h2::after { transform: scaleX(1); }
-.cat-hub--photo .cat-hub__card p {
-  flex: none;
-  margin: 0 0 12px;
-  font-size: .84rem;
-  line-height: 1.55;
-  color: rgba(222, 229, 245, .82);
-  max-width: 54ch;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: opacity .25s ease;
-}
-.hub-cta {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-display);
-  font-size: .8rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase;
-  color: var(--gold-lt);
-  transition: gap var(--trans);
-}
-.hub-cta::after { content: '→'; }
-.cat-hub--photo .cat-hub__card:hover .hub-cta { gap: 14px; }
 
 /* ── Hover: «Состав раздела» — панель с реальными названиями изделий.
    Только hover/клавиатура (прогрессивное улучшение): на тачах описание
    и так перечисляет изделия, информация не заперта за ховером. ── */
-.hub-swap { position: relative; }
-.hub-list {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
-  padding: 12px 14px 10px;
-  background: rgba(11, 13, 18, .84);
-  border: 1px solid rgba(201, 164, 53, .28);
-  border-radius: var(--r);
-  opacity: 0; visibility: hidden; transform: translateY(8px);
-  transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
-}
-.hub-list li {
-  display: flex; gap: 10px; align-items: baseline;
-  padding: 5px 0;
-  border-top: 1px solid rgba(255, 255, 255, .14);
-  font-size: .76rem; line-height: 1.4;
-  color: #E9ECF5;
-}
-.hub-list li i {
-  font-style: normal;
-  font-family: var(--font-display);
-  font-size: .64rem; letter-spacing: .1em;
-  color: var(--gold-lt);
-  flex-shrink: 0;
-}
-.hub-list li.hub-list__hd {
-  border-top: 0;
-  padding: 0 0 5px;
-  font-family: var(--font-display);
-  font-size: .6rem; font-weight: 600;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--gold-lt);
-}
-@media (hover: hover) and (pointer: fine) {
-  .cat-hub--photo a.cat-hub__card:hover .hub-swap p { opacity: 0; }
-  .cat-hub--photo a.cat-hub__card:hover .hub-list {
-    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
-  }
-}
-.cat-hub--photo .cat-hub__card:focus-visible .hub-swap p { opacity: 0; }
-.cat-hub--photo .cat-hub__card:focus-visible .hub-list {
-  opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
-}
 
 /* ── 06 · Доп. оборудование — плашка «по запросу» (фото нет).
    Пунктир + инженерная штриховка кодируют «состав определяется
    проектом». div, не ссылка: внутри три CTA. ── */
-.cat-hub--photo .cat-hub__card.hub-band {
-  grid-column: 1 / -1;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 14px;
-  min-height: 0;
-  padding: 22px 20px;
-  background-color: var(--card);
-  background-image: repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 13px);
-  border: 1px dashed var(--border-g);
-}
-.cat-hub--photo .cat-hub__card.hub-band:hover {
-  background-color: var(--card);
-  border-color: var(--border-g);
-}
-.hub-band__num {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.1rem, 1.6vw + 1.5rem, 2.9rem);
-  line-height: .95;
-  color: var(--text);
-  flex-shrink: 0;
-}
-.hub-band__num::after {
-  content: ''; display: block;
-  width: .6em; height: 3px;
-  margin-top: 7px;
-  background: var(--gold);
-}
-.hub-band__txt { min-width: 0; }
-.hub-band__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.cat-hub--photo .cat-hub__card.hub-band h2 {
-  display: block;
-  font-size: 1.25rem;
-  color: var(--text);
-  margin: 0;
-  padding-bottom: 0;
-}
-.cat-hub--photo .cat-hub__card.hub-band h2::after { display: none; }
-.hub-chip--inline {
-  position: static;
-  color: var(--gold);
-  background: var(--gold-dim);
-  border-color: var(--border-g);
-}
-.cat-hub--photo .cat-hub__card.hub-band p {
-  display: block;
-  -webkit-line-clamp: unset;
-  overflow: visible;
-  color: var(--muted-lt);
-  font-size: .86rem;
-  max-width: 60ch;
-  margin: 6px 0 0;
-}
-.hub-band__actions {
-  display: flex; align-items: center; flex-wrap: wrap;
-  gap: 10px 16px;
-}
-.hub-band__more {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px;                     /* touch target */
-  font-family: var(--font-display);
-  font-size: .8rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
-  color: var(--gold);
-  transition: gap var(--trans), color var(--trans);
-}
-.hub-band__more::after { content: '→'; }
-.hub-band__more:hover { gap: 14px; color: var(--gold-lt); }
-.hub-band__more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* ── Планшет: 2 колонки, лид во всю ширину ── */
-@media (min-width: 640px) {
-  .cat-hub--photo .cat-hub__grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .cat-hub--photo .cat-hub__card { min-height: 280px; }
-  .cat-hub--photo .hub-t--lead { grid-column: 1 / -1; min-height: 350px; }
-  .hub-body { padding: 0 20px 20px; }
-  .hub-num { top: 18px; left: 20px; }
-  .hub-chip { top: 24px; right: 20px; }
-}
 
 /* ── Десктоп: бенто 4+2 / 2+2+2 / полоса ── */
-@media (min-width: 1024px) {
-  .cat-hub.cat-hub--photo { padding-block: 64px 72px; }
-  .hub-head { margin-bottom: 28px; }
-  .cat-hub--photo .cat-hub__grid { grid-template-columns: repeat(6, 1fr); gap: 20px; }
-  .cat-hub--photo .cat-hub__card { grid-column: span 2; min-height: 330px; }
-  .cat-hub--photo .hub-t--lead { grid-column: span 4; min-height: 440px; }
-  .cat-hub--photo .hub-t--lead p { font-size: .92rem; }
-  .cat-hub--photo .cat-hub__card.hub-band {
-    grid-column: 1 / -1;
-    min-height: 0;
-    flex-direction: row;
-    align-items: center;
-    gap: 30px;
-    padding: 28px 34px;
-  }
-  .hub-band__actions { margin-left: auto; flex-shrink: 0; }
-  .hub-body { padding: 0 26px 24px; }
-}
 
 /* ── Полоса доверия: левые золотые корешки, счётчик включён ── */
 .trust-strip--rail .trust-strip__grid {
@@ -1895,9 +1785,6 @@ a.trust-stat--tel { display: block; text-decoration: none; }
    Фото-плитки намеренно одинаковы в обеих темах (светлый текст на
    тёмном скриме — как .p-brand на витрине). Ниже — только золото
    на светлом фоне: контраст добирает --gold-dp. */
-[data-theme="light"] .hub-chip--inline { color: var(--gold-dp); }
-[data-theme="light"] .hub-band__more { color: var(--gold-dp); }
-[data-theme="light"] .hub-band__more:hover { color: var(--gold); }
 [data-theme="light"] .trust-strip--rail .trust-stat__num,
 [data-theme="light"] .trust-stat__tel { color: var(--gold-dp); }
 [data-theme="light"] .trust-stat--tel:hover .trust-stat__tel { color: var(--gold); }
@@ -1913,10 +1800,8 @@ a.trust-stat--tel { display: block; text-decoration: none; }
   .hub-band__more,
   .cta-band__phone,
   .trust-stat__tel { transition: none; }
-  .cat-hub--photo .cat-hub__card:hover .hub-media img { transform: none; }
   /* ВРУ: базовый зум прячет белые поля кадра — держим его всегда */
   .hub-media--en img,
-  .cat-hub--photo .cat-hub__card:hover .hub-media--en img { transform: scale(1.12); }
 }
 
 /* ══ СЕМЕЙНЫЙ ГЕРОЙ + анимация фильтра (2026-07-29) ═══════════
@@ -1973,13 +1858,6 @@ a.trust-stat--tel { display: block; text-decoration: none; }
   display: inline-flex; align-items: baseline; gap: 8px;
   font-size: .85rem; color: var(--muted-lt);
 }
-.fam-hero__count {
-  font-family: var(--font-display);
-  font-size: 1.5rem; font-weight: 600;
-  color: var(--gold); line-height: 1;
-  min-width: 1.4ch; text-align: right;
-}
-.fam-hero__sep { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .5; align-self: center; }
 .fam-hero__all {
   margin-left: auto;
   display: inline-flex; align-items: center; gap: 9px;
@@ -2032,16 +1910,13 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 .sec--alt { background: var(--bg2); border-block: 1px solid var(--border); }
 @media (max-width: 768px) { .sec { padding-block: 40px; } }
 
+/* Нумерация разделов (01…06) и чип «N позиций» сняты 2026-07-29:
+   номер ничего не значил для покупателя, а счётчик дублировал
+   то, что и так видно по карточкам. Осталось имя + линейка. */
 .sec__head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; }
-.sec__num {
-  font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(2.4rem, 2vw + 1.6rem, 3.6rem); line-height: .9;
-  color: transparent; -webkit-text-stroke: 1px rgba(201,164,53,.38);
-}
-@supports not (-webkit-text-stroke: 1px black) { .sec__num { color: var(--gold-dim); } }
 .sec__head h2 {
   font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(1.5rem, 2.2vw, 2.1rem); letter-spacing: .04em;
+  font-size: var(--h2); letter-spacing: .04em;
   position: relative; padding-bottom: 8px; margin: 0;
 }
 .sec__head h2::after {           /* золотой подчёрк, рисуется при появлении */
@@ -2052,25 +1927,15 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 }
 .sec__head.in-view h2::after { transform: scaleX(1); }
 .sec__rule { flex: 1; height: 1px; background: var(--border-g); align-self: center; min-width: 24px; }
-.sec__chip {
-  font-family: var(--font-body); font-size: .66rem; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
-  color: var(--gold); background: var(--gold-dim);
-  border: 1px solid var(--border-g); border-radius: 30px;
-  padding: .3rem .7rem;
-}
 .sec__lede { font-size: .9rem; color: var(--muted-lt); max-width: 62ch; margin: -16px 0 32px; }
 
-/* ≤768: шапка секции была flex БЕЗ переноса — «Металлоконструкции» +
-   nowrap-чип «под заказ» давали 515px при вьюпорте 375, и вся страница
-   уезжала вправо. Чип уходит на вторую строку, линейка может сжаться
-   в ноль, длинному слову разрешён перенос. */
+/* ≤768: шапка секции — flex с переносом. Раньше её распирал nowrap-чип
+   «под заказ» (515px при вьюпорте 375); чип убран, но перенос и
+   min-width:0 оставлены — «Металлоконструкции» одно слово шире 375px. */
 @media (max-width: 768px) {
   .sec__head { flex-wrap: wrap; gap: 10px 12px; margin-bottom: 22px; }
-  .sec__num { font-size: 2.1rem; }
   .sec__head h2 { min-width: 0; overflow-wrap: anywhere; }
   .sec__rule { min-width: 0; }
-  .sec__chip { flex: 0 0 auto; }
 }
 
 /* ── Шаблон A: сплит-ряды ── */
@@ -2101,12 +1966,39 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 }
 .srow:hover .srow__media img, .scard:hover .scard__media img { transform: scale(1.05); }
 .srow:hover .srow__media::after, .scard:hover .scard__media::after { background: rgba(15,18,26,.28); }
-.srow__code {
-  display: block; font-family: var(--font-display);
-  font-size: .8rem; font-weight: 600; color: var(--gold);
-  letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px;
-}
 .srow__body h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 12px; }
+
+/* ── Кликабелен весь ряд / вся карточка ──────────────────────
+   Паттерн stretched-link, тот же, что у плиток семейств на главной:
+   ссылка остаётся настоящей <a> (Tab, «открыть в новой вкладке»,
+   правый клик), а её ::after растягивается на весь блок. Кнопки
+   внутри поднимаем выше — «Запросить цену» обязана остаться
+   телефоном, а не переходом на страницу товара. */
+/* position: relative обязателен и не подменяется ничем: catalog.js вешает
+   .reveal на .srow__body, а transform в .reveal создаёт содержащий блок —
+   без явного relative на самом ряду ::after растягивался по .srow__body
+   (672×249) вместо .srow (1200×360), и клик по фотографии не работал. */
+.srow, .scard { position: relative; }
+.srow:has(.srow__link), .scard:has(.srow__link) { cursor: pointer; }
+.srow__link { color: inherit; text-decoration: none; transition: color .25s; }
+.srow__link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.srow:hover .srow__link, .scard:hover .srow__link { color: var(--gold); }
+[data-theme="light"] .srow:hover .srow__link,
+[data-theme="light"] .scard:hover .srow__link { color: var(--gold-dp); }
+.srow__cta { position: relative; z-index: 2; }
+.srow:has(.srow__link:focus-visible),
+.scard:has(.srow__link:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: var(--r-lg); }
+.srow__link:focus-visible { outline: none; }
+
+/* Хвостовые ссылки раздела («Все серии →», «Сравнить модели →») */
+.sec__more { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+/* Карточка без фотографии: плитка-заглушка не должна занимать столько
+   же места, сколько настоящий снимок, иначе сетка превращается в стену
+   пустых прямоугольников. Отдаём ей узкую полосу-шапку. */
+.scard__media:has(.p-tile) { aspect-ratio: auto; height: 88px; }
+.scard__media:has(.p-tile)::after { display: none; }   /* тональный слой не нужен без фото */
+.scard__media .p-tile .tile-sub { font-size: .82rem; letter-spacing: .18em; }
 .srow__body p { color: var(--muted-lt); font-size: .92rem; line-height: 1.65; max-width: 58ch; }
 .srow__cta { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
 .srow__cta .p-call { flex: 0 0 auto; padding: .65rem 1.6rem; }
@@ -2179,65 +2071,10 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 .sec-band--dop p { font-size: .86rem; color: var(--muted-lt); max-width: 60ch; margin: 0; }
 .sec-band__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 
-/* ── Липкая рейка разделов ── */
-.sec-rail {
-  position: sticky; top: var(--nav-h); z-index: 80;
-  background: rgba(16,19,28,.97);
-  border-bottom: 1px solid var(--border);
-}
-.sec-rail__inner { display: flex; align-items: center; height: 52px; gap: 24px; }
-.sec-rail__list { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
-.sec-rail__list a {
-  position: relative; display: inline-flex; align-items: center;
-  min-height: 44px; font-size: .7rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .1em; color: var(--muted-lt);
-  white-space: nowrap;
-}
-.sec-rail__list a i {
-  font-family: var(--font-display); font-style: normal;
-  font-size: .62rem; color: var(--gold); margin-right: 6px;
-}
-.sec-rail__list a::before {
-  content: ''; position: absolute; bottom: 8px; left: 0; right: 0; height: 1px;
-  background: var(--gold);
-  transform: scaleX(0); transform-origin: right center;
-  transition: transform .42s cubic-bezier(.16,1,.3,1);
-}
-.sec-rail__list a:hover::before, .sec-rail__list a.is-active::before {
-  transform: scaleX(1); transform-origin: left center;
-}
-.sec-rail__list a:hover, .sec-rail__list a.is-active { color: var(--text); }
-.sec-rail__tel { margin-left: auto; font-size: .85rem; font-weight: 700; color: var(--text); white-space: nowrap; }
-.sec-rail__tel:hover { color: var(--gold); }
-/* Телефон в рейке прятался только ≤1100px, но шесть пунктов (1181px) +
-   зазор + телефон = 1328px НИКОГДА не влезали в контейнер (макс. 1200px):
-   на 1101–1440px это давало горизонтальный скролл всей страницы (на
-   1366px — 45px), выше — телефон просто вылезал за гутер. Прячем совсем:
-   тот же номер стоит в .nav-phone прямо над рейкой (>768px) и в
-   .call-strip на мобилке. Список скроллим ≤1200px, где он не влезает. */
-.sec-rail__tel { display: none; }
-@media (max-width: 1200px) {
-  .sec-rail__list {
-    flex-wrap: nowrap; overflow-x: auto;
-    overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-  }
-  .sec-rail__list::-webkit-scrollbar { display: none; }
-}
-@media (max-width: 768px) {
-  .sec-rail__inner { height: 46px; }
-  .sec-rail__list a { padding: .5rem .2rem; }
-}
-[data-theme="light"] .sec-rail { background: rgba(245,243,238,.97); }
-
-/* ── Золото на светлой теме: контраст добирает --gold-dp
-   (кроме .sec-band--mk — там всегда тёмный скрим) ── */
-[data-theme="light"] .sec__chip,
-[data-theme="light"] .srow__code,
-[data-theme="light"] .sec-rail__list a i { color: var(--gold-dp); }
-[data-theme="light"] .sec-band--mk .srow__code { color: var(--gold); }
+/* Липкая рейка разделов («01 Водоснабжение · 02 …») снята 2026-07-29:
+   на мобиле она обрезалась в горизонтальный скролл под шапкой и была
+   основным источником визуального шума. Переходы к разделам остались
+   в мега-меню «Каталог» (/catalog/izko/#vodosnabzhenie и т.д.). */
 
 /* ── Reduced motion — специфичность СОВПАДАЕТ с базовыми правилами
    выше (одиночные классы в media проигрывали бы парным) ── */
@@ -2253,7 +2090,6 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
   .srow:hover .srow__media img, .scard:hover .scard__media img,
   .sec-band--mk:hover .sec-band__img { transform: none; }
   .sec__head h2::after { transform: scaleX(1); transition: none; }
-  .sec-rail__list a::before { transition: none; }
 }
 
 /* ═══ ЛЕВАЯ РЕЙКА ФИЛЬТРОВ (2026-07-29) ══════════════════════
@@ -2276,9 +2112,17 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
     position: sticky; top: calc(var(--nav-h) + 20px); z-index: 30;
     background: none; border-bottom: 0;
     margin-top: 1.6rem; padding: 0 0 0 1.4rem;
+    /* Рейка витрины — 710px. На 1366×768 её низ («Показано: N») уходил
+       под край экрана навсегда: sticky-элемент выше вьюпорта не
+       доскроллить. Ограничиваем и прокручиваем саму рейку. */
+    max-height: calc(100vh - var(--nav-h) - 40px);
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
+  .shop-filters::-webkit-scrollbar { width: 4px; }
+  .shop-filters::-webkit-scrollbar-thumb { background: var(--border-g); border-radius: 4px; }
   /* заголовки групп */
-  .fside__hd, .shop-filters .row-lbl {
+  .shop-filters .row-lbl {
     display: block; margin: 0 0 .85rem;
     font-size: .68rem; font-weight: 700; letter-spacing: .18em;
     text-transform: uppercase; color: var(--muted);
@@ -2328,7 +2172,12 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
     border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted);
   }
 
-  .shop-grid { padding-top: 1.6rem; }
+  .shop-grid, .shop-col { padding-top: 1.6rem; }
+  /* хабы «Буран» / «Котлы» — та же рейка, но сетка у них своя:
+     три колонки в правой колонке шириной ~680px давали 212px на
+     карточку, поэтому до 1280px их две */
+  .shop-layout .prod-grid { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 1280px) { .shop-layout .prod-grid { grid-template-columns: repeat(3, 1fr); } }
   /* 264px рейки + 44px зазора: три колонки становятся уже 240px
      раньше 1280px — там переходим на две */
   @media (max-width: 1279px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -2336,24 +2185,58 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 
 /* JS гасит блок топлива через fuelRow.hidden. Правило .chip-row[hidden]
    выше по файлу имеет ту же специфичность, что и колоночный
-   .shop-filters .chip-row, но идёт РАНЬШЕ — и проигрывало. Возвращаем. */
+   .shop-filters .chip-row, но идёт РАНЬШЕ — и проигрывало. Возвращаем.
+   То же и для отдельных пунктов: при ?family=izko JS прячет чипы чужих
+   групп через b.hidden, но авторское .shop-filters .chip{display:flex}
+   било [hidden] и на десктопе оставляло кликабельные пункты, ведущие
+   в пустую выдачу. */
 .shop-filters .chip-row[hidden] { display: none; }
+.shop-filters .chip[hidden] { display: none; }
 
 /* золото как текст на светлой теме недотягивает по контрасту */
 [data-theme="light"] .shop-filters .chip:hover,
 [data-theme="light"] .shop-filters .chip.on,
 [data-theme="light"] .shop-filters .chip.on > small { color: var(--gold-dp); }
 
+/* Фирменное кольцо фокуса — вне блока ≥1025px: ниже него чипы получали
+   только системную обводку браузера. */
+.chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* Клавиатура на горизонтальной полосе: Chrome доскроллит ряд, только
+   если элемент целиком за краем, — половинчатые чипы оставались
+   обрезанными. Отступ прокрутки убирает это. */
+.chip-row { scroll-padding-inline: 28px; }
+
+/* Пустая выдача: раньше между рейкой и CTA просто оставалась дыра
+   нулевой высоты — фильтр выглядел сломанным, а не строгим. */
+.shop-empty {
+  grid-column: 1 / -1;
+  padding: 48px 24px; text-align: center;
+  border: 1px dashed var(--border-g); border-radius: var(--r-lg);
+  color: var(--muted-lt); font-size: .95rem; line-height: 1.7;
+}
+.shop-empty b { display: block; font-family: var(--font-display);
+  font-size: 1.15rem; color: var(--text); margin-bottom: .5rem; }
+.shop-empty button {
+  margin-top: 1rem; background: transparent; color: var(--gold);
+  border: 1px solid var(--border-g); border-radius: 30px;
+  padding: .5rem 1.2rem; font-size: .85rem; font-weight: 600; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.shop-empty button:hover { background: var(--gold-dim); border-color: var(--gold); }
+[data-theme="light"] .shop-empty button { color: var(--gold-dp); }
+
 /* ≤1024 — прежняя горизонтальная полоса; она теперь живёт внутри
    main.container, поэтому фон и нижнюю границу возвращаем в край
    отрицательным margin'ом */
 @media (max-width: 1024px) {
   .shop-filters { margin-inline: -20px; padding-inline: 20px; }
-  .fside__hd { display: none; }
+  /* Подпись первой группы раньше жила отдельным <p class="fside__hd">
+     СНАРУЖИ ряда и на узких экранах пряталась совсем: получался
+     безымянный ряд чипов, а под ним подписанный «Загрузка:». Теперь
+     обе подписи — .row-lbl внутри своего ряда. */
   .shop-filters .row-lbl::after { content: ':'; }
 }
-/* счётчик: на планшете — своей строкой справа, на телефоне по-прежнему
-   скрыт (мобильный проход 2026-07-23 экономил высоту) */
+/* счётчик на планшете — своей строкой справа */
 @media (min-width: 769px) and (max-width: 1024px) {
   .shop-filters .shop-count { display: block; margin-top: .4rem; text-align: right; }
 }

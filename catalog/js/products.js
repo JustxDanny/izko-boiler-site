@@ -6,15 +6,15 @@ window.IZKO_PRODUCTS = [
   { id: 'buran-k', brand: 'Богатырь', group: 'kotelnye', code: '03.К', name: 'Буран К',
     sub: 'Базовая серия на твёрдом топливе', power: '0,1–1,0 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
     desc: 'Модульная котельная с ручной подачей: школы, ФАПы, фермы. 100% заводская готовность.',
-    img: '/img/projects/boiler-solid-fuel.jpg', href: '/catalog/kotelnye/buran-k.html' },
+    img: '/img/family-bogatyr.jpg', href: '/catalog/kotelnye/buran-k.html' },
   { id: 'buran-ka', brand: 'Богатырь', group: 'kotelnye', code: '03.КА', name: 'Буран КА',
     sub: 'Механизированная подача топлива', power: '0,3–7,56 МВт', fuel: 'Твёрдое', fuelKey: 'tv',
     desc: 'Шнековая подача из бункера 3–12 м³, модуляция 30–100%. Загрузка раз в смену.',
-    img: '/img/family-bogatyr.jpg', href: '/catalog/kotelnye/buran-ka.html' },
+    img: '/img/projects/boiler-solid-fuel.jpg', href: '/catalog/kotelnye/buran-ka.html' },
   { id: 'buran-g', brand: 'Богатырь', group: 'kotelnye', code: '03.Г', name: 'Буран Г',
     sub: 'Газ и жидкое топливо, полный автомат', power: '0,5–4,0 МВт', fuel: 'Газ / Мазут', fuelKey: 'gaz',
     desc: 'Двухтопливное исполнение газ↔дизель, каскад 2–4 котлов, КПД до 93%.',
-    img: '/img/projects/boiler-gas-roof.jpg', href: '/catalog/kotelnye/buran-g.html' },
+    img: '/img/products/kotelnye/buran-g.jpg', href: '/catalog/kotelnye/buran-g.html' },
 
   /* ── Богатырь · Промышленные котлы ────────────────────────── */
   { id: '07-01', brand: 'Богатырь', group: 'kotly', code: '07.01', name: 'Безнакипные 2-х шатровые',

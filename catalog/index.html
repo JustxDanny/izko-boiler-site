@@ -183,29 +183,64 @@
 <body>
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 
-  <nav class="site-nav">
-    <div class="site-nav__inner">
-      <a class="logo" href="/">
-        <img src="/img/logo-icon.png" alt="ИЗКО" class="logo-ico" width="32" height="32">
-        <span class="logo-mark">ИЗ<em>КО</em></span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="/">Главная</a></li>
-        <li><a href="/catalog/" class="is-active">Каталог</a></li>
-        <li><a href="/#contact">Контакты</a></li>
-      </ul>
-      <div class="nav-r">
-        <a class="nav-phone" href="tel:+78007078114">+7 (800) 707-81-14</a>
-        <button class="theme-toggle" id="themeToggle" title="Сменить тему">
-          <span class="theme-toggle-icon">&#9728;&#65039;</span>
-          <span class="theme-toggle-lbl">Светлая</span>
-        </button>
-        <button class="nav-toggle" aria-label="Меню" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+<!-- ═══ ГЛОБАЛЬНАЯ ШАПКА — идентична на всех страницах сайта ═══
+     Порядок и подписи менять только здесь + в index.html разом. -->
+<nav class="site-nav">
+  <div class="site-nav__inner">
+    <a class="logo" href="/" aria-label="ИЗКО — на главную">
+      <img src="/img/logo-icon.png" alt="" aria-hidden="true" class="logo-ico" width="32" height="32">
+      <span class="logo-mark">ИЗ<em>КО</em></span>
+    </a>
+    <ul class="nav-links">
+      <li class="mm-host">
+        <a href="/catalog/" aria-haspopup="true">Каталог <span class="mm-caret" aria-hidden="true">&#9662;</span></a>
+        <div class="mm-panel">
+          <div class="mm-col">
+            <span class="mm-hd">Богатырь · тепло</span>
+            <a href="/catalog/?family=bogatyr">Вся линейка Богатырь</a>
+            <a href="/catalog/kotelnye/">Котельные «Буран»</a>
+            <a href="/catalog/kotly/">Промышленные котлы</a>
+          </div>
+          <div class="mm-col">
+            <span class="mm-hd">ИЗКО · коммунальное</span>
+            <a href="/catalog/?family=izko">Вся линейка ИЗКО</a>
+            <a href="/catalog/izko/#vodosnabzhenie">Водоснабжение</a>
+            <a href="/catalog/izko/#vodootvedenie">Водоотведение</a>
+            <a href="/catalog/izko/#metallokonstrukcii">Металлоконструкции</a>
+            <a href="/catalog/izko/#blagoustrojstvo">Благоустройство</a>
+            <a href="/catalog/izko/#energosberezhenie">Энергосбережение</a>
+            <a href="/catalog/izko/#dop-oborudovanie">Доп. оборудование</a>
+          </div>
+          <div class="mm-col mm-col--cta">
+            <span class="mm-hd">Не нашли своё?</span>
+            <a href="/catalog/">Весь каталог →</a>
+            <a href="tel:+78007078114" class="mm-tel">8 800 707-81-14</a>
+            <span class="mm-note">Звонок по России бесплатный</span>
+          </div>
+        </div>
+      </li>
+      <li><a href="/#about">Производство</a></li>
+      <li><a href="/#contact">Контакты</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="nav-phone" href="tel:+78007078114">+7 (800) 707-81-14</a>
+      <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+        <span class="theme-toggle-icon">&#9728;&#65039;</span>
+        <span class="theme-toggle-lbl">Светлая</span>
+      </button>
+      <a class="nav-cta" href="/#contact">Заказать звонок</a>
+      <button class="nav-toggle" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </nav>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="navMobileMenu">
+  <a href="/catalog/">Каталог</a>
+  <a href="/#about">Производство</a>
+  <a href="/#contact">Контакты</a>
+  <a href="/#contact" class="mob-cta">Заказать звонок</a>
+</div>
 
   <header class="shop-head">
     <div class="container">
@@ -223,9 +258,6 @@
         <div class="fam-hero__row">
           <span class="fam-hero__name" id="famName">ИЗКО</span>
           <span class="fam-hero__meta">
-            <b class="fam-hero__count" id="famCount">0</b>
-            <span id="famCountLbl">позиций</span>
-            <span class="fam-hero__sep" aria-hidden="true"></span>
             <span>производство Ижевск</span>
           </span>
           <a class="fam-hero__all" href="/catalog/">Весь каталог<i>×</i></a>
@@ -236,8 +268,8 @@
 
   <main class="container shop-layout">
     <aside class="shop-filters" aria-label="Фильтры каталога">
-      <p class="fside__hd">Категории</p>
-      <div class="chip-row" id="groupChips">
+      <div class="chip-row" id="groupChips" role="group" aria-label="Фильтр по категориям">
+        <span class="row-lbl">Категории</span>
         <button class="chip on" data-g="all"><span>Всё</span> <small>20</small></button>
         <button class="chip" data-g="kotelnye"><span>Котельные «Буран»</span> <small>3</small></button>
         <button class="chip" data-g="kotly"><span>Промышленные котлы</span> <small>7</small></button>
@@ -247,104 +279,104 @@
         <button class="chip" data-g="blago"><span>Благоустройство</span> <small>4</small></button>
         <button class="chip" data-g="energo"><span>Энергосбережение</span> <small>1</small></button>
       </div>
-      <div class="chip-row" id="fuelRow">
+      <div class="chip-row" id="fuelRow" role="group" aria-label="Фильтр по топливу">
         <span class="row-lbl">Топливо</span>
         <button class="chip on" data-f="all"><span>Любое</span></button>
         <button class="chip" data-f="gaz"><span>Газ / Мазут</span></button>
         <button class="chip" data-f="tv"><span>Уголь / Дрова</span></button>
         <button class="chip" data-f="opil"><span>Опил / Щепа</span></button>
       </div>
-      <span class="shop-count" id="shopCount"></span>
+      <span class="shop-count" id="shopCount" role="status" aria-live="polite"></span>
     </aside>
 
     <div class="shop-grid" id="shopGrid">
       <article class="p-card" data-g="kotelnye" data-f="tv">
-        <div class="p-media"><img src="/img/projects/boiler-solid-fuel.jpg" alt="Буран К — Котельные «Буран»" loading="lazy" decoding="async" width="640" height="400"><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><img src="/img/family-bogatyr.jpg" alt="Буран К — Котельные «Буран»" loading="lazy" decoding="async" width="640" height="400"><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotelnye/buran-k.html" class="p-name-link">Буран К</a></h3>
           <p class="p-sub">Базовая серия на твёрдом топливе</p>
-          <div class="p-meta"><span class="pow">0,1–1,0 МВт</span><span>Твёрдое</span><span>03.К</span></div>
+          <div class="p-meta"><span class="pow">0,1–1,0 МВт</span><span>Твёрдое</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotelnye/buran-k.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotelnye" data-f="tv">
-        <div class="p-media"><img src="/img/family-bogatyr.jpg" alt="Буран КА — Котельные «Буран»" loading="lazy" decoding="async" width="640" height="400"><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><img src="/img/projects/boiler-solid-fuel.jpg" alt="Буран КА — Котельные «Буран»" loading="lazy" decoding="async" width="640" height="400"><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotelnye/buran-ka.html" class="p-name-link">Буран КА</a></h3>
           <p class="p-sub">Механизированная подача топлива</p>
-          <div class="p-meta"><span class="pow">0,3–7,56 МВт</span><span>Твёрдое</span><span>03.КА</span></div>
+          <div class="p-meta"><span class="pow">0,3–7,56 МВт</span><span>Твёрдое</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotelnye/buran-ka.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotelnye" data-f="gaz">
-        <div class="p-media"><img src="/img/projects/boiler-gas-roof.jpg" alt="Буран Г — Котельные «Буран»" loading="lazy" decoding="async" width="640" height="400"><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><img src="/img/products/kotelnye/buran-g.jpg" alt="Буран Г — Котельные «Буран»" loading="lazy" decoding="async" width="640" height="400"><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotelnye/buran-g.html" class="p-name-link">Буран Г</a></h3>
           <p class="p-sub">Газ и жидкое топливо, полный автомат</p>
-          <div class="p-meta"><span class="pow">0,5–4,0 МВт</span><span>Газ / Мазут</span><span>03.Г</span></div>
+          <div class="p-meta"><span class="pow">0,5–4,0 МВт</span><span>Газ / Мазут</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotelnye/buran-g.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotly" data-f="tv">
-        <div class="p-media"><div class="p-tile"><span class="tile-code">07.01</span><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><div class="p-tile"><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotly/07-01-beznakipnye-2sh.html" class="p-name-link">Безнакипные 2-х шатровые</a></h3>
           <p class="p-sub">Классика без накипи</p>
-          <div class="p-meta"><span class="pow">0,1–0,8 МВт</span><span>Твёрдое</span><span>07.01</span></div>
+          <div class="p-meta"><span class="pow">0,1–0,8 МВт</span><span>Твёрдое</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotly/07-01-beznakipnye-2sh.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotly" data-f="tv">
-        <div class="p-media"><div class="p-tile"><span class="tile-code">07.02</span><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><div class="p-tile"><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotly/07-02-dymogarnye-rama.html" class="p-name-link">Дымогарные на раме</a></h3>
           <p class="p-sub">Лёгкие, без фундамента</p>
-          <div class="p-meta"><span class="pow">0,1–0,6 МВт</span><span>Твёрдое</span><span>07.02</span></div>
+          <div class="p-meta"><span class="pow">0,1–0,6 МВт</span><span>Твёрдое</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotly/07-02-dymogarnye-rama.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotly" data-f="tv">
-        <div class="p-media"><div class="p-tile"><span class="tile-code">07.03</span><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><div class="p-tile"><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotly/07-03-kollektornye.html" class="p-name-link">Котлы коллекторные</a></h3>
           <p class="p-sub">Высокий КПД на угле</p>
-          <div class="p-meta"><span class="pow">0,2–1,2 МВт</span><span>Твёрдое</span><span>07.03</span></div>
+          <div class="p-meta"><span class="pow">0,2–1,2 МВт</span><span>Твёрдое</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotly/07-03-kollektornye.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotly" data-f="tv">
-        <div class="p-media"><div class="p-tile"><span class="tile-code">07.04</span><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><div class="p-tile"><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotly/07-04-tverdotoplivnye-mekh.html" class="p-name-link">Твёрдотопливные, мех. загрузка</a></h3>
           <p class="p-sub">Один оператор — несколько котлов</p>
-          <div class="p-meta"><span class="pow">0,3–3,0 МВт</span><span>Твёрдое</span><span>07.04</span></div>
+          <div class="p-meta"><span class="pow">0,3–3,0 МВт</span><span>Твёрдое</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotly/07-04-tverdotoplivnye-mekh.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotly" data-f="gaz">
-        <div class="p-media"><div class="p-tile"><span class="tile-code">07.05</span><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><div class="p-tile"><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotly/07-05-dymogarnye-gaz.html" class="p-name-link">Дымогарные 0,5–2,2 МВт</a></h3>
           <p class="p-sub">Газ и жидкое топливо, КПД 92%</p>
-          <div class="p-meta"><span class="pow">0,5–2,2 МВт</span><span>Газ / Мазут</span><span>07.05</span></div>
+          <div class="p-meta"><span class="pow">0,5–2,2 МВт</span><span>Газ / Мазут</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotly/07-05-dymogarnye-gaz.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotly" data-f="opil">
-        <div class="p-media"><div class="p-tile"><span class="tile-code">07.06</span><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><div class="p-tile"><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotly/07-06-drevesnye-otkhody.html" class="p-name-link">На древесных отходах</a></h3>
           <p class="p-sub">Опил и щепа влажностью до 55%</p>
-          <div class="p-meta"><span class="pow">0,5–3,0 МВт</span><span>Опил / Щепа</span><span>07.06</span></div>
+          <div class="p-meta"><span class="pow">0,5–3,0 МВт</span><span>Опил / Щепа</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotly/07-06-drevesnye-otkhody.html">Подробнее →</a></div>
         </div>
       </article>
       <article class="p-card" data-g="kotly" data-f="gaz">
-        <div class="p-media"><div class="p-tile"><span class="tile-code">07.07</span><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
+        <div class="p-media"><div class="p-tile"><span class="tile-sub">Промышленные котлы</span></div><span class="p-brand">Богатырь</span></div>
         <div class="p-body">
           <h3 class="p-name"><a href="/catalog/kotly/07-07-beznakipnye-bolshie.html" class="p-name-link">Безнакипные 4,65–7,56 МВт</a></h3>
           <p class="p-sub">Флагман для крупной промышленности</p>
-          <div class="p-meta"><span class="pow">4,65–7,56 МВт</span><span>Газ / Мазут</span><span>07.07</span></div>
+          <div class="p-meta"><span class="pow">4,65–7,56 МВт</span><span>Газ / Мазут</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a><a class="p-more" href="/catalog/kotly/07-07-beznakipnye-bolshie.html">Подробнее →</a></div>
         </div>
       </article>
@@ -353,7 +385,6 @@
         <div class="p-body">
           <h3 class="p-name">Блочно-модульные установки водоочистки</h3>
           <p class="p-sub">Питьевая вода для посёлков</p>
-          <div class="p-meta"><span>ВС.02</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -362,7 +393,6 @@
         <div class="p-body">
           <h3 class="p-name">Поворотная водоразборная колонка</h3>
           <p class="p-sub">Сталь, эксплуатация до −40°C</p>
-          <div class="p-meta"><span>ВС.01</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -371,7 +401,6 @@
         <div class="p-body">
           <h3 class="p-name">Локальные очистные сооружения</h3>
           <p class="p-sub">ЛОС полной заводской готовности</p>
-          <div class="p-meta"><span>ВО.01</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -380,7 +409,6 @@
         <div class="p-body">
           <h3 class="p-name">Кольца коллекторные ЖБИ</h3>
           <p class="p-sub">ГОСТ 8020-90</p>
-          <div class="p-meta"><span>ВО.02</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -389,7 +417,6 @@
         <div class="p-body">
           <h3 class="p-name">Металлоконструкции под заказ</h3>
           <p class="p-sub">НАКС · лазер Bystronic · ±0,1 мм</p>
-          <div class="p-meta"><span>МК.01</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -398,7 +425,6 @@
         <div class="p-body">
           <h3 class="p-name">УЗП</h3>
           <p class="p-sub">Устройства защиты пешеходов</p>
-          <div class="p-meta"><span>БЛ.01</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -407,7 +433,6 @@
         <div class="p-body">
           <h3 class="p-name">Резинокордовый настил</h3>
           <p class="p-sub">Переезды и переходы</p>
-          <div class="p-meta"><span>БЛ.02</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -416,7 +441,6 @@
         <div class="p-body">
           <h3 class="p-name">Покрытие из резиновой крошки</h3>
           <p class="p-sub">Площадки и дорожки</p>
-          <div class="p-meta"><span>БЛ.03</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -425,7 +449,6 @@
         <div class="p-body">
           <h3 class="p-name">Закрытые контейнерные площадки</h3>
           <p class="p-sub">ЖБИ, 24 объекта по Удмуртии</p>
-          <div class="p-meta"><span>БЛ.04</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -434,7 +457,6 @@
         <div class="p-body">
           <h3 class="p-name">ВРУ под заказ</h3>
           <p class="p-sub">Вводные распределительные устройства</p>
-          <div class="p-meta"><span>ЭН.01</span></div>
           <div class="p-cta"><a class="p-call" href="tel:+78007078114">Запросить цену</a></div>
         </div>
       </article>
@@ -443,7 +465,11 @@
 
   <section class="cta-band">
     <div class="container">
-      <h2>Не нашли нужную конфигурацию?</h2>
+    <a class="cta-band__home" href="#top" aria-label="Наверх страницы">
+      <img src="/img/logo-icon.png" alt="" aria-hidden="true" width="44" height="44">
+      <span class="logo-mark">ИЗ<em>КО</em></span>
+    </a>
+        <h2>Не нашли нужную конфигурацию?</h2>
       <p>Проектируем нестандартные котельные под конкретный объект. Бесплатный расчёт мощности, доставка по всей России.</p>
       <div class="cta-band__actions">
         <a class="btn-primary" href="tel:+78007078114">Позвонить</a>
@@ -451,50 +477,13 @@
       </div>
     </div>
   </section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        <div class="site-footer__brand">
-          <a class="logo" href="/">
-            <span class="logo-mark">ИЗ<em>КО</em></span>
-          </a>
-          <p class="site-footer__tagline">
-            Промышленное оборудование собственного производства.
-            Ижевск, с 2013 года.
-          </p>
-        </div>
-        <div>
-          <p class="site-footer__heading">Богатырь</p>
-          <ul class="site-footer__links">
-            <li><a href="/catalog/kotelnye/">Котельные «Буран»</a></li>
-            <li><a href="/catalog/kotly/">Промышленные котлы</a></li>
-            <li><a href="/catalog/sravnit/">Сравнить модели</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__heading">ИЗКО</p>
-          <ul class="site-footer__links">
-            <li><a href="/catalog/izko/#vodosnabzhenie">Водоснабжение</a></li>
-            <li><a href="/catalog/izko/#vodootvedenie">Водоотведение</a></li>
-            <li><a href="/catalog/izko/#blagoustrojstvo">Благоустройство</a></li>
-            <li><a href="/catalog/izko/#metallokonstrukcii">Металлоконструкции</a></li>
-          </ul>
-        </div>
-        <div class="site-footer__contact">
-          <p class="site-footer__heading">Контакты</p>
-          <p><a href="tel:+78007078114">+7 (800) 707-81-14</a></p>
-          <p><a href="mailto:info@izko18.ru">info@izko18.ru</a></p>
-          <p>г. Ижевск,<br>Воткинское шоссе, 284/4</p>
-        </div>
-      </div>
-      <div class="site-footer__bottom">
-        <span class="site-footer__copy">© 2013–2026 ООО ИЗКО</span>
-        <a href="/" class="site-footer__copy">На главную</a>
-      </div>
-    </div>
-  </footer>
-
+<!-- Узкая правовая полоса — тот же текст, что в подвале главной -->
+<footer class="site-legal">
+  <div class="container site-legal__inner">
+    <p>&copy; 2013&ndash;2026 ИЗКО &middot; Ижевский завод коммунального оборудования<br>г. Ижевск УР, Воткинское шоссе 284/4</p>
+    <p>Продукция сертифицирована<br>Сварочное пр-во аттестовано НАКС</p>
+  </div>
+</footer>
   <div class="call-strip">
     <span class="cs-txt">Сомневаетесь в выборе? Инженер подберёт бесплатно</span>
     <a href="tel:+78007078114">📞 Позвонить</a>
@@ -535,7 +524,7 @@
         <p class="pv__desc" id="pvDesc"></p>
         <div class="pv__cta">
           <button class="pv__call" id="pvCall" type="button">Запросить цену</button>
-          <a class="pv__page" id="pvPage" href="#">Открыть страницу →</a>
+          <a class="pv__page" id="pvPage" href="/catalog/">Открыть страницу →</a>
         </div>
       </div>
     </div>
@@ -565,16 +554,17 @@
 
     function inFamily(c) { return !fam || fam.groups.indexOf(c.dataset.g) !== -1; }
 
-    function plural(n) { /* 1 позиция / 2 позиции / 10 позиций */
-      var m10 = n % 10, m100 = n % 100;
-      if (m10 === 1 && m100 !== 11) return 'позиция';
-      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'позиции';
-      return 'позиций';
+    function fits(c, g, f) {
+      return inFamily(c) && (g === 'all' || c.dataset.g === g) && (f === 'all' || c.dataset.f === f);
     }
 
     function apply(animate) {
-      var boiler = state.g === 'all' || state.g === 'kotelnye' || state.g === 'kotly';
-      if (fam && !fam.hasFuel) boiler = false;
+      /* Топливо относится только к котельным и котлам. Раньше строка
+         топлива висела и при «Всё», и выбор «Газ / Мазут» выкашивал
+         семнадцать позиций без топливного признака — вода, металл,
+         благоустройство просто исчезали. */
+      var boiler = state.g === 'kotelnye' || state.g === 'kotly';
+      if (fam && fam.hasFuel && state.g === 'all') boiler = true;
       fuelRow.hidden = !boiler;
       if (!boiler) state.f = 'all';
       var doAnim = animate && !reduceMotion;
@@ -584,9 +574,7 @@
       }
       var shown = 0;
       cards.forEach(function (c) {
-        var ok = inFamily(c) &&
-                 (state.g === 'all' || c.dataset.g === state.g) &&
-                 (state.f === 'all' || c.dataset.f === state.f);
+        var ok = fits(c, state.g, state.f);
         c.classList.toggle('hide', !ok);
         if (ok) {
           if (doAnim) {
@@ -598,9 +586,40 @@
       });
       document.getElementById('shopCount').textContent = 'Показано: ' + shown +
         (fam ? '' : ' из ' + cards.length);
-      [].forEach.call(groupChips.querySelectorAll('.chip'), function (b) { b.classList.toggle('on', b.dataset.g === state.g); });
-      [].forEach.call(fuelRow.querySelectorAll('.chip'), function (b) { b.classList.toggle('on', b.dataset.f === state.f); });
+
+      /* счётчики пунктов считаем от текущего среза, а не из разметки */
+      [].forEach.call(groupChips.querySelectorAll('.chip'), function (b) {
+        b.classList.toggle('on', b.dataset.g === state.g);
+        b.setAttribute('aria-pressed', String(b.dataset.g === state.g));
+        var s = b.querySelector('small');
+        if (s) s.textContent = cards.filter(function (c) { return fits(c, b.dataset.g, 'all'); }).length;
+      });
+      [].forEach.call(fuelRow.querySelectorAll('.chip'), function (b) {
+        b.classList.toggle('on', b.dataset.f === state.f);
+        b.setAttribute('aria-pressed', String(b.dataset.f === state.f));
+        var s = b.querySelector('small');
+        if (s) s.textContent = cards.filter(function (c) { return fits(c, state.g, b.dataset.f); }).length;
+      });
+
+      showEmpty(shown === 0);
       return shown;
+    }
+
+    /* Пустая выдача вместо дыры нулевой высоты между рейкой и CTA */
+    function showEmpty(on) {
+      var box = grid.querySelector('.shop-empty');
+      if (!on) { if (box) box.remove(); return; }
+      if (box) return;
+      box = document.createElement('div');
+      box.className = 'shop-empty';
+      box.innerHTML = '<b>Под эти условия ничего не нашлось</b>' +
+        'Снимите один из фильтров или позвоните — подберём по вашим параметрам: ' +
+        '<a href="tel:+78007078114">+7 (800) 707-81-14</a>' +
+        '<button type="button">Сбросить фильтры</button>';
+      box.querySelector('button').addEventListener('click', function () {
+        state.g = 'all'; state.f = 'all'; apply(true);
+      });
+      grid.appendChild(box);
     }
 
     groupChips.addEventListener('click', function (e) {
@@ -621,30 +640,18 @@
       var allSmall = groupChips.querySelector('.chip[data-g="all"] small');
       if (allSmall) allSmall.textContent = famTotal;
 
-      /* герой */
+      /* герой: счётчик «N позиций» убран вместе с остальными
+         счётчиками-ярлыками — число внизу в «Показано: N» остаётся */
       var hero = document.getElementById('famHero');
       document.getElementById('famName').textContent = fam.name;
-      document.getElementById('famCountLbl').textContent = plural(famTotal);
       hero.hidden = false;
       document.title = 'Каталог ' + fam.name + ' — ИЗКО';
 
-      var cnt = document.getElementById('famCount');
-      var cntLbl = document.getElementById('famCountLbl');
       if (reduceMotion) {
-        cnt.textContent = famTotal;
         hero.classList.add('on', 'no-motion');
       } else {
         void hero.offsetHeight;                    /* reflow: transition гарантированно играет */
         requestAnimationFrame(function () { hero.classList.add('on'); });
-        var D = 900, t0 = null;                    /* count-up */
-        requestAnimationFrame(function tick(now) {
-          if (!t0) t0 = now;
-          var p = Math.min((now - t0) / D, 1), e = 1 - Math.pow(1 - p, 3);
-          var v = Math.round(famTotal * e);
-          cnt.textContent = v;
-          cntLbl.textContent = plural(v);          /* «1 позиция → 10 позиций» без рассинхрона */
-          if (p < 1) requestAnimationFrame(tick);
-        });
       }
     }
 
@@ -698,11 +705,9 @@
         pvMedia.appendChild(m);
       } else {
         var tile = card.querySelector('.p-tile');
-        var code = tile ? txt(tile.querySelector('.tile-code')) : '';
         var tsub = tile ? txt(tile.querySelector('.tile-sub')) : '';
-        pvMedia.innerHTML = '<div class="pv__ph"><span class="pv__ph-code"></span>' +
+        pvMedia.innerHTML = '<div class="pv__ph">' +
           '<span class="pv__ph-sub"></span><span class="pv__ph-note">Фото добавляется</span></div>';
-        pvMedia.querySelector('.pv__ph-code').textContent = code;
         pvMedia.querySelector('.pv__ph-sub').textContent = tsub;
       }
 
@@ -714,10 +719,17 @@
       pv.hidden = false; lock();
     }
 
-    /* карточка целиком кликабельна; кнопка «Запросить цену» → контакт */
+    /* Карточка целиком кликабельна; «Запросить цену» → контактное окно.
+       Настоящие ссылки внутри карточки (название, «Подробнее») отдаём
+       браузеру: раньше preventDefault на всей карточке съедал их —
+       Ctrl+клик не открывал новую вкладку, а Enter на сфокусированной
+       ссылке показывал лайтбокс вместо перехода на страницу товара. */
     grid.addEventListener('click', function (e) {
       if (e.target.closest('.p-call')) { e.preventDefault(); openContact(); return; }
       var card = e.target.closest('.p-card'); if (!card) return;
+      var a = e.target.closest('a[href]');
+      if (a && card.contains(a) && !/^(tel:|mailto:|#)/.test(a.getAttribute('href') || '')) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button === 1) return;
       e.preventDefault();
       openView(card);
     });
@@ -763,12 +775,14 @@
       }
     });
 
-    /* заметная кнопка «Подробнее» на каждой карточке (в т.ч. без ссылки) */
+    /* Кнопка «Подробнее» на карточках, у которых нет своей страницы.
+       Без стрелки: стрелка обещает переход, а здесь открывается
+       карточка-лайтбокс — у ИЗКО отдельных страниц пока нет. */
     [].forEach.call(grid.querySelectorAll('.p-card'), function (card) {
       var cta = card.querySelector('.p-cta');
       if (cta && !cta.querySelector('.p-more')) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'p-more'; b.textContent = 'Подробнее →';
+        b.type = 'button'; b.className = 'p-more'; b.textContent = 'Подробнее';
         cta.appendChild(b);
       }
     });

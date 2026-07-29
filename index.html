@@ -1249,9 +1249,18 @@
     }
 
     /* ═══ RESPONSIVE ═════════════════════════════════════ */
+    /* «Заказать звонок» прячется раньше остального: логотип + пункты +
+       телефон + тема + кнопка не влезают в 1061–1246px, а шапка fixed —
+       обрезка прошла бы молча, без горизонтального скролла. Тот же
+       порог продублирован в catalog.css. */
+    @media (max-width: 1249px) { nav .cta { display: none; } }
     @media (max-width: 1060px) {
       nav { padding: 0 1.75rem; }
       .nav-links { display: none; }
+      /* бургер поднят с 768 до 1060: ровно там, где прячутся ссылки.
+         Раньше 769–1060px оставались вообще без меню — ни списка, ни
+         бургера. Тот же порог теперь и в catalog.css. */
+      .nav-hamburger { display: flex; }
       .sec { padding: 1rem 1.75rem; }
       #hero { padding: 8rem 1.75rem 5rem; }
       .prod-grid { grid-template-columns: 1fr 1fr; }
@@ -1933,11 +1942,8 @@
 
     /* ═══ PHONE ≤ 768px ═════════════════════════════════════════════════════ */
     @media (max-width: 768px) {
-      .nav-hamburger { display: flex; }
       nav { padding: 0 1.25rem; }
       .nav-ph { display: none; }
-      /* Hide nav CTA on mobile — mobile menu has its own "Заказать" */
-      nav .cta { display: none; }
       .nav-r { gap: 0.75rem; }
 
       #hero { padding: 5.5rem 1.25rem 3.5rem; min-height: auto; }
@@ -3227,8 +3233,12 @@
 <!-- chapter indicator removed — was blocking content -->
 
 <!-- ════ NAV ════════════════════════════════════════════ -->
+<!-- ═══ ГЛОБАЛЬНАЯ ШАПКА — идентична на всех страницах сайта ═══
+     Состав, порядок и подписи те же, что в catalog/**; здесь якоря
+     разделов локальные (#about / #contact), т.к. это сама главная —
+     на них висит подсветка активного пункта и плавный скролл. -->
 <nav id="nav">
-  <a href="#top" class="logo" id="navLogo" aria-label="Наверх">
+  <a href="/" class="logo" id="navLogo" aria-label="ИЗКО — на главную">
     <img class="logo-ico" src="img/logo-icon.png" alt="" aria-hidden="true">
     <span class="logo-mark">ИЗ<em>КО</em></span>
   </a>
@@ -3270,16 +3280,15 @@
       </script>
     </li>
     <li><a href="#about">Производство</a></li>
-    <li><a href="#families">Продукция</a></li>
     <li><a href="#contact">Контакты</a></li>
   </ul>
   <div class="nav-r">
+    <a class="nav-ph" href="tel:+78007078114">+7 (800) 707-81-14</a>
     <button class="theme-toggle" id="themeToggle" title="Сменить тему">
       <span class="theme-toggle-icon">&#9728;&#65039;</span>
       <span class="theme-toggle-lbl">Светлая</span>
     </button>
-    <a class="nav-ph" href="tel:+78007078114">+7 (800) 707-81-14</a>
-    <a href="#contact" class="cta"><i class="fas fa-phone"></i> Заказать звонок</a>
+    <a href="#contact" class="cta">Заказать звонок</a>
     <button class="nav-hamburger" id="navHamburger" aria-label="Меню">
       <span></span><span></span><span></span>
     </button>
@@ -3288,9 +3297,8 @@
 <div class="nav-mobile-menu" id="navMobileMenu">
   <a href="/catalog/">Каталог</a>
   <a href="#about">Производство</a>
-  <a href="#families">Продукция</a>
   <a href="#contact">Контакты</a>
-  <a href="#contact" class="mob-cta">Заказать</a>
+  <a href="#contact" class="mob-cta">Заказать звонок</a>
 </div>
 
 <!-- ════ HERO (D1 — collage + scroll-parallax) ═══════════════════════════ -->
@@ -3832,7 +3840,7 @@
       <span class="family-kicker">Каталог продукции</span>
       <h3 class="family-name">Богатырь</h3>
       <p class="family-story">Модульные котельные и промышленные котлы. 9 моделей мощностью от 0,1 до 10 МВт — твёрдое топливо, газ, индукционный нагрев. Заводская готовность за 2–5 дней.</p>
-      <a href="/catalog/?family=bogatyr" class="family-link" aria-label="Подробнее — каталог Богатырь">Подробнее <i class="fas fa-arrow-right"></i></a>
+      <a href="/catalog/bogatyr/" class="family-link" aria-label="Подробнее — каталог Богатырь">Подробнее <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 
@@ -4405,11 +4413,24 @@
         '<button class="proj-expand-btn">Подробнее <i class="fas fa-expand-alt"></i></button>';
       slide.appendChild(body);
 
-      slide.addEventListener('click', function(){
+      /* Слайд — интерактивный блок с фото и описанием, но был просто
+         <div> с обработчиком: ни Tab, ни Enter. Кнопка «Подробнее»
+         внутри тоже не имела своего обработчика и срабатывала лишь
+         всплытием. Даём слайду роль кнопки и клавиатуру. */
+      function openLb(){
         var items = slidesData.map(function(x){
           return { src: x.img||null, title: x.title||'', desc: x.desc||'', tag: x.tag||'' };
         });
         gLb.open({ items: items, index: i });
+      }
+      slide.tabIndex = 0;
+      slide.setAttribute('role', 'button');
+      slide.setAttribute('aria-label', (s.title || 'Проект') + ' — открыть фото');
+      slide.addEventListener('click', openLb);
+      slide.addEventListener('keydown', function(e){
+        if(e.target !== slide) return;
+        if(e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault(); openLb();
       });
 
       trackEl.appendChild(slide);

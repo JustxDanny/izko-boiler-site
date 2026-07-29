@@ -73,30 +73,64 @@
 <body>
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 
-  <!-- Навигация -->
-  <nav class="site-nav">
-    <div class="site-nav__inner">
-      <a class="logo" href="/">
-        <img src="/img/logo-icon.png" alt="ИЗКО" class="logo-ico" width="32" height="32">
-        <span class="logo-mark">ИЗ<em>КО</em></span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="/">Главная</a></li>
-        <li><a href="/catalog/" class="is-active">Каталог</a></li>
-        <li><a href="/#contact">Контакты</a></li>
-      </ul>
-      <div class="nav-r">
-        <a class="nav-phone" href="tel:+78007078114">+7 (800) 707-81-14</a>
-        <button class="theme-toggle" id="themeToggle" title="Сменить тему">
-          <span class="theme-toggle-icon">&#9728;&#65039;</span>
-          <span class="theme-toggle-lbl">Светлая</span>
-        </button>
-        <button class="nav-toggle" aria-label="Меню" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+<!-- ═══ ГЛОБАЛЬНАЯ ШАПКА — идентична на всех страницах сайта ═══
+     Порядок и подписи менять только здесь + в index.html разом. -->
+<nav class="site-nav">
+  <div class="site-nav__inner">
+    <a class="logo" href="/" aria-label="ИЗКО — на главную">
+      <img src="/img/logo-icon.png" alt="" aria-hidden="true" class="logo-ico" width="32" height="32">
+      <span class="logo-mark">ИЗ<em>КО</em></span>
+    </a>
+    <ul class="nav-links">
+      <li class="mm-host">
+        <a href="/catalog/" aria-haspopup="true">Каталог <span class="mm-caret" aria-hidden="true">&#9662;</span></a>
+        <div class="mm-panel">
+          <div class="mm-col">
+            <span class="mm-hd">Богатырь · тепло</span>
+            <a href="/catalog/?family=bogatyr">Вся линейка Богатырь</a>
+            <a href="/catalog/kotelnye/">Котельные «Буран»</a>
+            <a href="/catalog/kotly/">Промышленные котлы</a>
+          </div>
+          <div class="mm-col">
+            <span class="mm-hd">ИЗКО · коммунальное</span>
+            <a href="/catalog/?family=izko">Вся линейка ИЗКО</a>
+            <a href="/catalog/izko/#vodosnabzhenie">Водоснабжение</a>
+            <a href="/catalog/izko/#vodootvedenie">Водоотведение</a>
+            <a href="/catalog/izko/#metallokonstrukcii">Металлоконструкции</a>
+            <a href="/catalog/izko/#blagoustrojstvo">Благоустройство</a>
+            <a href="/catalog/izko/#energosberezhenie">Энергосбережение</a>
+            <a href="/catalog/izko/#dop-oborudovanie">Доп. оборудование</a>
+          </div>
+          <div class="mm-col mm-col--cta">
+            <span class="mm-hd">Не нашли своё?</span>
+            <a href="/catalog/">Весь каталог →</a>
+            <a href="tel:+78007078114" class="mm-tel">8 800 707-81-14</a>
+            <span class="mm-note">Звонок по России бесплатный</span>
+          </div>
+        </div>
+      </li>
+      <li><a href="/#about">Производство</a></li>
+      <li><a href="/#contact">Контакты</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="nav-phone" href="tel:+78007078114">+7 (800) 707-81-14</a>
+      <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+        <span class="theme-toggle-icon">&#9728;&#65039;</span>
+        <span class="theme-toggle-lbl">Светлая</span>
+      </button>
+      <a class="nav-cta" href="/#contact">Заказать звонок</a>
+      <button class="nav-toggle" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </nav>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="navMobileMenu">
+  <a href="/catalog/">Каталог</a>
+  <a href="/#about">Производство</a>
+  <a href="/#contact">Контакты</a>
+  <a href="/#contact" class="mob-cta">Заказать звонок</a>
+</div>
 
   <!-- Hero -->
   <section class="pdp-head">
@@ -187,7 +221,6 @@
               <text x="159" y="155" text-anchor="middle" font-family="Oswald, sans-serif" font-size="11" font-weight="700" fill="#C9A435" letter-spacing="4" opacity="0.5">ФЛАГМАН</text>
 
               <!-- Код и название -->
-              <text x="159" y="218" text-anchor="middle" font-family="Oswald, sans-serif" font-size="14" font-weight="600" fill="#C9A435" letter-spacing="3">07.07</text>
               <text x="159" y="233" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9.5" fill="#6A7A9A">БЕЗНАКИПНЫЙ · СХЕМА</text>
             </svg>
           </div>
@@ -240,7 +273,7 @@
       </nav>
 
       <!-- Вкладка: Описание -->
-      <div class="tab-panel is-active" data-tab="desc">
+      <div class="tab-panel is-active" id="desc" data-tab="desc">
         <p class="pdp-desc">
           Флагман линейки. Безнакипные водогрейные котлы большой мощности под газообразное и жидкое топливо. Двухходовая безнакипная конструкция — минимальное накипеобразование даже при высокой жёсткости воды.
         </p>
@@ -252,7 +285,7 @@
       </div>
 
       <!-- Вкладка: Характеристики -->
-      <div class="tab-panel" data-tab="specs">
+      <div class="tab-panel" id="specs" data-tab="specs">
         <table class="spec-table">
           <tbody>
             <tr>
@@ -296,7 +329,7 @@
       </div>
 
       <!-- Вкладка: Применение -->
-      <div class="tab-panel" data-tab="apply">
+      <div class="tab-panel" id="apply" data-tab="apply">
         <ul class="application-list">
           <li>Крупные промышленные предприятия</li>
           <li>Муниципальные котельные</li>
@@ -320,7 +353,6 @@
         <article class="prod-card" data-id="07-05" data-fuel="газ" data-loading="горелка">
           <div class="prod-card__img">
             <div class="prod-card__img-placeholder">
-              <span class="prod-card__img-code">07.05</span>
             </div>
           </div>
           <div class="prod-card__body">
@@ -343,7 +375,6 @@
         <article class="prod-card" data-id="07-03" data-fuel="твёрдое" data-loading="ручная">
           <div class="prod-card__img">
             <div class="prod-card__img-placeholder">
-              <span class="prod-card__img-code">07.03</span>
             </div>
           </div>
           <div class="prod-card__body">
@@ -371,7 +402,11 @@
   <!-- CTA -->
   <section class="cta-band">
     <div class="container">
-      <h2>Нужна консультация?</h2>
+    <a class="cta-band__home" href="#top" aria-label="Наверх страницы">
+      <img src="/img/logo-icon.png" alt="" aria-hidden="true" width="44" height="44">
+      <span class="logo-mark">ИЗ<em>КО</em></span>
+    </a>
+        <h2>Нужна консультация?</h2>
       <p>Наши специалисты подберут оборудование под ваши задачи и объект.</p>
       <div class="cta-band__actions">
         <a class="btn-primary" href="tel:+78007078114">Позвонить</a>
@@ -379,42 +414,13 @@
       </div>
     </div>
   </section>
-
-  <!-- Подвал -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        <div class="site-footer__brand">
-          <a class="logo" href="/">
-            <span class="logo-mark">ИЗ<em>КО</em></span>
-          </a>
-          <p class="site-footer__tagline">
-            Промышленное котельное оборудование собственного производства.
-            Ижевск, с 2013 года.
-          </p>
-        </div>
-        <div>
-          <p class="site-footer__heading">Каталог</p>
-          <ul class="site-footer__links">
-            <li><a href="/catalog/">Все категории</a></li>
-            <li><a href="/catalog/kotelnye/">Котельные «Буран»</a></li>
-            <li><a href="/catalog/kotly/">Промышленные котлы</a></li>
-          </ul>
-        </div>
-        <div class="site-footer__contact">
-          <p class="site-footer__heading">Контакты</p>
-          <p><a href="tel:+78007078114">+7 (800) 707-81-14</a></p>
-          <p><a href="mailto:info@izko18.ru">info@izko18.ru</a></p>
-          <p>г. Ижевск,<br>Воткинское шоссе, 284/4</p>
-        </div>
-      </div>
-      <div class="site-footer__bottom">
-        <span class="site-footer__copy">© 2013–2026 ООО ИЗКО</span>
-        <a href="/catalog/kotly/" class="site-footer__copy">Назад к котлам</a>
-      </div>
-    </div>
-  </footer>
-
+<!-- Узкая правовая полоса — тот же текст, что в подвале главной -->
+<footer class="site-legal">
+  <div class="container site-legal__inner">
+    <p>&copy; 2013&ndash;2026 ИЗКО &middot; Ижевский завод коммунального оборудования<br>г. Ижевск УР, Воткинское шоссе 284/4</p>
+    <p>Продукция сертифицирована<br>Сварочное пр-во аттестовано НАКС</p>
+  </div>
+</footer>
   <!-- Мобильная sticky CTA -->
   <div class="pdp-mobile-cta" aria-label="Действия">
     <a class="btn-primary" href="tel:+78007078114">Запросить КП</a>
