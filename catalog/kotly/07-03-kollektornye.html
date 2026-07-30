@@ -150,8 +150,25 @@
       <div class="pdp-hero">
         <!-- SVG-схема продукта -->
         <div class="pdp-hero__visual" aria-label="Схема коллекторного котла">
-          <div class="pdp-hero__svg-placeholder">
-            <svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема коллекторного котла с экранированной топкой">
+          <div class="pdp-hero__svg-placeholder" data-blueprint="07-03">
+            <!-- Каркас в разметке, а не из скрипта: иначе чертёж
+                 появляется после загрузки и сдвигает страницу. -->
+            <div class="bp">
+              <div class="bp__stage"></div>
+              <ul class="bp__legend">
+                <li><button class="bp__chip bp__chip--gold" type="button">Верхний и нижний коллекторы</button></li>
+                <li><button class="bp__chip bp__chip--gold" type="button">Экран из цельнотянутых труб</button></li>
+                <li><button class="bp__chip bp__chip--ember" type="button">Топочная камера</button></li>
+                <li><button class="bp__chip bp__chip--ember" type="button">Колосниковая решётка</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Зольный ящик</button></li>
+                <li><button class="bp__chip bp__chip--ember" type="button">Загрузочная дверца</button></li>
+                <li><button class="bp__chip bp__chip--dim" type="button">Газоход и дымовой патрубок</button></li>
+                <li><button class="bp__chip bp__chip--dim" type="button">Патрубки подачи и обратки</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Опорная рама</button></li>
+              </ul>
+              <p class="bp__readout"></p>
+            </div>
+            <noscript><svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема коллекторного котла с экранированной топкой">
               <!-- Верхний коллектор -->
               <rect x="60" y="45" width="200" height="18" rx="3" stroke="#C9A435" stroke-width="2" fill="rgba(201,164,53,0.08)"/>
               <!-- Нижний коллектор -->
@@ -184,7 +201,7 @@
               <text x="287" y="58" font-family="Manrope, sans-serif" font-size="8" fill="#6A7A9A">П</text>
               <text x="287" y="181" font-family="Manrope, sans-serif" font-size="8" fill="#6A7A9A">О</text>
               <text x="160" y="238" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10" fill="#6A7A9A">КОЛЛЕКТОРНЫЙ · СХЕМА</text>
-            </svg>
+            </svg></noscript>
           </div>
         </div>
 
@@ -394,5 +411,6 @@
   </div>
 
   <script src="../js/catalog.js?v=5df563ce"></script>
+  <script src="/catalog/js/blueprint.js?v=68b7e929" defer></script>
 </body>
 </html>

@@ -150,8 +150,24 @@
       <div class="pdp-hero">
         <!-- SVG-схема продукта -->
         <div class="pdp-hero__visual" aria-label="Схема безнакипного котла-флагмана">
-          <div class="pdp-hero__svg-placeholder">
-            <svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема безнакипного водогрейного котла большой мощности">
+          <div class="pdp-hero__svg-placeholder" data-blueprint="07-07">
+            <!-- Каркас в разметке, а не из скрипта: иначе чертёж
+                 появляется после загрузки и сдвигает страницу. -->
+            <div class="bp">
+              <div class="bp__stage"></div>
+              <ul class="bp__legend">
+                <li><button class="bp__chip bp__chip--gold" type="button">Корпус котла</button></li>
+                <li><button class="bp__chip bp__chip--gold" type="button">Жаровая труба</button></li>
+                <li><button class="bp__chip bp__chip--gold" type="button">Дымогарные трубы</button></li>
+                <li><button class="bp__chip bp__chip--gold" type="button">Поворотные камеры</button></li>
+                <li><button class="bp__chip bp__chip--ember" type="button">Горелочный блок</button></li>
+                <li><button class="bp__chip bp__chip--dim" type="button">Газоход и дымовой патрубок</button></li>
+                <li><button class="bp__chip bp__chip--dim" type="button">Патрубки подачи и обратки</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Опорная рама</button></li>
+              </ul>
+              <p class="bp__readout"></p>
+            </div>
+            <noscript><svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема безнакипного водогрейного котла большой мощности">
               <!-- Основной цилиндр — максимально крупный, доминирует в кадре -->
               <rect x="28" y="40" width="256" height="140" rx="18" stroke="#C9A435" stroke-width="3" fill="rgba(201,164,53,0.06)"/>
               <!-- Левый торец — эллипс -->
@@ -224,7 +240,7 @@
 
               <!-- Код и название -->
               <text x="159" y="233" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9.5" fill="#6A7A9A">БЕЗНАКИПНЫЙ · СХЕМА</text>
-            </svg>
+            </svg></noscript>
           </div>
         </div>
 
@@ -430,5 +446,6 @@
   </div>
 
   <script src="../js/catalog.js?v=5df563ce"></script>
+  <script src="/catalog/js/blueprint.js?v=68b7e929" defer></script>
 </body>
 </html>
