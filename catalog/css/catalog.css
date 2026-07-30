@@ -2464,6 +2464,23 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
 }
 
 .bp { display: flex; flex-direction: column; gap: 14px; width: 100%; min-width: 0; }
+/* Скрипт вешает .bp на сам плейсхолдер и выбрасывает внутреннюю обёртку.
+   Голого `.bp` для этого мало: правило с :has() выше по специфичности,
+   и контейнер оставался display:block — четыре зазора по 14px исчезали
+   в момент отработки скрипта. Блок ужимался на 42px, всё под ним
+   прыгало вверх (CLS 0,05 на «Буране Г» при 1024px). Локально этого
+   не видно: с диска скрипт успевает до первой отрисовки. */
+.pdp-hero__visual:has([data-blueprint]) .pdp-hero__svg-placeholder.bp {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* align-items: center достаётся от базового правила плейсхолдера.
+     В колоночном flex это ужимает детей до ширины содержимого: холст
+     съезжал с 728px до 302px, а высота по aspect-ratio — с 516 до 214.
+     Растягиваем явно, иначе лечение хуже болезни. */
+  align-items: stretch;
+  justify-content: flex-start;
+}
 
 .bp__stage {
   position: relative;
