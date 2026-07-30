@@ -5,14 +5,20 @@
    заголовки перевёрстывались — это давало ВЕСЬ оставшийся CLS сайта
    (0,138 desk / 0,175 mob на главной).
    Теперь 6 файлов, 92 КБ, свой origin. Запасной Arial сжат size-adjust'ом
-   до ширины реального шрифта, метрики строки выровнены override'ами —
-   подмена перестаёт двигать текст. Пересобрать: _ops/fonts-build.py ═══ */
+   до ширины реального шрифта, метрики строки выровнены override'ами.
+   Но size-adjust правит высоту строки, а не ширину отдельных букв:
+   Arial и Manrope переносят строки в разных местах, и абзац на границе
+   переноса при подмене получал лишнюю строку. Поэтому у Manrope
+   font-display:optional — подмены не бывает вовсе: шрифт либо успел к
+   первой отрисовке, либо достанется следующему переходу из кеша.
+   Oswald остаётся на swap: заголовки коротки и границу не задевают.
+   Пересобрать: _ops/fonts-build.py ═══ */
 @font-face{font-family:'Oswald';src:url(/fonts/oswald-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Oswald';src:url(/fonts/oswald-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:'Oswald';src:url(/fonts/oswald-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Manrope';src:url(/fonts/manrope-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Manrope';src:url(/fonts/manrope-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Manrope';src:url(/fonts/manrope-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url(/fonts/manrope-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:'Manrope';src:url(/fonts/manrope-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:optional}
+@font-face{font-family:'Manrope';src:url(/fonts/manrope-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:optional}
 @font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:400;size-adjust:80.2%;ascent-override:148.8%;descent-override:36.0%;line-gap-override:0%}
 @font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:600;size-adjust:89.1%;ascent-override:133.9%;descent-override:32.4%;line-gap-override:0%}
 @font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-weight:700;size-adjust:91.5%;ascent-override:130.4%;descent-override:31.6%;line-gap-override:0%}
