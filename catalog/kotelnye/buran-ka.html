@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/kotelnye/buran-ka.html">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=0380c5fb">
+  <link rel="stylesheet" href="../css/catalog.css?v=f37b4b3d">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -150,8 +150,25 @@
       <div class="pdp-hero">
         <!-- SVG-схема продукта -->
         <div class="pdp-hero__visual" aria-label="Схема котельной Буран КА">
-          <div class="pdp-hero__svg-placeholder">
-            <svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема котельной с механизированной подачей">
+          <div class="pdp-hero__svg-placeholder" data-blueprint="buran-ka">
+            <!-- Каркас рисуется сразу разметкой, а не скриптом: иначе блок
+                 появлялся после загрузки JS и сдвигал всю страницу вниз. -->
+            <div class="bp">
+              <div class="bp__stage"></div>
+              <ul class="bp__legend">
+                <li><button class="bp__chip bp__chip--gold" type="button">Блок-контейнер</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Дымовая труба</button></li>
+                <li><button class="bp__chip bp__chip--gold" type="button">Котёл водогрейный</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Насосная группа</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Расширительный бак</button></li>
+                <li><button class="bp__chip bp__chip--gold" type="button">Шкаф автоматики</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Вход в блок</button></li>
+                <li><button class="bp__chip bp__chip--ember" type="button">Бункер и шнек</button></li>
+                <li><button class="bp__chip bp__chip--dim" type="button">Трубопроводы</button></li>
+              </ul>
+              <p class="bp__readout"></p>
+            </div>
+           <noscript><svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема котельной с механизированной подачей">
               <!-- Контейнер-блок -->
               <rect x="40" y="80" width="240" height="120" rx="4" stroke="#C9A435" stroke-width="2" fill="rgba(201,164,53,0.04)"/>
               <!-- Крыша -->
@@ -185,7 +202,7 @@
               <rect x="200" y="105" width="55" height="45" rx="3" stroke="#9AAAC8" stroke-width="1.2" fill="rgba(96,128,168,0.05)"/>
               <circle cx="227" cy="128" r="12" stroke="#9AAAC8" stroke-width="1" fill="rgba(96,128,168,0.04)"/>
               <text x="160" y="234" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10" fill="#6A7A9A">БУРАН КА · СХЕМА</text>
-            </svg>
+            </svg></noscript>
           </div>
         </div>
 
@@ -409,5 +426,6 @@
   </div>
 
   <script src="../js/catalog.js?v=5df563ce"></script>
+  <script src="/catalog/js/blueprint.js?v=aaedd213" defer></script>
 </body>
 </html>

@@ -2420,3 +2420,152 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
   .compare-table tbody tr::after,
   .pdp-hero__visual svg [data-draw] { transition: none; }
 }
+
+/* ═══ Интерактивный чертёж оборудования ══════════════════════
+   Покупатель может повернуть блок и ткнуть в узел. Цвета — те же
+   три, что и на всех схемах сайта: золото — то, что делает завод,
+   сталь — обвязка, «уголёк» — топливный узел, он и отличает
+   модификации друг от друга.
+   ═══════════════════════════════════════════════════════════ */
+/* Родительская рамка держала жёсткое 4:3 и overflow: hidden — чертёж
+   вместе с легендой в неё не влезал и обрезался. Там, где есть чертёж,
+   рамка отдаёт высоту содержимому: сам холст сохраняет пропорцию, а
+   легенда живёт под ним. */
+.pdp-hero__visual:has([data-blueprint]) {
+  /* min-width: 0 обязателен: элемент грид-колонки по умолчанию не уже
+     своего содержимого, а лента узлов в одну строку имеет огромную
+     минимальную ширину — без этого она растягивала всю колонку. */
+  min-width: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: none;
+  border: none;
+  border-radius: 0;
+  display: block;
+  padding: 0;
+}
+.pdp-hero__visual:has([data-blueprint]) .pdp-hero__svg-placeholder {
+  height: auto;
+  display: block;
+  gap: 0;
+}
+
+.bp { display: flex; flex-direction: column; gap: 14px; width: 100%; min-width: 0; }
+
+.bp__stage {
+  position: relative;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(120% 120% at 30% 15%, rgba(201,164,53,0.05) 0%, transparent 55%),
+    var(--bg2);
+  border: 1px solid var(--border);
+  cursor: grab;
+  touch-action: none;             /* иначе жест уводит страницу, а не блок */
+  overflow: hidden;
+  /* Держит высоту до того, как скрипт нарисует SVG — иначе появление
+     чертежа сдвигало страницу (ловили CLS 0.44 на планшете). */
+  aspect-ratio: 480 / 340;
+}
+.bp__stage.is-grabbing { cursor: grabbing; }
+.bp__stage:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.bp__svg { display: block; width: 100%; height: auto; }
+
+.bp__grid path {
+  fill: none;
+  stroke: var(--gold-ink);
+  stroke-width: 0.5;
+  opacity: 0.16;
+}
+
+.bp__part path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--dur-base, .25s) var(--ease-out, ease),
+              stroke var(--dur-base, .25s) var(--ease-out, ease);
+}
+.bp__part--gold  path { stroke: var(--gold-ink); }
+.bp__part--steel path { stroke: #9AAAC8; }
+.bp__part--ember path { stroke: #D97B3C; }
+.bp__part--dim   path { stroke: #6A7A9A; opacity: 0.7; }
+
+.bp__part.is-dim  path { opacity: 0.22; }
+.bp__part.is-off  path { opacity: 0.16; }
+.bp__part.is-hot  path,
+.bp__part.is-on   path { opacity: 1; stroke: var(--gold); }
+.bp__part.is-on   path { stroke-width: 2.4; }
+
+.bp__hint {
+  position: absolute; left: 14px; bottom: 12px;
+  font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); pointer-events: none;
+  transition: opacity var(--dur-base, .25s) var(--ease-out, ease);
+}
+.bp__stage.is-grabbing .bp__hint { opacity: 0; }
+
+.bp__legend {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  list-style: none; margin: 0; padding: 0;
+}
+.bp__chip {
+  font-size: .74rem; line-height: 1.2;
+  padding: calc(.42rem - 1px) .7rem;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-lt);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dur-fast, .18s) var(--ease-out, ease);
+}
+.bp__chip::before {
+  content: ''; display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  margin-right: 7px; vertical-align: 1px;
+}
+.bp__chip--gold::before  { background: var(--gold-ink); }
+.bp__chip--steel::before { background: #9AAAC8; }
+.bp__chip--ember::before { background: #D97B3C; }
+.bp__chip--dim::before   { background: #6A7A9A; }
+.bp__chip:hover { border-color: var(--border-g); color: var(--text); }
+.bp__chip.is-on {
+  border-color: var(--gold-ink); color: var(--gold-ink);
+  background: var(--gold-dim);
+}
+.bp__chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.bp__readout {
+  min-height: 2.6em; margin: 0;
+  font-size: .84rem; line-height: 1.55; color: var(--muted-lt);
+  opacity: 0; transform: translateY(-3px);
+  transition: opacity var(--dur-base, .25s) var(--ease-out, ease),
+              transform var(--dur-base, .25s) var(--ease-out, ease);
+}
+.bp__readout.is-on { opacity: 1; transform: none; }
+
+@media (max-width: 700px) {
+  .bp__chip { font-size: .72rem; padding: calc(.5rem - 1px) .65rem; }
+  .bp__hint { font-size: .64rem; left: 10px; bottom: 8px; }
+  /* Девять узлов в столбик занимали пять строк и выдавливали сам
+     чертёж за экран. Ставим в одну прокручиваемую ленту — тот же
+     приём, что у фильтров каталога. */
+  .bp__legend {
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+  }
+  .bp__legend::-webkit-scrollbar { display: none; }
+  .bp__chip { flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp__part path, .bp__readout, .bp__hint { transition: none; }
+}
