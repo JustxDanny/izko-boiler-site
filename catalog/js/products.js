@@ -12,7 +12,7 @@ window.IZKO_PRODUCTS = [
     desc: 'Шнековая подача из бункера 3–12 м³, модуляция 30–100%. Загрузка раз в смену.',
     img: '/img/projects/boiler-solid-fuel.768.jpg', href: '/catalog/kotelnye/buran-ka.html' },
   { id: 'buran-g', brand: 'Богатырь', group: 'kotelnye', code: '03.Г', name: 'Буран Г',
-    sub: 'Газ и жидкое топливо, полный автомат', power: '0,5–4,0 МВт', fuel: 'Газ / Мазут', fuelKey: 'gaz',
+    sub: 'Газ и жидкое топливо, полный автомат', power: '0,5–4,0 МВт', fuel: 'Газ / Дизель', fuelKey: 'gaz',
     desc: 'Двухтопливное исполнение газ↔дизель, каскад 2–4 котлов, КПД до 93%.',
     img: '/img/products/kotelnye/buran-g.768.jpg', href: '/catalog/kotelnye/buran-g.html' },
 
@@ -43,7 +43,7 @@ window.IZKO_PRODUCTS = [
     img: null, href: '/catalog/kotly/07-06-drevesnye-otkhody.html' },
   { id: '07-07', brand: 'Богатырь', group: 'kotly', code: '07.07', name: 'Безнакипные 4,65–7,56 МВт',
     sub: 'Флагман для крупной промышленности', power: '4,65–7,56 МВт', fuel: 'Газ / Мазут', fuelKey: 'gaz',
-    desc: 'Безнакипная конструкция, масса 12–28 т, гарантия 36 месяцев.',
+    desc: 'Безнакипная конструкция, масса 12–28 т, гарантия 24 месяца.',
     img: null, href: '/catalog/kotly/07-07-beznakipnye-bolshie.html' },
 
   /* ── ИЗКО · Водоснабжение ─────────────────────────────────── */
@@ -68,7 +68,7 @@ window.IZKO_PRODUCTS = [
 
   /* ── ИЗКО · Металлоконструкции ────────────────────────────── */
   { id: 'metall', brand: 'ИЗКО', group: 'metall', code: 'МК.01', name: 'Металлоконструкции под заказ',
-    sub: 'НАКС · лазер Bystronic · ±0,1 мм', power: null, fuel: null, fuelKey: null,
+    sub: 'Лазер Bystronic · ±0,1 мм', power: null, fuel: null, fuelKey: null,
     desc: 'Фермы, колонны, балки, лестницы по чертежам заказчика. Сварка Lincoln Electric.',
     img: '/img/products/metallokonstrukcii/metallokonstrukcii.886.jpg', href: null },
 

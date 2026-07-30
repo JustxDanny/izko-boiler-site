@@ -143,7 +143,7 @@
             "name": "Какой срок изготовления модульной котельной?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Стандартный срок производства БМК «Богатырь» — 60–90 рабочих дней с момента согласования ТЗ и поступления аванса. Срочные заказы и проекты повышенной сложности обсуждаются индивидуально."
+              "text": "Изготовление БМК «Богатырь» — 60–90 рабочих дней с момента согласования ТЗ и поступления аванса. Доставка готового блока на объект — 2–5 дней. Срочные заказы и проекты повышенной сложности обсуждаются индивидуально."
             }
           },
           {
@@ -315,7 +315,9 @@
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 3.4rem; height: 60px;
+      /* Пять пунктов вместо трёх: отступы и зазоры теперь тянутся
+         вместе с шириной, иначе бар вылезал за экран на 1100–1366px. */
+      padding: 0 clamp(1.75rem, 3vw, 3.4rem); height: 60px;
       background: rgb(16, 19, 28); /* opaque: was 0.97 + blur(24px) — the blur re-painted every scroll frame for a ~3% visible effect */
       border-bottom: 1px solid rgba(201, 164, 53, 0.18);
       box-shadow: 0 2px 20px rgba(0,0,0,0.4);
@@ -354,7 +356,7 @@
     .logo-mark em { font-style: normal; color: var(--gold-ink); }
 
     .nav-links {
-      display: flex; gap: 2.4rem; list-style: none;
+      display: flex; gap: clamp(0.95rem, 1.7vw, 2.4rem); list-style: none;
     }
     .nav-links a {
       position: relative;
@@ -389,7 +391,7 @@
       vertical-align: top;
     }
 
-    .nav-r { display: flex; align-items: center; gap: 1.75rem; }
+    .nav-r { display: flex; align-items: center; gap: clamp(0.8rem, 1.3vw, 1.75rem); }
     .nav-ph {
       font-family: var(--font-body);
       font-size: 0.92rem; font-weight: 700;
@@ -1182,8 +1184,18 @@
     .contact-info > p { color: var(--muted); line-height: 1.85; margin-bottom: 2.25rem; }
     /* Alexei's badge replaces the text heading; 50% radius crops the JPG's
        black corners so the disc sits directly on the section bg */
+    /* <picture> — инлайновый бокс: пока lazy-картинка не загрузилась,
+       его ширина 0, поэтому `min(300px, 72%)` внутри тоже считалось в
+       ноль, место не резервировалось, и появление бейджа роняло карту
+       на 300px вниз. Это и был весь CLS 0.15 на планшете и мобиле.
+       Ширину задаём обёртке, картинка тянется на 100% от неё. */
+    .contact-info picture:has(> .contact-badge) {
+      display: block;
+      width: min(300px, 72%);
+    }
     .contact-badge {
-      width: min(300px, 72%); height: auto;
+      width: 100%; height: auto;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
       display: block;
       /* centred on the column so it lines up under the "Связаться с нами"
@@ -1290,14 +1302,20 @@
        телефон + тема + кнопка не влезают в 1061–1246px, а шапка fixed —
        обрезка прошла бы молча, без горизонтального скролла. Тот же
        порог продублирован в catalog.css. */
-    @media (max-width: 1249px) { nav .cta { display: none; } }
+    /* Кнопка уходит раньше: с пятью пунктами на 1250–1330px бар не влезал */
+    @media (max-width: 1330px) { nav .cta { display: none; } }
     @media (max-width: 1060px) {
       nav { padding: 0 1.75rem; }
       .nav-links { display: none; }
       /* бургер поднят с 768 до 1060: ровно там, где прячутся ссылки.
          Раньше 769–1060px оставались вообще без меню — ни списка, ни
-         бургера. Тот же порог теперь и в catalog.css. */
-      .nav-hamburger { display: flex; }
+         бургера. Тот же порог теперь и в catalog.css.
+
+         Селектор с `nav` — не для красоты: базовое `.nav-hamburger
+         { display: none }` объявлено НИЖЕ по файлу, и при равной
+         специфичности выигрывало оно. Меню на мобильных не открывалось
+         вообще. 0,1,1 против 0,1,0 — порядок больше не решает. */
+      nav .nav-hamburger { display: flex; }
       .sec { padding: 1rem 1.75rem; }
       #hero { padding: 8rem 1.75rem 5rem; }
       .prod-grid { grid-template-columns: 1fr 1fr; }
@@ -1345,6 +1363,20 @@
       .stat:last-child { border-bottom: none; }
       .hero-watermark { display: none; }
       .prod-ghost, .about-ghost, .tech-ghost, .contact-ghost { display: none; }
+    }
+
+    /* ═══ УЗКИЕ ЭКРАНЫ ≤ 380px ══════════════════════════════════
+       iPhone SE 1-го поколения и старые Android'ы: страница уезжала
+       вбок на ~10px. Виноваты nowrap-подписи разделов и отступы
+       шапки — на 320px они шире вьюпорта. */
+    @media (max-width: 380px) {
+      nav { padding: 0 1rem; }
+      .chapter-tag {
+        padding: 0 0.75rem;
+        white-space: normal;
+        text-align: center;
+      }
+      .chapter-tag .label { letter-spacing: 0.1em; }
     }
 
     /* ═══ PHOTO IMAGES ══════════════════════════════════════ */
@@ -3319,6 +3351,9 @@
     <span class="logo-mark">ИЗ<em>КО</em></span>
   </a>
   <ul class="nav-links">
+    <li><a href="/">Главная</a></li>
+    <li><a href="/catalog/izko/">ИЗКО</a></li>
+    <li><a href="/catalog/bogatyr/">Богатырь</a></li>
     <li class="mm-host">
       <a href="/catalog/" aria-haspopup="true">Каталог <span class="mm-caret" aria-hidden="true">▾</span></a>
       <div class="mm-panel">
@@ -3355,7 +3390,6 @@
         });
       </script>
     </li>
-    <li><a href="#about">Производство</a></li>
     <li><a href="#contact">Контакты</a></li>
   </ul>
   <div class="nav-r">
@@ -3371,8 +3405,10 @@
   </div>
 </nav>
 <div class="nav-mobile-menu" id="navMobileMenu">
+  <a href="/">Главная</a>
+  <a href="/catalog/izko/">ИЗКО</a>
+  <a href="/catalog/bogatyr/">Богатырь</a>
   <a href="/catalog/">Каталог</a>
-  <a href="#about">Производство</a>
   <a href="#contact">Контакты</a>
   <a href="#contact" class="mob-cta">Заказать звонок</a>
 </div>
@@ -3423,7 +3459,7 @@
       <div class="pillar-sep"></div>
       <div class="pillar">
         <span class="pillar-name">Поставка</span>
-        <span class="pillar-desc">заводская готовность за 2–5 дней</span>
+        <span class="pillar-desc">доставка на объект за 2–5 дней</span>
       </div>
     </div>
 
@@ -3804,12 +3840,12 @@
       <div class="stat-label">Производственный комплекс</div>
     </div>
     <div class="stat reveal d3">
-      <div class="stat-n"><span class="cnt" data-to="123">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-n"><span class="cnt" data-to="500">0</span><span class="stat-unit">+</span></div>
       <div class="stat-label">Реализованных проектов</div>
     </div>
     <div class="stat reveal d4">
-      <div class="stat-n"><span class="cnt" data-to="42">0</span></div>
-      <div class="stat-label">Аттестации НАКС / инженеры</div>
+      <div class="stat-n"><span class="cnt" data-to="24">0</span><span class="stat-unit"> мес.</span></div>
+      <div class="stat-label">Гарантия на оборудование</div>
     </div>
   </div>
 </div>
@@ -4085,7 +4121,7 @@
   </div>
   <div class="ft-rt">
     Продукция сертифицирована<br>
-    Сварочное пр-во аттестовано НАКС
+    Собственное сварочное производство
   </div>
 </footer>
 

@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/sravnit/">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=aa864c10">
+  <link rel="stylesheet" href="../css/catalog.css?v=b00ccd93">
   <style>
     /* ── Страница сравнения ────────────────────────────────────── */
     .compare-page {
@@ -217,6 +217,9 @@
       <span class="logo-mark">ИЗ<em>КО</em></span>
     </a>
     <ul class="nav-links">
+      <li><a href="/">Главная</a></li>
+      <li><a href="/catalog/izko/">ИЗКО</a></li>
+      <li><a href="/catalog/bogatyr/">Богатырь</a></li>
       <li class="mm-host">
         <a href="/catalog/" aria-haspopup="true">Каталог <span class="mm-caret" aria-hidden="true">&#9662;</span></a>
         <div class="mm-panel">
@@ -244,7 +247,6 @@
           </div>
         </div>
       </li>
-      <li><a href="/#about">Производство</a></li>
       <li><a href="/#contact">Контакты</a></li>
     </ul>
     <div class="nav-r">
@@ -261,8 +263,10 @@
   </div>
 </nav>
 <div class="nav-mobile-menu" id="navMobileMenu">
+  <a href="/">Главная</a>
+  <a href="/catalog/izko/">ИЗКО</a>
+  <a href="/catalog/bogatyr/">Богатырь</a>
   <a href="/catalog/">Каталог</a>
-  <a href="/#about">Производство</a>
   <a href="/#contact">Контакты</a>
   <a href="/#contact" class="mob-cta">Заказать звонок</a>
 </div>
@@ -555,14 +559,28 @@
       });
     }
 
-    /* ── Мобильное меню ────────────────────────────────────────── */
+    /* ── Мобильное меню ──────────────────────────────────────────
+       Раскрываем панель #navMobileMenu — как на всех остальных
+       страницах. Здесь оставался старый вариант (класс is-open на
+       самом .nav-links), и на телефоне меню просто не открывалось. */
     var toggle = document.querySelector('.nav-toggle');
-    var navList = document.querySelector('.nav-links');
-    if (toggle && navList) {
+    var menu = document.getElementById('navMobileMenu');
+    if (toggle && menu) {
       toggle.addEventListener('click', function () {
         var expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
-        navList.classList.toggle('is-open', !expanded);
+        menu.classList.toggle('open', !expanded);
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          toggle.setAttribute('aria-expanded', 'false');
+          menu.classList.remove('open');
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('open');
       });
     }
 

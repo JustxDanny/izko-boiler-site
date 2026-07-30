@@ -136,12 +136,12 @@ input, select { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2.4rem;
+  gap: clamp(1rem, 1.8vw, 2.4rem);
   height: 100%;
   /* full-bleed, edge-pinned — matches landing-A nav (padding: 0 3.4rem,
      no max-width container). Was max-width:1240px + margin auto, which
      floated the bar centered while the landing bar sat left. */
-  padding: 0 3.4rem;
+  padding: 0 clamp(1.75rem, 3vw, 3.4rem);
 }
 /* responsive nav padding scale — mirrors landing-A breakpoints exactly */
 @media (max-width: 1060px) { .site-nav__inner { padding: 0 1.75rem; } }
@@ -180,7 +180,7 @@ input, select { font: inherit; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2.4rem;
+  gap: clamp(0.95rem, 1.7vw, 2.4rem);
 }
 .nav-links a {
   position: relative;
@@ -271,7 +271,7 @@ input, select { font: inherit; }
 .nav-r {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: clamp(0.8rem, 1.3vw, 1.75rem);
 }
 
 /* Кнопка «Заказать звонок» — копия .cta с главной, значение в значение:
@@ -401,7 +401,7 @@ input, select { font: inherit; }
    1061–1246px «Заказать звонок» уезжала за правый край — и молча, без
    скролла, потому что шапка position:fixed. Ниже 1250px кнопку прячем:
    телефон рядом остаётся, а на ≤1060 её дублирует мобильное меню. */
-@media (max-width: 1249px) { .nav-cta { display: none; } }
+@media (max-width: 1330px) { .nav-cta { display: none; } }
 @media (max-width: 768px) {
   .nav-phone { display: none; }
   .nav-r { gap: 0.75rem; }
