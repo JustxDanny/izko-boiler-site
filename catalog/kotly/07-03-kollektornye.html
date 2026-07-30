@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/kotly/07-03-kollektornye.html">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=403357c3">
+  <link rel="stylesheet" href="../css/catalog.css?v=74bf4a64">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -154,7 +154,18 @@
             <!-- Каркас в разметке, а не из скрипта: иначе чертёж
                  появляется после загрузки и сдвигает страницу. -->
             <div class="bp">
+              <div class="bp__views" role="tablist" aria-label="Вид изделия">
+                <button class="bp__view is-on" type="button" data-view="scheme"
+                        role="tab" aria-selected="true">Чертёж</button>
+                <button class="bp__view" type="button" data-view="photo"
+                        role="tab" aria-selected="false">Фото</button>
+              </div>
               <div class="bp__stage"></div>
+              <div class="bp__photo" hidden>
+                <button class="bp__photo-btn" type="button" aria-label="Открыть фото во весь экран">
+                  <picture><source srcset="/img/products/kotly/kollektornye.714.avif" type="image/avif"><img src="/img/products/kotly/kollektornye.714.jpg" alt="Коллекторный водогрейный котёл — фронт с топочными дверцами" width="714" height="536" loading="lazy" decoding="async"></picture>
+                </button>
+              </div>
               <ul class="bp__legend">
                 <li><button class="bp__chip bp__chip--gold" type="button">Верхний и нижний коллекторы</button></li>
                 <li><button class="bp__chip bp__chip--gold" type="button">Экран из цельнотянутых труб</button></li>
@@ -409,6 +420,6 @@
   </div>
 
   <script src="../js/catalog.js?v=5df563ce"></script>
-  <script src="/catalog/js/blueprint.js?v=68b7e929" defer></script>
+  <script src="/catalog/js/blueprint.js?v=f323e9ee" defer></script>
 </body>
 </html>

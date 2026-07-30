@@ -513,8 +513,16 @@
 
   /* ── Разметка ──────────────────────────────────────────────── */
 
+  /* Каркас уже лежит в разметке — забираем из него то, что скрипт не
+     перерисовывает (переключатель вида и саму фотографию), и только
+     потом чистим. Иначе живой чертёж сносил бы кнопки «Чертёж/Фото». */
+  var keepViews = host.querySelector('.bp__views');
+  var keepPhoto = host.querySelector('.bp__photo');
+  if (keepViews) keepViews.parentNode.removeChild(keepViews);
+  if (keepPhoto) keepPhoto.parentNode.removeChild(keepPhoto);
   while (host.firstChild) host.removeChild(host.firstChild);
   host.classList.add('bp');
+  if (keepViews) host.appendChild(keepViews);
 
   var stage = document.createElement('div');
   stage.className = 'bp__stage';
@@ -554,6 +562,7 @@
   stage.appendChild(svg);
   stage.appendChild(hint);
   host.appendChild(stage);
+  if (keepPhoto) host.appendChild(keepPhoto);
 
   /* Легенда — она же список узлов для клавиатуры и скринридера */
   var legend = document.createElement('ul');
@@ -738,6 +747,64 @@
       });
     }
   });
+
+  /* ── Переключатель «Чертёж / Фото» ──────────────────────────
+     Чертёж отвечает, как изделие устроено; фотография — как оно
+     выглядит вживую. Это разные вопросы, и прятать один ответ за
+     другой незачем. Разметка уже в HTML, скрипт только оживляет. */
+  var views = keepViews, photo = keepPhoto;
+  if (views && photo) {
+    var stageWrap = stage;
+    var legendEl = legend;
+    views.addEventListener('click', function (e) {
+      var btn = e.target.closest('.bp__view');
+      if (!btn) return;
+      var wantPhoto = btn.getAttribute('data-view') === 'photo';
+      views.querySelectorAll('.bp__view').forEach(function (x) {
+        var on = x === btn;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', String(on));
+      });
+      photo.hidden = !wantPhoto;
+      stageWrap.hidden = wantPhoto;
+      if (legendEl) legendEl.hidden = wantPhoto;
+      if (readout) readout.hidden = wantPhoto;
+      if (!wantPhoto) kick();
+    });
+
+    /* Лайтбокс: снимок раскрывается по центру экрана. Крестик 44px,
+       Esc и клик по фону закрывают — те же правила, что у остальных
+       накладок сайта. */
+    var img = photo.querySelector('img');
+    photo.querySelector('.bp__photo-btn').addEventListener('click', function () {
+      var lb = document.createElement('div');
+      lb.className = 'bp__lb';
+      lb.innerHTML = '';
+      var bg = document.createElement('div');
+      bg.className = 'bp__lb-bg';
+      var big = document.createElement('img');
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'bp__lb-x';
+      x.setAttribute('aria-label', 'Закрыть');
+      x.textContent = '×';
+      lb.appendChild(bg); lb.appendChild(big); lb.appendChild(x);
+      document.body.appendChild(lb);
+      document.body.classList.add('modal-open');
+      function close() {
+        document.body.classList.remove('modal-open');
+        if (lb.parentNode) lb.parentNode.removeChild(lb);
+        document.removeEventListener('keydown', onKey);
+      }
+      function onKey(e) { if (e.key === 'Escape') close(); }
+      bg.addEventListener('click', close);
+      x.addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      x.focus();
+    });
+  }
 
   draw();
   if (!reduced) kick();

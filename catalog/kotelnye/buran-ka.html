@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/kotelnye/buran-ka.html">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=403357c3">
+  <link rel="stylesheet" href="../css/catalog.css?v=74bf4a64">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -154,7 +154,18 @@
             <!-- Каркас рисуется сразу разметкой, а не скриптом: иначе блок
                  появлялся после загрузки JS и сдвигал всю страницу вниз. -->
             <div class="bp">
+              <div class="bp__views" role="tablist" aria-label="Вид изделия">
+                <button class="bp__view is-on" type="button" data-view="scheme"
+                        role="tab" aria-selected="true">Чертёж</button>
+                <button class="bp__view" type="button" data-view="photo"
+                        role="tab" aria-selected="false">Фото</button>
+              </div>
               <div class="bp__stage"></div>
+              <div class="bp__photo" hidden>
+                <button class="bp__photo-btn" type="button" aria-label="Открыть фото во весь экран">
+                  <picture><source srcset="/img/projects/boiler-solid-fuel.768.avif" type="image/avif"><img src="/img/projects/boiler-solid-fuel.768.jpg" alt="Модульная котельная «Буран КА» с механизированной подачей" width="768" height="576" loading="lazy" decoding="async"></picture>
+                </button>
+              </div>
               <ul class="bp__legend">
                 <li><button class="bp__chip bp__chip--gold" type="button">Блок-контейнер</button></li>
                 <li><button class="bp__chip bp__chip--steel" type="button">Дымовая труба</button></li>
@@ -426,6 +437,6 @@
   </div>
 
   <script src="../js/catalog.js?v=5df563ce"></script>
-  <script src="/catalog/js/blueprint.js?v=68b7e929" defer></script>
+  <script src="/catalog/js/blueprint.js?v=f323e9ee" defer></script>
 </body>
 </html>
