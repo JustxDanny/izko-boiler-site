@@ -87,13 +87,6 @@
       border-color: var(--ember);
       color: var(--ember);
     }
-    .col-header__code {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--gold-ink);
-      margin-bottom: 6px;
-    }
     .col-header__name {
       font-family: var(--font-display);
       font-size: 1rem;
@@ -151,6 +144,17 @@
     }
     .compare-table .row-value--empty {
       color: var(--muted);
+    }
+    .compare-note {
+      margin: 14px 2px 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .compare-note b {
+      color: var(--text);
+      font-weight: 600;
     }
 
     /* ── Пустое состояние ──────────────────────────────────────── */
@@ -433,6 +437,11 @@
       history.replaceState(null, '', url.toString());
     }
 
+    /* «По запросу» — значение есть, но не опубликовано: назовём в КП.
+       Прочерк — характеристика к модели не относится: молча пропускаем. */
+    var ON_REQUEST_RE = /^\s*(по\s+запросу|уточняется|н\/д)\s*$/i;
+    var DASH_RE = /^\s*(—|-|)\s*$/;
+
     /* ── Рендер ────────────────────────────────────────────────── */
     var root = document.getElementById('js-compare-root');
     var subtitle = document.getElementById('js-compare-subtitle');
@@ -478,7 +487,6 @@
           '<div class="col-header__remove">' +
           '<button class="col-header__remove-btn" data-remove="' + id + '" aria-label="Убрать ' + p.name + '">✕</button>' +
           '</div>' +
-          '<div class="col-header__code">' + p.code + '</div>' +
           '<div class="col-header__name">' + p.name + '</div>' +
           '<div class="col-header__subtitle">' + p.subtitle + '</div>' +
           '<a class="col-header__link" href="' + p.url + '">Подробнее</a>' +
@@ -487,18 +495,44 @@
 
       html += '</tr></thead><tbody>';
 
-      /* Строки характеристик */
+      /* Строки характеристик.
+         Строку, где у всех выбранных моделей нет опубликованного значения,
+         не показываем — сравнивать «по запросу» с «по запросу» бессмысленно.
+         Такие характеристики собираем в сноску под таблицей. */
+      var unknown = [];
       allKeys.forEach(function (key) {
-        html += '<tr><td class="row-label">' + key + '</td>';
-        ids.forEach(function (id) {
+        var cells = ids.map(function (id) {
           var val = (ALL_PRODUCTS[id].specs[key] || '—');
-          var isEmpty = (val === '—');
-          html += '<td class="row-value' + (isEmpty ? ' row-value--empty' : '') + '">' + val + '</td>';
+          return {
+            val: val,
+            known: !ON_REQUEST_RE.test(val) && !DASH_RE.test(val),
+            onRequest: ON_REQUEST_RE.test(val)
+          };
+        });
+        if (!cells.some(function (c) { return c.known; })) {
+          /* Обещаем значение в КП только там, где оно вообще существует */
+          if (cells.some(function (c) { return c.onRequest; })) unknown.push(key);
+          return;
+        }
+
+        html += '<tr><td class="row-label">' + key + '</td>';
+        cells.forEach(function (c) {
+          html += '<td class="row-value' + (c.known ? '' : ' row-value--empty') + '">' + c.val + '</td>';
         });
         html += '</tr>';
       });
 
       html += '</tbody></table></div>';
+
+      if (unknown.length) {
+        html +=
+          '<p class="compare-note">' +
+          (unknown.length === 1 ? 'Характеристика' : 'Характеристики') + ' ' +
+          '<b>' + unknown.join(', ') + '</b> ' +
+          (unknown.length === 1 ? 'зависит' : 'зависят') +
+          ' от конфигурации — назовём точные значения в коммерческом предложении.' +
+          '</p>';
+      }
 
       /* Нижний CTA */
       html +=

@@ -12,7 +12,6 @@ node_modules/
 temp_screenshots/
 video/*.mov
 *.bak-*
-catalog
 
 # safety net: secrets & data must never be committed
 .env
