@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/kotelnye/buran-g.html">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=74bf4a64">
+  <link rel="stylesheet" href="../css/catalog.css?v=cd2edefd">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,7 +68,7 @@
   }
   </script>
 </head>
-<body>
+<body class="pdp-lean">
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 
 <!-- ═══ ГЛОБАЛЬНАЯ ШАПКА — идентична на всех страницах сайта ═══
@@ -168,13 +168,14 @@
               </div>
               <ul class="bp__legend">
                 <li><button class="bp__chip bp__chip--gold" type="button">Блок-контейнер</button></li>
-                <li><button class="bp__chip bp__chip--steel" type="button">Дымовая труба</button></li>
-                <li><button class="bp__chip bp__chip--gold" type="button">Котёл водогрейный</button></li>
+                <li><button class="bp__chip bp__chip--gold" type="button">Каскад котлов</button></li>
+                <li><button class="bp__chip bp__chip--steel" type="button">Дымовые трубы</button></li>
+                <li><button class="bp__chip bp__chip--ember" type="button">Горелочные блоки</button></li>
+                <li><button class="bp__chip bp__chip--ember" type="button">Газовый ввод</button></li>
                 <li><button class="bp__chip bp__chip--steel" type="button">Насосная группа</button></li>
                 <li><button class="bp__chip bp__chip--steel" type="button">Расширительный бак</button></li>
                 <li><button class="bp__chip bp__chip--gold" type="button">Шкаф автоматики</button></li>
                 <li><button class="bp__chip bp__chip--steel" type="button">Вход в блок</button></li>
-                <li><button class="bp__chip bp__chip--ember" type="button">Горелка</button></li>
                 <li><button class="bp__chip bp__chip--dim" type="button">Трубопроводы</button></li>
               </ul>
               <p class="bp__readout"></p>
@@ -225,7 +226,7 @@
         <div class="pdp-hero__info">
           <span class="pdp-hero__code">СЕРИЯ БУРАН</span>
           <h1 class="pdp-hero__name">Котельная «Буран Г»</h1>
-          <p class="pdp-hero__subtitle">
+          <p class="pdp-hero__subtitle" id="desc">
             Газовые и жидкотопливные котельные с полной автоматизацией.
             КПД до 93%, каскадное управление 2–4 котлами.
           </p>
@@ -260,105 +261,59 @@
     </div>
   </section>
 
-  <!-- Тело с вкладками -->
+  <!-- ═══ Тело страницы ═══════════════════════════════════════════
+       Вкладок больше нет. Они прятали две трети содержимого за клик и
+       при этом занимали место: покупатель платил действием за то, что
+       и так должен видеть. Теперь всё на одном экране, а объяснения
+       заменены связью с чертежом — строку можно навести и увидеть, где
+       этот узел стоит. -->
   <section class="pdp-body">
     <div class="container">
+      <div class="pdp-grid">
 
-      <nav class="tab-nav" aria-label="Разделы описания продукта">
-        <a href="#desc" data-tab="desc" class="is-active">Описание</a>
-        <a href="#specs" data-tab="specs">Характеристики</a>
-        <a href="#apply" data-tab="apply">Применение</a>
-      </nav>
+        <div class="pdp-col">
+          <h2 class="pdp-h2" id="specs">Характеристики</h2>
+          <p class="pdp-h2__note">Наведите строку — узел загорится на чертеже</p>
+          <dl class="spec-list">
+              <div class="spec-item" data-part="kotel"><dt>Мощность</dt><dd>0,5 – 4,0 МВт</dd></div>
+              <div class="spec-item" data-part="gru"><dt>Топливо</dt><dd>Природный газ, дизельное топливо</dd></div>
+              <div class="spec-item" data-part="gorelka"><dt>Горелка</dt><dd>Блочная — ELCO, Weishaupt, аналоги</dd></div>
+              <div class="spec-item" data-part="kotel"><dt>Котёл</dt><dd>Дымогарный жаротрубный</dd></div>
+              <div class="spec-item" data-part="kotel"><dt>КПД</dt><dd>До 93% на природном газе</dd></div>
+              <div class="spec-item" data-part="shkaf"><dt>Управление</dt><dd>Каскадное, 2–4 котла</dd></div>
+              <div class="spec-item" data-part="truby"><dt>Теплоноситель</dt><dd>Вода (незамерзайка)</dd></div>
+              <div class="spec-item" data-part="korpus"><dt>Утепление</dt><dd>Минвата 100 мм</dd></div>
+              <div class="spec-item" data-part="korpus"><dt>Обшивка</dt><dd>Профлист оцинкованный</dd></div>
+              <div class="spec-item"><dt>Давление</dt><dd>По запросу</dd></div>
+              <div class="spec-item"><dt>Масса</dt><dd>По запросу</dd></div>
+              <div class="spec-item"><dt>Документация</dt><dd>Паспорт, ТУ, схема</dd></div>
+          </dl>
+        </div>
 
-      <!-- Вкладка: Описание -->
-      <div class="tab-panel is-active" id="desc" data-tab="desc">
-        <p class="pdp-desc">
-          Газовые и жидкотопливные котельные «Буран Г» комплектуются дымогарными котлами
-          мощностью от 0,5 МВт и горелочными устройствами отечественного или импортного
-          производства. Полная автоматизация: розжиг, модуляция, аварийное отключение,
-          каскадное управление от 2 котлов. На объект приходит готовый блок-контейнер,
-          подключение газа и запуск занимают минимум времени.
-        </p>
-        <ul class="feature-list">
-          <li>Двухтопливное исполнение: переход газ ↔ дизель без замены горелки</li>
-          <li>Каскадное управление 2–4 котлами с общей автоматикой</li>
-          <li>КПД до 93% на природном газе</li>
-        </ul>
+        <div class="pdp-col">
+          <h2 class="pdp-h2">В блоке уже стоит</h2>
+          <ul class="pdp-chips">
+            <li><button type="button" class="pdp-chip" data-part="kotel">Каскад котлов</button></li>
+            <li><button type="button" class="pdp-chip" data-part="gorelka">Горелочные блоки</button></li>
+            <li><button type="button" class="pdp-chip" data-part="gru">Газовый ввод</button></li>
+            <li><button type="button" class="pdp-chip" data-part="obvyazka">Насосная группа</button></li>
+            <li><button type="button" class="pdp-chip" data-part="bak">Расширительный бак</button></li>
+            <li><button type="button" class="pdp-chip" data-part="shkaf">Каскадная автоматика</button></li>
+            <li><button type="button" class="pdp-chip" data-part="truba">Дымовые трубы</button></li>
+          </ul>
+          <p class="pdp-note">Переход газ ↔ дизель без замены горелки. Каскад из 2–4 котлов экономит 8–15% топлива против одного котла на максимуме.</p>
+
+          <h2 class="pdp-h2 pdp-h2--gap" id="apply">Где ставят</h2>
+          <ul class="pdp-chips pdp-chips--plain">
+            <li><span class="pdp-chip">Газифицированные объекты</span></li>
+            <li><span class="pdp-chip">Промышленные предприятия</span></li>
+            <li><span class="pdp-chip">Муниципальные котельные</span></li>
+            <li><span class="pdp-chip">Жилые посёлки</span></li>
+          </ul>
+          <p class="pdp-note">Для объектов с магистральным газом и требованием резервного топлива.</p>
+        </div>
+
       </div>
-
-      <!-- Вкладка: Характеристики -->
-      <div class="tab-panel" id="specs" data-tab="specs">
-        <table class="spec-table">
-          <tbody>
-            <tr>
-              <td>Мощность</td>
-              <td>0,5 – 4,0 МВт</td>
-            </tr>
-            <tr>
-              <td>Топливо</td>
-              <td>Природный газ, дизельное топливо (мазут)</td>
-            </tr>
-            <tr>
-              <td>Горелка</td>
-              <td>Блочная — ELCO, Weishaupt, отечественные аналоги</td>
-            </tr>
-            <tr>
-              <td>Котёл</td>
-              <td>Дымогарный жаротрубный</td>
-            </tr>
-            <tr>
-              <td>КПД</td>
-              <td>До 93% (на природном газе)</td>
-            </tr>
-            <tr>
-              <td>Управление</td>
-              <td>Автоматическое, каскадное (2–4 котла)</td>
-            </tr>
-            <tr>
-              <td>Теплоноситель</td>
-              <td>Вода (незамерзайка)</td>
-            </tr>
-            <tr>
-              <td>Утепление</td>
-              <td>Минвата 100 мм</td>
-            </tr>
-            <tr>
-              <td>Обшивка</td>
-              <td>Профлист оцинкованный</td>
-            </tr>
-            <tr>
-              <td>Давление</td>
-              <td>По запросу</td>
-            </tr>
-            <tr>
-              <td>Масса</td>
-              <td>По запросу</td>
-            </tr>
-            <tr>
-              <td>Документация</td>
-              <td>Паспорт, ТУ, схема</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Вкладка: Применение -->
-      <div class="tab-panel" id="apply" data-tab="apply">
-        <ul class="application-list">
-          <li>Газифицированные объекты</li>
-          <li>Промышленные предприятия</li>
-          <li>Муниципальные котельные</li>
-          <li>Жилые посёлки</li>
-        </ul>
-        <p class="application-note">
-          «Буран Г» оптимален для объектов с подключением к газовой магистрали или
-          потребностью в резервном топливе. Двухтопливное исполнение обеспечивает
-          надёжность: при перебоях с газом котельная автоматически переходит на дизельное
-          топливо. Каскадное управление снижает удельный расход топлива на 8–15% по
-          сравнению с одиночным котлом максимальной мощности.
-        </p>
-      </div>
-
     </div>
   </section>
 
@@ -370,8 +325,7 @@
 
         <article class="prod-card" data-id="buran-k" data-fuel="твёрдое" data-loading="ручная">
           <div class="prod-card__img">
-            <div class="prod-card__img-placeholder">
-            </div>
+            <picture><source srcset="/img/family-bogatyr.768.avif" type="image/avif"><img src="/img/family-bogatyr.768.jpg" alt="Модульная котельная «Буран К» на объекте" width="768" height="512" loading="lazy" decoding="async"></picture>
           </div>
           <div class="prod-card__body">
             <div class="prod-card__badges">
@@ -392,8 +346,7 @@
 
         <article class="prod-card" data-id="buran-ka" data-fuel="твёрдое" data-loading="механическая">
           <div class="prod-card__img">
-            <div class="prod-card__img-placeholder">
-            </div>
+            <picture><source srcset="/img/projects/boiler-solid-fuel.768.avif" type="image/avif"><img src="/img/projects/boiler-solid-fuel.768.jpg" alt="Модульная котельная «Буран КА» с механизированной подачей" width="768" height="576" loading="lazy" decoding="async"></picture>
           </div>
           <div class="prod-card__body">
             <div class="prod-card__badges">
@@ -444,7 +397,7 @@
     <a class="btn-secondary" href="mailto:info@izko18.ru">Написать</a>
   </div>
 
-  <script src="../js/catalog.js?v=5df563ce"></script>
-  <script src="/catalog/js/blueprint.js?v=f323e9ee" defer></script>
+  <script src="../js/catalog.js?v=c77af775"></script>
+  <script src="/catalog/js/blueprint.js?v=cebf67d5" defer></script>
 </body>
 </html>

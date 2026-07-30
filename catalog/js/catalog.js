@@ -216,42 +216,6 @@
     }
   }
 
-  /* ── Вкладки ──────────────────────────────────────────────── */
-  function initTabs() {
-    const nav = document.querySelector('.tab-nav');
-    if (!nav) return;
-
-    function activate(target, pushHash) {
-      if (!nav.querySelector('a[data-tab="' + target + '"]')) return false;
-      nav.querySelectorAll('a[data-tab]').forEach(function (l) {
-        l.classList.toggle('is-active', l.dataset.tab === target);
-      });
-      document.querySelectorAll('.tab-panel').forEach(function (panel) {
-        panel.classList.toggle('is-active', panel.dataset.tab === target);
-      });
-      if (pushHash && history.replaceState) history.replaceState(null, '', '#' + target);
-      return true;
-    }
-
-    nav.querySelectorAll('a[data-tab]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        activate(link.dataset.tab, true);
-      });
-    });
-
-    /* Прямая ссылка вида …/07-01-….html#specs должна открывать эту
-       вкладку. Панелям выданы id — якорь резолвится, а нужную панель
-       включаем здесь: CSS-правилом :target их показалось бы две. */
-    if (location.hash && activate(location.hash.slice(1), false)) return;
-
-    // Активировать первую вкладку при загрузке, если ещё нет активных
-    if (!nav.querySelector('a[data-tab].is-active')) {
-      const first = nav.querySelector('a[data-tab]');
-      if (first) activate(first.dataset.tab, false);
-    }
-  }
-
   /* ── Мобильное меню ─────────────────────────────────────────
      Раскрывает отдельную панель #navMobileMenu под шапкой — тот же
      механизм, что на главной. Раньше здесь разворачивался сам
@@ -306,7 +270,6 @@
     initChipFocusScroll();
     initFilters();
     initCompare();
-    initTabs();
     initMobileNav();
   });
 

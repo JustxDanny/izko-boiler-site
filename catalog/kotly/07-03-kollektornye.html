@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/kotly/07-03-kollektornye.html">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=74bf4a64">
+  <link rel="stylesheet" href="../css/catalog.css?v=cd2edefd">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,7 +68,7 @@
   }
   </script>
 </head>
-<body>
+<body class="pdp-lean">
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 
 <!-- ═══ ГЛОБАЛЬНАЯ ШАПКА — идентична на всех страницах сайта ═══
@@ -220,7 +220,7 @@
         <div class="pdp-hero__info">
           <span class="pdp-hero__code">КОТЛЫ</span>
           <h1 class="pdp-hero__name">Котлы коллекторные</h1>
-          <p class="pdp-hero__subtitle">Высокий КПД на угле</p>
+          <p class="pdp-hero__subtitle" id="desc">Высокий КПД на угле</p>
 
           <!-- Полоса ключевых параметров -->
           <div class="spec-strip">
@@ -252,89 +252,58 @@
     </div>
   </section>
 
-  <!-- Тело с вкладками -->
+  <!-- ═══ Тело страницы ═══════════════════════════════════════════
+       Вкладок больше нет. Они прятали две трети содержимого за клик и
+       при этом занимали место: покупатель платил действием за то, что
+       и так должен видеть. Теперь всё на одном экране, а объяснения
+       заменены связью с чертежом — строку можно навести и увидеть, где
+       этот узел стоит. -->
   <section class="pdp-body">
     <div class="container">
+      <div class="pdp-grid">
 
-      <nav class="tab-nav" aria-label="Разделы описания продукта">
-        <a href="#desc" data-tab="desc" class="is-active">Описание</a>
-        <a href="#specs" data-tab="specs">Характеристики</a>
-        <a href="#apply" data-tab="apply">Применение</a>
-      </nav>
+        <div class="pdp-col">
+          <h2 class="pdp-h2" id="specs">Характеристики</h2>
+          <p class="pdp-h2__note">Наведите строку — узел загорится на чертеже</p>
+          <dl class="spec-list">
+              <div class="spec-item" data-part="kollektory"><dt>Мощность</dt><dd>0,2 – 1,2 МВт</dd></div>
+              <div class="spec-item" data-part="topka"><dt>Топливо</dt><dd>Твёрдое (уголь, дрова)</dd></div>
+              <div class="spec-item" data-part="dvertsa-zagruzochnaya"><dt>Загрузка</dt><dd>Ручная</dd></div>
+              <div class="spec-item" data-part="kollektory"><dt>Конструкция</dt><dd>Трубчатый коллекторный</dd></div>
+              <div class="spec-item" data-part="ekran-trubny"><dt>Топочная камера</dt><dd>Экранированная, цельнотянутые трубы</dd></div>
+              <div class="spec-item" data-part="topka"><dt>КПД</dt><dd>До 82% на угле</dd></div>
+              <div class="spec-item" data-part="patrubki"><dt>Рабочее давление</dt><dd>1,0 МПа</dd></div>
+              <div class="spec-item" data-part="patrubki"><dt>Теплоноситель</dt><dd>Вода</dd></div>
+              <div class="spec-item"><dt>Масса</dt><dd>По запросу</dd></div>
+              <div class="spec-item"><dt>Документация</dt><dd>Паспорт, ТУ, схема</dd></div>
+          </dl>
+        </div>
 
-      <!-- Вкладка: Описание -->
-      <div class="tab-panel is-active" id="desc" data-tab="desc">
-        <p class="pdp-desc">
-          Трубчатые коллекторные котлы водогрейного типа. Экранированная топочная камера из цельнотянутых труб. Высокая площадь теплообмена при компактных габаритах. Применяются как основной теплоисточник в модульных и стационарных котельных мощностью до 1,2 МВт.
-        </p>
-        <ul class="feature-list">
-          <li>Экранированная топка — КПД до 82% на угле</li>
-          <li>Коллекторная трубная решётка — равномерный нагрев</li>
-          <li>Рабочее давление до 1,0 МПа</li>
-        </ul>
+        <div class="pdp-col">
+          <h2 class="pdp-h2">Из чего состоит</h2>
+          <ul class="pdp-chips">
+            <li><button type="button" class="pdp-chip" data-part="kollektory">Верхний и нижний коллекторы</button></li>
+            <li><button type="button" class="pdp-chip" data-part="ekran-trubny">Трубный экран</button></li>
+            <li><button type="button" class="pdp-chip" data-part="topka">Топочная камера</button></li>
+            <li><button type="button" class="pdp-chip" data-part="kolosnikovaya-reshetka">Колосники</button></li>
+            <li><button type="button" class="pdp-chip" data-part="zolnik">Зольный ящик</button></li>
+            <li><button type="button" class="pdp-chip" data-part="dvertsa-zagruzochnaya">Загрузочная дверца</button></li>
+            <li><button type="button" class="pdp-chip" data-part="gazohod">Газоход</button></li>
+            <li><button type="button" class="pdp-chip" data-part="rama-opornaya">Опорная рама</button></li>
+          </ul>
+          <p class="pdp-note">Стены топки — сами трубы с водой: теплосъём идёт всей поверхностью, отсюда 82% КПД на угле и 1,0 МПа рабочего давления.</p>
+
+          <h2 class="pdp-h2 pdp-h2--gap" id="apply">Где ставят</h2>
+          <ul class="pdp-chips pdp-chips--plain">
+            <li><span class="pdp-chip">Модульные котельные</span></li>
+            <li><span class="pdp-chip">Стационарные котельные</span></li>
+            <li><span class="pdp-chip">Промышленные предприятия</span></li>
+            <li><span class="pdp-chip">Административные здания</span></li>
+          </ul>
+          <p class="pdp-note">Компактен настолько, что встаёт в типовой блок без переделки габаритов.</p>
+        </div>
+
       </div>
-
-      <!-- Вкладка: Характеристики -->
-      <div class="tab-panel" id="specs" data-tab="specs">
-        <table class="spec-table">
-          <tbody>
-            <tr>
-              <td>Мощность</td>
-              <td>0,2 – 1,2 МВт</td>
-            </tr>
-            <tr>
-              <td>Топливо</td>
-              <td>Твёрдое (уголь, дрова)</td>
-            </tr>
-            <tr>
-              <td>Загрузка топлива</td>
-              <td>Ручная</td>
-            </tr>
-            <tr>
-              <td>Конструкция</td>
-              <td>Трубчатый коллекторный, водогрейный</td>
-            </tr>
-            <tr>
-              <td>Топочная камера</td>
-              <td>Экранированная, цельнотянутые трубы</td>
-            </tr>
-            <tr>
-              <td>КПД</td>
-              <td>До 82% (на угле)</td>
-            </tr>
-            <tr>
-              <td>Рабочее давление</td>
-              <td>1,0 МПа</td>
-            </tr>
-            <tr>
-              <td>Теплоноситель</td>
-              <td>Вода</td>
-            </tr>
-            <tr>
-              <td>Масса</td>
-              <td>По запросу</td>
-            </tr>
-            <tr>
-              <td>Документация</td>
-              <td>Паспорт, ТУ, схема</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Вкладка: Применение -->
-      <div class="tab-panel" id="apply" data-tab="apply">
-        <ul class="application-list">
-          <li>Модульные котельные</li>
-          <li>Стационарные котельные</li>
-          <li>Промышленные предприятия</li>
-          <li>Административные здания</li>
-        </ul>
-        <p class="application-note">
-          Коллекторные котлы — выбор для объектов, где требуется высокий КПД при сжигании угля с минимальными потерями в дымовых газах. Экранированная топочная камера из вертикальных труб между нижним и верхним коллекторами обеспечивает интенсивный теплосъём. Компактные габариты при мощности до 1,2 МВт позволяют компоновать котлы в стандартные модульные блоки без архитектурных ограничений.
-        </p>
-      </div>
-
     </div>
   </section>
 
@@ -419,7 +388,7 @@
     <a class="btn-secondary" href="mailto:info@izko18.ru">Написать</a>
   </div>
 
-  <script src="../js/catalog.js?v=5df563ce"></script>
-  <script src="/catalog/js/blueprint.js?v=f323e9ee" defer></script>
+  <script src="../js/catalog.js?v=c77af775"></script>
+  <script src="/catalog/js/blueprint.js?v=cebf67d5" defer></script>
 </body>
 </html>

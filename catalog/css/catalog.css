@@ -686,6 +686,11 @@ input, select { font: inherit; }
   overflow: hidden;
 }
 /* карточки, где вместо схематичной иконки стоит настоящий снимок */
+/* `<picture>` — инлайновая обёртка без собственной высоты, поэтому
+   `height: 100%` на вложенном `<img>` разрешался в auto: в карточках
+   «другие серии» фото занимало 63px из 176 и читалось как пустая
+   плашка. Размер задаём обёртке — тот же корень, что у CLS на главной. */
+.prod-card__img picture { display: block; width: 100%; height: 100%; }
 .prod-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .prod-card:hover .prod-card__img img { transform: scale(1.05); }
 
@@ -2584,6 +2589,10 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
   align-items: start;
 }
 .pdp-col { min-width: 0; }
+/* Старые ссылки …#specs / #apply вели на вкладки. Вкладок нет, но ссылки
+   живут — теперь якоря стоят на заголовках колонок, и отступ нужен,
+   иначе цель уезжает под липкую шапку. */
+.pdp-h2[id], .pdp-hero__subtitle[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
 
 .pdp-h2 {
   font-family: var(--font-display);
