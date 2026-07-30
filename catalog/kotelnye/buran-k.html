@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/kotelnye/buran-k.html">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=f37b4b3d">
+  <link rel="stylesheet" href="../css/catalog.css?v=403357c3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,7 +68,7 @@
   }
   </script>
 </head>
-<body>
+<body class="pdp-lean">
   <script>try{var _t=localStorage.getItem('izko-theme');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 
 <!-- ═══ ГЛОБАЛЬНАЯ ШАПКА — идентична на всех страницах сайта ═══
@@ -236,96 +236,56 @@
     </div>
   </section>
 
-  <!-- Тело с вкладками -->
+  <!-- ═══ Тело страницы ═══════════════════════════════════════════
+       Вкладок больше нет. Они прятали две трети содержимого за клик и
+       при этом занимали место: покупатель платил действием за то, что
+       и так должен видеть. Теперь всё на одном экране, а объяснения
+       заменены связью с чертежом — строку можно навести и увидеть, где
+       этот узел стоит. -->
   <section class="pdp-body">
     <div class="container">
+      <div class="pdp-grid">
 
-      <nav class="tab-nav" aria-label="Разделы описания продукта">
-        <a href="#desc" data-tab="desc" class="is-active">Описание</a>
-        <a href="#specs" data-tab="specs">Характеристики</a>
-        <a href="#apply" data-tab="apply">Применение</a>
-      </nav>
+        <div class="pdp-col">
+          <h2 class="pdp-h2">Характеристики</h2>
+          <p class="pdp-h2__note">Наведите строку — узел загорится на чертеже</p>
+          <dl class="spec-list">
+              <div class="spec-item" data-part="kotel"><dt>Мощность</dt><dd>0,1 – 1,0 МВт</dd></div>
+              <div class="spec-item" data-part="zagruzka"><dt>Топливо</dt><dd>Твёрдое (уголь, дрова)</dd></div>
+              <div class="spec-item" data-part="zagruzka"><dt>Подача топлива</dt><dd>Ручная</dd></div>
+              <div class="spec-item" data-part="truby"><dt>Теплоноситель</dt><dd>Вода (незамерзайка)</dd></div>
+              <div class="spec-item" data-part="korpus"><dt>Утепление</dt><dd>Минвата 100 мм</dd></div>
+              <div class="spec-item" data-part="korpus"><dt>Обшивка</dt><dd>Профлист оцинкованный</dd></div>
+              <div class="spec-item" data-part="obvyazka"><dt>Комплектация</dt><dd>Котёл + обвязка + дымоход</dd></div>
+              <div class="spec-item"><dt>Документация</dt><dd>Паспорт, ТУ, схема</dd></div>
+              <div class="spec-item"><dt>Давление</dt><dd>По запросу</dd></div>
+              <div class="spec-item"><dt>Масса</dt><dd>По запросу</dd></div>
+          </dl>
+        </div>
 
-      <!-- Вкладка: Описание -->
-      <div class="tab-panel is-active" id="desc" data-tab="desc">
-        <p class="pdp-desc">
-          Базовая серия модульных котельных на твёрдом топливе с ручной подачей.
-          Подходит для объектов малой и средней мощности: школы, ФАПы, небольшие
-          производства, фермерские хозяйства. Укомплектована котлом безнакипного
-          или коллекторного типа, насосной группой, расширительным баком, дымоходом.
-          Модуль утеплён минеральной ватой 100&nbsp;мм, обшит профлистом.
-        </p>
-        <ul class="feature-list">
-          <li>100% заводская готовность — на объект приходит готовый блок</li>
-          <li>Утеплённый контейнер с собственным освещением и вентиляцией</li>
-          <li>Котёл + обвязка + автоматика + дымоход в сборе</li>
-        </ul>
+        <div class="pdp-col">
+          <h2 class="pdp-h2">В блоке уже стоит</h2>
+          <ul class="pdp-chips">
+            <li><button type="button" class="pdp-chip" data-part="kotel">Котёл</button></li>
+            <li><button type="button" class="pdp-chip" data-part="obvyazka">Насосная группа</button></li>
+            <li><button type="button" class="pdp-chip" data-part="bak">Расширительный бак</button></li>
+            <li><button type="button" class="pdp-chip" data-part="truba">Дымоход</button></li>
+            <li><button type="button" class="pdp-chip" data-part="shkaf">Автоматика</button></li>
+            <li><button type="button" class="pdp-chip" data-part="korpus">Освещение и вентиляция</button></li>
+          </ul>
+          <p class="pdp-note">Приходит собранным. На объекте — топливо, вода, электричество.</p>
+
+          <h2 class="pdp-h2 pdp-h2--gap">Где ставят</h2>
+          <ul class="pdp-chips pdp-chips--plain">
+            <li><span class="pdp-chip">Школы и ФАПы</span></li>
+            <li><span class="pdp-chip">Малые производства</span></li>
+            <li><span class="pdp-chip">Фермерские хозяйства</span></li>
+            <li><span class="pdp-chip">Административные здания</span></li>
+          </ul>
+          <p class="pdp-note">Там, где нет газа, а оператор может подбросить топливо сам.</p>
+        </div>
+
       </div>
-
-      <!-- Вкладка: Характеристики -->
-      <div class="tab-panel" id="specs" data-tab="specs">
-        <table class="spec-table">
-          <tbody>
-            <tr>
-              <td>Мощность</td>
-              <td>0,1 – 1,0 МВт</td>
-            </tr>
-            <tr>
-              <td>Топливо</td>
-              <td>Твёрдое (уголь, дрова)</td>
-            </tr>
-            <tr>
-              <td>Подача топлива</td>
-              <td>Ручная</td>
-            </tr>
-            <tr>
-              <td>Теплоноситель</td>
-              <td>Вода (незамерзайка)</td>
-            </tr>
-            <tr>
-              <td>Утепление</td>
-              <td>Минвата 100 мм</td>
-            </tr>
-            <tr>
-              <td>Обшивка</td>
-              <td>Профлист оцинкованный</td>
-            </tr>
-            <tr>
-              <td>Комплектация</td>
-              <td>Котёл + обвязка + дымоход</td>
-            </tr>
-            <tr>
-              <td>Документация</td>
-              <td>Паспорт, ТУ, схема</td>
-            </tr>
-            <tr>
-              <td>Давление</td>
-              <td>По запросу</td>
-            </tr>
-            <tr>
-              <td>Масса</td>
-              <td>По запросу</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Вкладка: Применение -->
-      <div class="tab-panel" id="apply" data-tab="apply">
-        <ul class="application-list">
-          <li>Школы и ФАПы</li>
-          <li>Малые производства</li>
-          <li>Фермерские хозяйства</li>
-          <li>Административные здания</li>
-        </ul>
-        <p class="application-note">
-          Котельная «Буран К» рассчитана на объекты с ограниченным бюджетом и персоналом,
-          способным выполнять загрузку топлива вручную. Идеальное решение там, где важны
-          низкая стоимость владения, быстрый монтаж и минимальная зависимость от газоснабжения
-          или дорогостоящего автоматизированного оборудования.
-        </p>
-      </div>
-
     </div>
   </section>
 
@@ -412,6 +372,6 @@
   </div>
 
   <script src="../js/catalog.js?v=5df563ce"></script>
-  <script src="/catalog/js/blueprint.js?v=aaedd213" defer></script>
+  <script src="/catalog/js/blueprint.js?v=fa99eb90" defer></script>
 </body>
 </html>

@@ -2569,3 +2569,212 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
 @media (prefers-reduced-motion: reduce) {
   .bp__part path, .bp__readout, .bp__hint { transition: none; }
 }
+
+/* ═══ Страница модели: плотная раскладка (пилот на «Буран К») ═══
+   Вкладки убраны: они брали клик за то, что покупатель обязан видеть
+   сразу, и при этом занимали высоту. Всё содержимое встало в две
+   колонки, а объяснения заменены связью с чертежом.
+   ═══════════════════════════════════════════════════════════════ */
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.pdp-col { min-width: 0; }
+
+.pdp-h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem; font-weight: 600;
+  letter-spacing: .04em;
+  margin: 0 0 2px;
+}
+.pdp-h2--gap { margin-top: 28px; }
+.pdp-h2__note {
+  font-size: .76rem; color: var(--muted);
+  margin: 0 0 12px;
+}
+
+/* Таблица, связанная с чертежом */
+.spec-table--linked tr.is-linked { cursor: pointer; }
+.spec-table--linked tr.is-linked td:first-child { position: relative; padding-left: 18px; }
+.spec-table--linked tr.is-linked td:first-child::before {
+  content: ''; position: absolute; left: 4px; top: 50%;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold-ink); opacity: .45;
+  transition: opacity var(--dur-fast, .18s) var(--ease-out, ease),
+              transform var(--dur-fast, .18s) var(--ease-out, ease);
+}
+.spec-table--linked tr.is-linked:hover td:first-child::before,
+.spec-table--linked tr.is-linked:focus td:first-child::before { opacity: 1; transform: scale(1.5); }
+.spec-table--linked tr.is-linked:hover td,
+.spec-table--linked tr.is-linked:focus td { background: var(--gold-dim); color: var(--text); }
+.spec-table--linked tr:focus { outline: none; }
+.spec-table--linked tr:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+/* Чипы комплектации и применения */
+.pdp-chips {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  list-style: none; margin: 0 0 10px; padding: 0;
+}
+.pdp-chip {
+  display: inline-block;
+  font-size: .78rem; line-height: 1.2;
+  padding: calc(.46rem - 1px) .75rem;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-lt);
+  transition: all var(--dur-fast, .18s) var(--ease-out, ease);
+}
+button.pdp-chip { cursor: pointer; }
+button.pdp-chip.is-linked::before {
+  content: ''; display: inline-block;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold-ink); margin-right: 7px; vertical-align: 1px;
+}
+button.pdp-chip:hover { border-color: var(--gold-ink); color: var(--gold-ink); background: var(--gold-dim); }
+button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pdp-chips--plain .pdp-chip { color: var(--muted-lt); }
+
+.pdp-note {
+  font-size: .82rem; line-height: 1.55; color: var(--muted);
+  margin: 0; max-width: 46ch;
+}
+
+/* Вертикальный ритм: между блоками было по 56px пустоты на каждом
+   стыке — четыре стыка съедали четверть экрана ни за чем. */
+.pdp-body { padding-top: 22px; padding-bottom: 30px; }
+
+@media (max-width: 860px) {
+  .pdp-grid { grid-template-columns: 1fr; gap: 26px; }
+  .pdp-h2--gap { margin-top: 22px; }
+  .pdp-body { padding-top: 26px; padding-bottom: 26px; }
+  /* На телефоне тап по строке — это выбор, а не наведение: подсветка
+     должна залипать, иначе палец её тут же уносит. */
+  .spec-table--linked tr.is-linked td { padding-top: 11px; padding-bottom: 11px; }
+  .pdp-chip { font-size: .76rem; padding: calc(.52rem - 1px) .7rem; }
+}
+
+/* ── Плотный низ страницы модели (пилот на «Буран К») ─────────
+   «Другие серии» занимали 1123px на телефоне — четверть страницы на
+   два товара, которые покупатель и так найдёт в каталоге. Карточка
+   становится строкой: превью слева, суть справа. Смысл сохранён,
+   высота втрое меньше. */
+.pdp-lean .related-section { padding-block: 30px; }
+.pdp-lean .related-section h2 { font-size: 1.15rem; margin-bottom: 14px; }
+.pdp-lean .related-row { gap: 12px; }
+
+.pdp-lean .related-row .prod-card {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-items: stretch;
+}
+.pdp-lean .related-row .prod-card__img { aspect-ratio: auto; height: 100%; min-height: 96px; }
+.pdp-lean .related-row .prod-card__body { padding: 12px 14px; }
+.pdp-lean .related-row .prod-card__subtitle,
+.pdp-lean .related-row .prod-card__desc { display: none; }
+.pdp-lean .related-row .prod-card__badges { gap: 4px; margin-bottom: 6px; }
+.pdp-lean .related-row .prod-card__badge { font-size: .66rem; padding: .1rem .45rem; }
+.pdp-lean .related-row .prod-card__name { font-size: 1rem; margin-bottom: 4px; }
+.pdp-lean .related-row .prod-card__footer { margin-top: 6px; padding-top: 0; border-top: none; }
+
+.pdp-lean .cta-band { padding-block: 34px; }
+.pdp-lean .cta-band h2 { font-size: 1.3rem; margin-bottom: 6px; }
+.pdp-lean .cta-band p { margin-bottom: 16px; font-size: .86rem; }
+
+/* Шапка страницы: между хлебными крошками, заголовком и полосой
+   параметров стояли отступы, рассчитанные на пустую страницу. */
+.pdp-lean .pdp-hero { padding-bottom: 14px; gap: 32px; }
+.pdp-lean .pdp-hero__subtitle { margin-bottom: 16px; }
+.pdp-lean .spec-strip { margin-block: 16px; }
+.pdp-lean .pdp-price { margin-block: 14px; }
+
+@media (max-width: 900px) {
+  .pdp-lean .related-row { grid-template-columns: 1fr; }
+  .pdp-lean .pdp-hero { gap: 20px; padding-bottom: 18px; }
+  .pdp-lean .related-section { padding-block: 24px; }
+  .pdp-lean .cta-band { padding-block: 26px; }
+}
+@media (max-width: 480px) {
+  .pdp-lean .related-row .prod-card { grid-template-columns: 84px 1fr; }
+}
+
+/* Таблица характеристик на телефоне шла кеглем 19,8px — значения не
+   помещались в строку, переносились, и десять строк занимали 712px.
+   Это не «крупно и читаемо», это просто много места ни за чем. */
+@media (max-width: 900px) {
+  .pdp-lean .spec-table { font-size: .92rem; }
+  .pdp-lean .spec-table td { padding: 10px 10px 10px 8px; line-height: 1.35; }
+  .pdp-lean .spec-table td:first-child { width: 44%; }
+  .pdp-lean .spec-table--linked tr.is-linked td:first-child { padding-left: 16px; }
+  .pdp-lean .pdp-note { font-size: .8rem; }
+}
+
+/* Полоса «Мощность / Топливо / Загрузка» на телефоне разворачивалась в
+   столбик на 253px — и повторяла первые строки таблицы ниже. Три факта
+   дважды на одной странице. Оставляем полосу как быстрый ответ, но в
+   одну строку. */
+@media (max-width: 1024px) {
+  .pdp-lean .spec-strip {
+    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pdp-lean .spec-strip__item {
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .pdp-lean .spec-strip__item:last-child { border-right: none; }
+  .pdp-lean .spec-strip__label { font-size: .64rem; margin-bottom: 2px; }
+  .pdp-lean .spec-strip__value { font-size: .86rem; line-height: 1.25; }
+}
+
+/* Характеристики как список пар, а не таблица: в две колонки на
+   десктопе он вдвое ниже, и правая колонка страницы перестаёт
+   заканчиваться на середине, оставляя пустое поле. Пара термин—
+   значение семантически и есть <dl>, так что разметка стала честнее. */
+/* auto-fill вместо фиксированных колонок: список сам решает, сколько
+   их влезает, и никогда не сжимает пару уже 230px. С жёсткими двумя
+   колонками на 768px пары ломались пополам. */
+.spec-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  column-gap: 30px;
+}
+/* Подпись над значением, а не рядом: в колонке ~330px пара
+   «Теплоноситель — Вода (незамерзайка)» просто не расходилась по
+   горизонтали и слипалась. Сверху вниз читается и уже, и быстрее. */
+.spec-item {
+  break-inside: avoid;
+  padding: 8px 10px 9px 16px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.spec-item dt {
+  color: var(--muted); margin: 0 0 1px;
+  font-size: .68rem; font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase;
+}
+.spec-item dd {
+  color: var(--text); font-weight: 600; margin: 0;
+  font-size: .95rem; line-height: 1.3;
+}
+.spec-item.is-linked { cursor: pointer; }
+.spec-item.is-linked::before {
+  content: ''; position: absolute; left: 4px; top: 17px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold-ink); opacity: .45;
+  transition: opacity var(--dur-fast, .18s) var(--ease-out, ease),
+              transform var(--dur-fast, .18s) var(--ease-out, ease);
+}
+.spec-item.is-linked:hover::before,
+.spec-item.is-linked:focus::before { opacity: 1; transform: scale(1.5); }
+.spec-item.is-linked:hover, .spec-item.is-linked:focus { background: var(--gold-dim); }
+.spec-item:focus { outline: none; }
+.spec-item:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+

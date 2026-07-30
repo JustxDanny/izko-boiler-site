@@ -63,6 +63,74 @@
     return { pts: pts, edges: edges };
   }
 
+  /* Дуга в вертикальной плоскости XY, протянутая вдоль оси X —
+     из неё собираются шатры безнакипных котлов. */
+  function vault(x, y, z, r, len, seg) {
+    seg = seg || 8;
+    var pts = [], edges = [], i, half = len / 2;
+    for (i = 0; i <= seg; i++) {
+      var a = Math.PI * (i / seg);
+      var dz = Math.cos(a) * r, dy = Math.sin(a) * r;
+      pts.push([x - half, y + dy, z + dz]);
+      pts.push([x + half, y + dy, z + dz]);
+    }
+    for (i = 0; i < seg; i++) {
+      edges.push([i * 2, (i + 1) * 2]);
+      edges.push([i * 2 + 1, (i + 1) * 2 + 1]);
+    }
+    edges.push([0, 1]);
+    edges.push([seg * 2, seg * 2 + 1]);
+    return { pts: pts, edges: edges };
+  }
+
+  /* Пучок дымогарных труб — рисуем контуры нескольких, а не все сорок:
+     чертёж должен читаться, а не превращаться в сетку. */
+  function tubes(x, y, z, r, len, rows, cols, gap) {
+    var groups = [], i, j;
+    for (i = 0; i < rows; i++) {
+      for (j = 0; j < cols; j++) {
+        groups.push(cyl(x,
+          y + (i - (rows - 1) / 2) * gap,
+          z + (j - (cols - 1) / 2) * gap,
+          r, len, 'x', 6));
+      }
+    }
+    return merge.apply(null, groups);
+  }
+
+  /* Колосниковая решётка — плоскость с прутьями */
+  function grate(x, y, z, w, d, bars) {
+    var pts = [], edges = [], i;
+    var hx = w / 2, hz = d / 2;
+    for (i = 0; i <= bars; i++) {
+      var t = -hx + (w * i) / bars;
+      pts.push([x + t, y, z - hz]);
+      pts.push([x + t, y, z + hz]);
+      edges.push([i * 2, i * 2 + 1]);
+    }
+    edges.push([0, bars * 2]);
+    edges.push([1, bars * 2 + 1]);
+    return { pts: pts, edges: edges };
+  }
+
+  /* Конус — горелочный факел, загрузочная воронка */
+  function cone(x, y, z, r, len, axis, seg) {
+    seg = seg || 8;
+    var pts = [], edges = [], i, half = len / 2;
+    var tip = axis === 'y' ? [x, y + half, z] : [x - half, y, z];
+    pts.push(tip);
+    for (i = 0; i < seg; i++) {
+      var a = (i / seg) * Math.PI * 2;
+      var c = Math.cos(a) * r, s = Math.sin(a) * r;
+      pts.push(axis === 'y' ? [x + c, y - half, z + s] : [x + half, y + c, z + s]);
+    }
+    for (i = 0; i < seg; i++) {
+      edges.push([1 + i, 1 + ((i + 1) % seg)]);
+      if (i % 2 === 0) edges.push([0, 1 + i]);
+    }
+    return { pts: pts, edges: edges };
+  }
+
   function merge() {
     var pts = [], edges = [], i, j;
     for (i = 0; i < arguments.length; i++) {
@@ -206,9 +274,17 @@
                   feed: 'burner', burner: 'ELCO / Weishaupt, газ ↔ дизель без замены' }
   };
 
+  /* Реестр моделей. Котельная — это здание с оборудованием внутри,
+     котёл — само изделие; рисуются они по-разному, поэтому у каждой
+     семьи свой сборщик, а страница выбирает по data-blueprint. */
+  var MODELS = {};
+  Object.keys(VARIANTS).forEach(function (k) {
+    MODELS[k] = function () { return boilerHouse(VARIANTS[k]); };
+  });
+
   var key = host.getAttribute('data-blueprint');
-  var variant = VARIANTS[key] || VARIANTS['buran-k'];
-  var parts = boilerHouse(variant);
+  if (!MODELS[key]) return;                 /* незнакомая модель — оставляем статичную схему */
+  var parts = MODELS[key]();
 
   /* ── Проекция ──────────────────────────────────────────────
      Поворот вокруг Y (рыскание) и X (тангаж), затем перспектива. */
@@ -451,6 +527,34 @@
 
   /* Автоповорот только до первого касания: дальше управляет человек */
   stage.addEventListener('pointerenter', function () { idle = false; });
+
+  /* ── Связь с таблицей характеристик ────────────────────────
+     Строка «Подача топлива» подсвечивает загрузочный проём, строка
+     «Утепление» — корпус. Так характеристика перестаёт быть словом в
+     столбце и становится местом в изделии. Никаких абзацев с
+     объяснениями для этого не нужно. */
+  host.bpHighlight = function (id) { hover(id); };
+  host.bpSelect = function (id) { select(id); };
+  host.bpParts = parts.map(function (p) { return p.id; });
+
+  document.querySelectorAll('[data-part]').forEach(function (el) {
+    var id = el.getAttribute('data-part');
+    if (host.bpParts.indexOf(id) < 0) return;
+    el.classList.add('is-linked');
+    el.addEventListener('mouseenter', function () { hover(id); });
+    el.addEventListener('mouseleave', function () { hover(null); });
+    el.addEventListener('click', function () { select(id === selected ? null : id); });
+    if (el.tagName === 'TR' || el.classList.contains('spec-item')) {
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('focus', function () { hover(id); });
+      el.addEventListener('blur', function () { hover(null); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          select(id === selected ? null : id); e.preventDefault();
+        }
+      });
+    }
+  });
 
   draw();
   if (!reduced) kick();
