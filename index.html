@@ -1784,6 +1784,9 @@
       background: rgba(0,0,0,0.92);
       cursor: pointer;
     }
+    /* overflow: hidden, а не auto — иначе крестик, приколотый к рамке,
+       уезжает вместе с прокруткой и закрыть окно нечем. Прокрутку
+       отдаём подписи под фотографией. */
     .g-lb-box {
       position: relative; z-index: 2;
       background: var(--card);
@@ -1791,10 +1794,11 @@
       border-radius: 14px;
       max-width: min(920px, 92vw);
       max-height: 92vh;
-      overflow: auto;
+      overflow: hidden;
       display: flex; flex-direction: column;
       animation: lbIn 0.25s ease;
     }
+    .g-lb-info { overflow-y: auto; overscroll-behavior: contain; }
     .g-lb-arrow {
       position: absolute;
       top: 50%;
@@ -1837,22 +1841,33 @@
       .g-lb-arrow { width: 44px; height: 44px; font-size: 0.9rem; }
       .g-lb-prev { left: 0.5rem; }
       .g-lb-next { right: 0.5rem; }
-      .g-lb-close { width: 40px; height: 40px; font-size: 1rem; }
+      /* Крестик не ужимаем — 44px это минимум для пальца.
+         Окно чуть уже экрана: видно затемнение по краям, сразу понятно,
+         что это накладка и тап мимо её закрывает. */
+      .g-lb-box { max-width: min(86vw, 400px); max-height: 84vh; }
+      .g-lb-media { max-height: 46vh; }
+      .g-lb-media img { max-height: 46vh; }
     }
     @keyframes lbIn {
       from { opacity:0; transform: scale(0.95); }
       to   { opacity:1; transform: scale(1); }
     }
+    /* 44px — минимальная зона касания; тёмный диск с золотой рамкой
+       читается и поверх светлой фотографии. Было 34px и почти
+       невидимо. */
     .g-lb-close {
-      position: absolute; top: 0.8rem; right: 0.9rem; z-index: 3;
-      background: var(--card-h); border: 1px solid var(--border);
-      border-radius: 8px; width: 34px; height: 34px;
+      position: absolute; top: 0.6rem; right: 0.6rem; z-index: 5;
+      background: rgba(11,13,18,0.82);
+      border: 1px solid rgba(201,164,53,0.45);
+      border-radius: 50%; width: 44px; height: 44px;
       display: flex; align-items: center; justify-content: center;
-      color: var(--muted-lt); cursor: pointer;
+      color: var(--gold-ink); cursor: pointer;
       font-size: 0.9rem;
-      transition: background 0.2s, color 0.2s;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .g-lb-close:hover { background: var(--gold-dim); color: var(--gold-ink); }
+    .g-lb-close:hover { background: var(--gold); color: #0B0D12; border-color: var(--gold); }
+    .g-lb-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .g-lb-media {
       width: 100%;
       max-height: 60vh;

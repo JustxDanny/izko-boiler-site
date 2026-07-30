@@ -1569,14 +1569,26 @@ body.modal-open { overflow: hidden; }
   position: absolute; inset: 0; background: rgba(6,8,12,0.82);
   backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
 }
+/* Крестик: 44px — минимальная зона касания. Раньше 34px и полупрозрачный
+   белый фон поверх фотографии: на телефоне его было и не видно, и не
+   попасть. Тёмный диск с золотой рамкой читается на любой картинке. */
 .cmodal__x, .pv__x {
-  position: absolute; top: 12px; right: 14px; z-index: 3;
-  width: 34px; height: 34px; border-radius: 50%;
-  background: rgba(255,255,255,0.08); color: var(--muted-lt);
-  font-size: 1.4rem; line-height: 1; display: flex; align-items: center; justify-content: center;
-  transition: background .2s, color .2s;
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(11,13,18,0.82);
+  border: 1px solid rgba(201,164,53,0.45);
+  color: var(--gold-ink);
+  font-size: 1.5rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  transition: background .2s, color .2s, border-color .2s;
 }
-.cmodal__x:hover, .pv__x:hover { background: rgba(255,255,255,0.16); color: var(--text); }
+.cmodal__x:hover, .pv__x:hover {
+  background: var(--gold); color: #0B0D12; border-color: var(--gold);
+}
+.cmodal__x:focus-visible, .pv__x:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px;
+}
 
 /* Контакт */
 .cmodal__panel {
@@ -1604,12 +1616,17 @@ body.modal-open { overflow: hidden; }
 .cmodal__addr { font-size: .8rem; color: var(--muted); line-height: 1.5; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
 
 /* Лайтбокс товара */
+/* overflow: hidden, а не auto — иначе абсолютный крестик уезжает вместе
+   с содержимым, и закрыть окно на телефоне становится нечем. Прокрутку
+   отдаём текстовой колонке, крестик остаётся приколот к панели. */
 .pv__panel {
-  position: relative; z-index: 1; width: 100%; max-width: 900px; max-height: 88vh; overflow: auto;
+  position: relative; z-index: 1; width: 100%; max-width: 900px; max-height: 88vh;
+  overflow: hidden;
   display: grid; grid-template-columns: 1.15fr 1fr;
   background: var(--card); border: 1px solid var(--border-g);
   border-radius: var(--r-lg); box-shadow: 0 24px 70px rgba(0,0,0,0.55);
 }
+.pv__info { overflow-y: auto; overscroll-behavior: contain; }
 .pv__media { background: #0B0D12; min-height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .pv__media img { width: 100%; height: 100%; max-height: 88vh; object-fit: contain; }
 .pv__ph { width: 100%; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
@@ -1635,11 +1652,23 @@ body.modal-open { overflow: hidden; }
 .pv__page:hover { background: var(--gold-dim); border-color: var(--gold-ink); }
 .pv__page[hidden] { display: none; }
 @media (max-width: 700px) {
-  .pv__panel { grid-template-columns: 1fr; max-height: 92vh; }
-  .pv__media { min-height: 0; max-height: 44vh; }
-  .pv__ph { min-height: 200px; }
+  /* Окно уже не во весь экран: по краям видно затемнённый фон, поэтому
+     сразу понятно, что это накладка и её можно закрыть. Плюс тап мимо
+     окна закрывает — раньше промахнуться было почти негде. */
+  .pv { padding: 24px 16px; }
+  .pv__panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-width: min(86vw, 400px);
+    max-height: 84vh;
+  }
+  .pv__media { min-height: 0; max-height: 40vh; }
+  .pv__ph { min-height: 180px; }
   .pv__info { padding: 22px 20px; }
   .pv__name { font-size: 1.35rem; }
+  /* Кнопки «Запросить цену» / «Открыть страницу» должны быть видны без
+     прокрутки — они и есть смысл этого окна. */
+  .pv__cta { padding-top: 1.1rem; }
 }
 
 /* Карточка кликабельна целиком + подсказка «смотреть» + заметная кнопка */
