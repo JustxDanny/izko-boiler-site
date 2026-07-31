@@ -297,6 +297,14 @@
       <span class="shop-count" id="shopCount" role="status" aria-live="polite"></span>
     </aside>
 
+    <!-- Заголовок только для скринридера. На странице после H1 «Каталог
+         оборудования» сразу шли двадцать H3 карточек — уровень H2
+         пропущен, и человек, идущий по заголовкам, попадал из названия
+         страницы прямо в список товаров без указания, что это за список.
+         Видимого заголовка здесь нет намеренно: рядом стоит счётчик
+         «Показано: N», и второй заголовок спорил бы с ним. -->
+    <h2 class="sr-only">Продукция каталога</h2>
+
     <div class="shop-grid" id="shopGrid">
       <article class="p-card" data-g="kotelnye" data-f="tv">
         <div class="p-media"><picture><source srcset="/img/family-bogatyr.768.avif" type="image/avif"><img src="/img/family-bogatyr.768.jpg" alt="Буран К — Котельные «Буран»" loading="lazy" decoding="async" width="768" height="512"></picture><span class="p-brand">Богатырь</span></div>

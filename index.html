@@ -4047,10 +4047,10 @@
         <div class="proj-slider-viewport">
           <div class="proj-slider-track" id="projTrack"
                data-slides='[
-                 {"img":"/img/products/kotelnye/buran-g.jpg","tag":"Теплоснабжение","title":"Газовая блочно-модульная котельная","desc":"Машзал котельной «Буран Г»: обвязка, пластинчатый теплообменник и шкаф общекотловой автоматики собственной сборки."},
-                 {"img":"/img/projects/boiler-solid-fuel.jpg","tag":"Теплоснабжение","title":"Котельная на твёрдом топливе","desc":"БУРАН-БМК-1,2-2-КД — 1,2 МВт, основное топливо дрова. Котлы «Богатырь» с футерованной топкой из шамотного кирпича."},
-                 {"img":"/img/projects/metal-structures.jpg","tag":"Металлоконструкции","title":"Несущие конструкции цеха","desc":"Металлоконструкции по чертежам заказчика. Лазерный раскрой Bystronic, сварка Lincoln Electric, точность ±0,1 мм."},
-                 {"img":"/img/projects/urban-tko.jpg","tag":"Благоустройство","title":"Контейнерные площадки ТКО","desc":"Закрытые железобетонные площадки для сбора ТКО — 24 объекта по Удмуртии."}
+                 {"img":"/img/products/kotelnye/buran-g.jpg","w":1280,"h":853,"tag":"Теплоснабжение","title":"Газовая блочно-модульная котельная","desc":"Машзал котельной «Буран Г»: обвязка, пластинчатый теплообменник и шкаф общекотловой автоматики собственной сборки."},
+                 {"img":"/img/projects/boiler-solid-fuel.jpg","w":1280,"h":960,"tag":"Теплоснабжение","title":"Котельная на твёрдом топливе","desc":"БУРАН-БМК-1,2-2-КД — 1,2 МВт, основное топливо дрова. Котлы «Богатырь» с футерованной топкой из шамотного кирпича."},
+                 {"img":"/img/projects/metal-structures.jpg","w":1280,"h":720,"tag":"Металлоконструкции","title":"Несущие конструкции цеха","desc":"Металлоконструкции по чертежам заказчика. Лазерный раскрой Bystronic, сварка Lincoln Electric, точность ±0,1 мм."},
+                 {"img":"/img/projects/urban-tko.jpg","w":1024,"h":1024,"tag":"Благоустройство","title":"Контейнерные площадки ТКО","desc":"Закрытые железобетонные площадки для сбора ТКО — 24 объекта по Удмуртии."}
                ]'>
           </div>
         </div>
@@ -4333,7 +4333,9 @@
     <span class="g-lb-counter" id="gLbCounter" style="display:none"></span>
     <button class="g-lb-close" id="gLbClose" aria-label="Закрыть"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
     <div class="g-lb-media">
-      <img id="gLbImg" src="" alt="" style="display:none">
+      <!-- Без src: пустой атрибут разрешается в адрес страницы, и браузер
+           качает HTML как изображение. Ставит его скрипт перед показом. -->
+      <img id="gLbImg" alt="" style="display:none">
       <div id="gLbPh" class="g-lb-ph" style="display:none">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image"></use></svg>
         <span>Фото будет добавлено</span>
@@ -4805,6 +4807,9 @@
       if(s.img){
         var img = document.createElement('img');
         img.src = s.img; img.alt = s.title || ''; img.loading = 'lazy';
+        /* Размеры обязательны: без них место под картинку не занято, и
+           на медленной сети слайдер дёргает страницу при загрузке. */
+        if (s.w && s.h) { img.width = s.w; img.height = s.h; }
         imgWrap.appendChild(img);
       } else {
         var ph = document.createElement('div');
