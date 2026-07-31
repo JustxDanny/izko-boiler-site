@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/izko/">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../../css/catalog.css?v=d95a8799">
+  <link rel="stylesheet" href="../../css/catalog.css?v=d226c7bd">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -145,7 +145,7 @@
         </div>
         <h2>Металлоконструкции под заказ</h2>
         <p>Производство металлоконструкций различного назначения: фермы, колонны, балки, лестницы, ограждения, технологические конструкции. Собственное сварочное производство полного цикла. Проектирование, изготовление, поставка.</p>
-        <span class="cat-hub__card-cta">Запросить цену</span>
+        <span class="cat-hub__card-cta">Уточнить цену</span>
       </a>
 
     </div>
@@ -169,11 +169,16 @@
       <h2>Нужна консультация?</h2>
     <p>Наши специалисты подберут оборудование под ваши задачи и объект.</p>
     <div class="cta-band__actions">
-      <a class="btn-primary" href="tel:+78007078114">Позвонить</a>
-      <a class="btn-secondary" href="mailto:info@izko18.ru">Написать на email</a>
-    </div>
+        <!-- Одна кнопка вместо двух. Действие подбирается под устройство:
+             с телефона звонок срабатывает сразу, за компьютером звонить
+             некуда — там открывается форма. Без JS остаётся звонок:
+             рабочее умолчание, а не заглушка. -->
+        <a class="btn-primary cta-duo" href="tel:+78007078114">Позвонить</a>
+      </div>
+      <p class="cta-band__alt" hidden></p>
   </div>
 </section>
-<script src="../../js/catalog.js?v=c77af775"></script>
+<script src="../../js/catalog.js?v=7f3df77a"></script>
+  <script src="/js/section-snap.js?v=6b4985e5" defer></script>
 </body>
 </html>

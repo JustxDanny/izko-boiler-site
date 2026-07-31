@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/izko/">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../../css/catalog.css?v=d95a8799">
+  <link rel="stylesheet" href="../../css/catalog.css?v=d226c7bd">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -148,7 +148,7 @@
         </div>
         <h2>Устройство заграждения переезда (УЗП)</h2>
         <p>УЗП предназначено для ограждения железнодорожных переездов путём поднятия металлической крышки при запрещающем сигнале светофора. Повышает безопасность движения на ж/д переезде.</p>
-        <span class="cat-hub__card-cta">Запросить цену</span>
+        <span class="cat-hub__card-cta">Уточнить цену</span>
       </a>
 
       <a href="tel:+78007078114" class="cat-hub__card">
@@ -160,7 +160,7 @@
         </div>
         <h2>Резинокордовый настил</h2>
         <p>Резинокордовый настил для промышленного и городского применения. Высокие нагрузочные характеристики, долговечность.</p>
-        <span class="cat-hub__card-cta">Запросить цену</span>
+        <span class="cat-hub__card-cta">Уточнить цену</span>
       </a>
 
       <a href="tel:+78007078114" class="cat-hub__card">
@@ -172,7 +172,7 @@
         </div>
         <h2>Покрытие из резиновой крошки</h2>
         <p>Покрытие из переработанной резиновой крошки для пешеходных дорожек, детских площадок, спортивных зон. Противоскользящее, не накапливает влагу.</p>
-        <span class="cat-hub__card-cta">Запросить цену</span>
+        <span class="cat-hub__card-cta">Уточнить цену</span>
       </a>
 
       <a href="tel:+78007078114" class="cat-hub__card">
@@ -184,7 +184,7 @@
         </div>
         <h2>Закрытые контейнерные площадки из ЖБИ</h2>
         <p>Контейнерные площадки из ЖБИ для организации мест сбора твёрдых коммунальных отходов. Санитарное хранение ТКО, эстетичный вид городской среды.</p>
-        <span class="cat-hub__card-cta">Запросить цену</span>
+        <span class="cat-hub__card-cta">Уточнить цену</span>
       </a>
 
     </div>
@@ -208,11 +208,16 @@
       <h2>Нужна консультация?</h2>
     <p>Наши специалисты подберут оборудование под ваши задачи и объект.</p>
     <div class="cta-band__actions">
-      <a class="btn-primary" href="tel:+78007078114">Позвонить</a>
-      <a class="btn-secondary" href="mailto:info@izko18.ru">Написать на email</a>
-    </div>
+        <!-- Одна кнопка вместо двух. Действие подбирается под устройство:
+             с телефона звонок срабатывает сразу, за компьютером звонить
+             некуда — там открывается форма. Без JS остаётся звонок:
+             рабочее умолчание, а не заглушка. -->
+        <a class="btn-primary cta-duo" href="tel:+78007078114">Позвонить</a>
+      </div>
+      <p class="cta-band__alt" hidden></p>
   </div>
 </section>
-<script src="../../js/catalog.js?v=c77af775"></script>
+<script src="../../js/catalog.js?v=7f3df77a"></script>
+  <script src="/js/section-snap.js?v=6b4985e5" defer></script>
 </body>
 </html>

@@ -311,6 +311,13 @@
     body.hv-open .hero-ember-field,
     body.hv-open .hero-tracer { display: none; }
 
+    /* Шапка прибита к верху и перекрывает 60px. Без этого отступа любой
+       якорь — «Контакты», «О компании», приход с кнопки «Заказать» —
+       ставил начало раздела ПОД шапку, и первое поле формы оказывалось
+       наполовину срезанным. */
+    section[id] { scroll-margin-top: 84px; }
+
+
     /* ═══ NAV ═══════════════════════════════════════ */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
@@ -3542,7 +3549,11 @@
       width: 44%; height: 44%; margin-left: 6%;
       fill: currentColor; stroke: none;
     }
-    .hv-box.is-playing .hv-play-overlay { opacity: 0; pointer-events: none; }
+    /* Оверлей живёт, пока ролик немой: он и есть приглашение включить
+       звук. Раньше он гасился по is-playing — а ролик теперь играет
+       всегда, и нажать было уже не на что. */
+    .hv-box:not(.is-muted) .hv-play-overlay { opacity: 0; pointer-events: none; }
+    .hv-box.is-muted .hv-play-overlay { opacity: 1; }
     .hv-ctrls {
       position: absolute; left: 0; right: 0; bottom: 0;
       display: flex; flex-direction: column; gap: 0.5rem;
@@ -3657,7 +3668,12 @@
   </style>
 
   <div class="hv-box is-paused" id="hvBox" title="Нажмите, чтобы открыть крупно">
-    <video id="izkoVideo" playsinline muted preload="none"
+    <!-- Крутится сразу и по кругу, без звука. Без звука — не вежливость,
+         а условие: браузеры запускают автовоспроизведение только немым.
+         Звук включается по клику и сразу негромко (15%): дорожка громкая,
+         и оглушить человека на первой секунде — верный способ получить
+         закрытую вкладку вместо заявки. -->
+    <video id="izkoVideo" playsinline muted loop autoplay preload="metadata"
            poster="/img/hero-grinder-sparks.jpg">
       <source src="/video/izko-promo.mp4" type="video/mp4">
     </video>
@@ -3669,7 +3685,7 @@
       <div class="hv-row">
         <button class="hv-btn" id="vidPlay" type="button" aria-label="Пуск / пауза"><svg class="ico is-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></button>
         <button class="hv-btn is-pulse" id="vidMute" type="button" aria-label="Включить звук" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-volume-x"></use></svg></button>
-        <input class="hv-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Громкость">
+        <input class="hv-vol" id="vidVol" type="range" min="0" max="1" step="0.01" value="0.15" aria-label="Громкость">
         <span class="hv-time" id="vidTime">0:00 / 0:00</span>
         <span class="hv-spacer"></span>
         <span class="hv-hint" id="hvHint">Включить звук</span>
@@ -3749,7 +3765,14 @@
     });
     seek.addEventListener('change', function(){ seeking = false; });
 
-    v.muted = true; v.volume = 0;                  // muted until user acts
+    /* Громкость по умолчанию — 15%. Не ноль: ноль означал бы, что при
+       включении звука его надо ещё и «найти». И не больше: дорожка
+       записана громко, а человек в этот момент в наушниках и ничего
+       такого не ждал. Ползунок сразу стоит на 15%, чтобы было видно,
+       куда его двигать. */
+    var SOFT = 0.15;
+    v.muted = true; v.volume = SOFT;
+    if (vol) vol.value = SOFT;
 
     function syncPlay(){
       var p = !v.paused && !v.ended;
@@ -3760,24 +3783,47 @@
       var off = v.muted || v.volume === 0;
       mute.querySelector('use').setAttribute('href', off ? '#i-volume-x' : '#i-volume-2');
       mute.setAttribute('aria-pressed', off ? 'true' : 'false');
+      box.classList.toggle('is-muted', off);
+      /* Пока немой — на кадре значок звука, а не «плей»: ролик уже идёт,
+         предлагать его запустить бессмысленно. */
+      var disc = overlay && overlay.querySelector('use');
+      if (disc) disc.setAttribute('href', off ? '#i-volume-x' : '#i-play');
+      if (overlay) overlay.setAttribute('aria-label', off ? 'Включить звук' : 'Смотреть видео');
     }
     var hint = document.getElementById('hvHint');
-    // play once → stop at end (no loop). Replaying restarts from 0.
+    var overlay = document.getElementById('hvPlayOverlay');
+    // Крутится по кругу; loop стоит в разметке, ended не наступает.
     function doPlay(){ if(v.ended) v.currentTime = 0; v.play().catch(function(){}); }
+
+    /* Клик по картинке = «включить звук», а не «остановить». Ролик и так
+       идёт: человек, ткнувший в него, хочет услышать, а не выключить.
+       Пауза осталась на своей кнопке. */
+    function unmute(){
+      v.muted = false;
+      if (!v.volume) v.volume = SOFT;
+      if (vol) vol.value = v.volume;
+      dismissSoundNudge();
+      syncMute();
+      if (v.paused) doPlay();
+    }
     // first time the user acts on audio → kill the pulse + hint for good
     function dismissSoundNudge(){
       if(hint) hint.classList.add('is-hidden');
       mute.classList.remove('is-pulse');
     }
 
-    play.addEventListener('click', function(e){ e.stopPropagation(); (v.paused||v.ended) ? doPlay() : v.pause(); });
+    play.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(v.paused || v.ended){ delete v.dataset.userPaused; doPlay(); }
+      else { v.dataset.userPaused = '1'; v.pause(); }
+    });
     v.addEventListener('play', syncPlay);
     v.addEventListener('pause', syncPlay);
     v.addEventListener('ended', syncPlay);   // overlay/play btn reappear, video stays stopped
     mute.addEventListener('click', function(e){
       e.stopPropagation();
       if(v.muted || v.volume === 0){
-        v.muted=false; if(v.volume===0){ v.volume=0.6; vol.value=0.6; }
+        v.muted=false; if(v.volume===0){ v.volume=SOFT; vol.value=SOFT; }
       }
       else { v.muted=true; }
       dismissSoundNudge();
@@ -3816,21 +3862,32 @@
       sizeToHero();
       fs.querySelector('use').setAttribute('href', '#i-maximize');
     }
-    box.addEventListener('click', function(){ expanded ? collapse() : expand(); });
+    box.addEventListener('click', function(){
+      /* Первый клик по немому ролику — про звук. Разворот на весь экран
+         никуда не делся, он на следующем клике и на своей кнопке. */
+      if (v.muted || v.volume === 0) { unmute(); return; }
+      expanded ? collapse() : expand();
+    });
     fs.addEventListener('click', function(e){ e.stopPropagation(); expanded ? collapse() : expand(); });
     back.addEventListener('click', collapse);
     document.addEventListener('keydown', function(e){ if(e.key==='Escape' && expanded) collapse(); });
 
-    // NO autoplay — user must press play (poster shows until then; the
-    // video isn't even fetched: preload="none"). This is the single
-    // biggest hero-perf win — no per-frame video decode during the
-    // parallax/scroll. IO only PAUSES it when scrolled fully away
-    // (a playing video off-screen still burns CPU).
-    var overlay = document.getElementById('hvPlayOverlay');
-    overlay.addEventListener('click', function(e){ e.stopPropagation(); doPlay(); });
+    /* Ролик стартует сам, немым и по кругу. Автозапуск со звуком браузер
+       и не позволил бы — политика одинаковая везде. Наблюдатель по-прежнему
+       ставит на паузу, когда блок ушёл с экрана: играющее за кадром видео
+       греет процессор впустую, а на слабых машинах это заметно.
+
+       Экономию, ради которой стоял preload="none", мы этим тратим: ролик
+       теперь качается сразу. Оставили preload="metadata" — грузится по
+       мере проигрывания, а не целиком вперёд. */
+    overlay.addEventListener('click', function(e){ e.stopPropagation(); unmute(); });
     if('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(!e.isIntersecting && !expanded && !v.paused) v.pause(); });
+        es.forEach(function(e){
+          if(expanded) return;
+          if(!e.isIntersecting){ if(!v.paused) v.pause(); }
+          else if(v.paused && !v.dataset.userPaused) doPlay();
+        });
       }, { threshold: 0.25 });
       io.observe(box);
     }
@@ -4263,6 +4320,66 @@
       if (e.isIntersecting) e.target.querySelectorAll('.cnt').forEach(countUp);
     });
   }, { threshold: 0.4 }).observe(document.getElementById('stats'));
+
+  /* ── Заявка приходит с контекстом ─────────────────────────
+     Кнопка «Заказать» на странице товара приводит сюда и приносит с
+     собой, что человек смотрел: /?m=order&p=<товар>&c=<категория>.
+     Форма подставляет категорию и первую строку сообщения сама.
+
+     Смысл в том, чтобы человеку не пришлось второй раз объяснять то,
+     что сайт и так про него знает: он только что стоял на странице
+     «Буран К», глупо спрашивать его, какая категория его интересует.
+     Всё подставленное — обычные значения полей, их можно стереть и
+     переписать: это заготовка, а не решение за него. */
+  (function prefill() {
+    var q = new URLSearchParams(location.search);
+    if (q.get('m') !== 'order') return;
+
+    var product = (q.get('p') || '').trim();
+    var cat = (q.get('c') || '').trim();
+    var sel = document.getElementById('fldCat');
+    var msg = document.getElementById('fldMsg');
+
+    if (cat && sel) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === cat) { sel.selectedIndex = i; break; }
+      }
+    }
+    if (msg && !msg.value) {
+      /* С карточки товара пришёл — называем товар. С раздела каталога
+         название совпадает с категорией, и «поставки — Водоснабжение»
+         читается коряво: там речь про раздел, а не про изделие. */
+      msg.value = !product
+        ? 'Здравствуйте! Хочу обсудить стоимость и условия поставки.'
+        : (product === cat
+            ? 'Здравствуйте! Хочу обсудить стоимость и условия поставки по разделу «' + product + '».'
+            : 'Здравствуйте! Хочу обсудить стоимость и условия поставки — ' + product + '.');
+    }
+
+    /* Адрес чистим сразу: обновит страницу — не увидит те же поля
+       второй раз поверх уже введённого. И ссылкой поделится чистой. */
+    if (history.replaceState) history.replaceState(null, '', location.pathname + '#contact');
+
+    /* Фокус ставим на первое ПУСТОЕ поле, а не на форму вообще:
+       человек пришёл заказывать, пусть сразу печатает имя. */
+    var first = document.getElementById('fldName');
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        /* Ведём к самой форме, а не к началу раздела: на десктопе она
+           стоит во второй колонке, и «начало раздела» оставляло её за
+           нижним краем. Отступ берём от реальной высоты шапки. */
+        var target = document.querySelector('#contact .form')
+                  || document.getElementById('contact');
+        var nav = document.querySelector('nav');
+        var pad = (nav ? nav.getBoundingClientRect().height : 60) + 24;
+        if (target) {
+          var y = target.getBoundingClientRect().top + window.pageYOffset - pad;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+        if (first) first.focus({ preventScroll: true });
+      }, 60);
+    });
+  }());
 
   /* ── Form submit ─────────────────────────────────────── */
   function doSubmit(e) {
@@ -4975,5 +5092,6 @@
   })();
 
 </script>
+  <script src="/js/section-snap.js?v=6b4985e5" defer></script>
 </body>
 </html>

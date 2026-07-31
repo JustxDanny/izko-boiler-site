@@ -352,56 +352,118 @@
 /* Счётчик полосы доверия удалён вместе с самой полосой (29.07.2026):
    анимированные цифры остались только на главной, у неё свой блок. */
 
-/* ── Контекстная заявка ───────────────────────────────────────
-   Каждая ссылка «Написать / Обратный звонок / Написать на email»
-   (mailto:info@izko18.ru) получает тему и текст письма из хлебных
-   крошек + названия товара. Посетителю не нужно выбирать категорию —
-   страница, на которой он находится, и есть контекст. */
+/* ── Одна кнопка внизу страницы вместо двух ───────────────────
+   «Позвонить» и «Написать на email» решали одну задачу и делили
+   внимание пополам, причём вторая на большинстве устройств не работала.
+   Осталась одна, и она подстраивается: с телефона набирает номер, за
+   компьютером открывает контактное окно (звонить с ноутбука некуда).
+   Второй путь никуда не делся — он строкой ниже, обычной ссылкой. */
 (function () {
   'use strict';
-  var EMAIL = 'info@izko18.ru';
-  var links = document.querySelectorAll('a[href^="mailto:' + EMAIL + '"]');
-  if (!links.length) return;
+  var duo = document.querySelectorAll('.cta-duo:not(.cta-duo--price)');
+  var alt = document.querySelector('.cta-band__alt');
+  if (!duo.length) return;
 
-  var crumbEls = document.querySelectorAll('.breadcrumb a, .breadcrumb__current');
-  var trail = [];
-  crumbEls.forEach(function (el) {
-    var t = (el.textContent || '').trim();
-    if (t && t !== 'Главная' && t !== 'Каталог') trail.push(t);
+  var touch = window.matchMedia
+    && !matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* За компьютером кнопка ведёт в форму, а не набирает номер: звонить
+     с ноутбука некуда. С телефона наоборот — тап по номеру короче любой
+     формы, и ломать это ради единообразия глупо. Разметка по умолчанию
+     несёт tel:, поэтому без JS остаётся рабочий вариант. */
+  duo.forEach(function (b) {
+    if (touch) return;
+    b.setAttribute('href', '/?m=order#contact');
+    b.classList.add('cta-order');
+    b.textContent = 'Оставить заявку';
   });
 
-  var leafEl = document.querySelector('.breadcrumb__current')
-            || document.querySelector('.pdp-hero__name')
-            || document.querySelector('.cat-head h1')
-            || document.querySelector('h1');
-  var leaf = leafEl ? (leafEl.textContent || '').trim() : '';
-  if (!leaf && trail.length) leaf = trail[trail.length - 1];
-  if (!leaf) leaf = 'оборудование ИЗКО';
+  if (!alt) return;
+  /* Собираем узлами, а не innerHTML: строка тут своя и подставлять в неё
+     нечего, но привычка вставлять разметку текстом однажды доводит до
+     дырки. Дешевле её не заводить. */
+  var a = document.createElement('a');
+  var tail = document.createElement('span');
+  if (touch) {
+    alt.appendChild(document.createTextNode('или '));
+    a.href = '/?m=order#contact';
+    a.className = 'cta-order';
+    a.textContent = 'оставьте заявку';
+    tail.textContent = ' — ответим в рабочее время';
+  } else {
+    alt.appendChild(document.createTextNode('или позвоните: '));
+    a.href = 'tel:+78007078114';
+    a.textContent = '8 800 707-81-14';
+    tail.textContent = ' — звонок по России бесплатный';
+  }
+  alt.appendChild(a);
+  alt.appendChild(tail);
+  alt.hidden = false;
+})();
 
-  var trailStr = trail.length ? trail.join(' › ') : 'Каталог ИЗКО';
-  var subject = 'Запрос с сайта: ' + leaf;
-  var body = [
-    'Здравствуйте!',
-    '',
-    'Я смотрел на сайте раздел: ' + trailStr +
-      ' — меня заинтересовало «' + leaf + '».',
-    '',
-    'Прошу прислать подробную информацию, технические характеристики, ' +
-      'стоимость и сроки поставки.',
-    '',
-    'Страница: ' + location.href,
-    '',
-    'С уважением,'
-  ].join('\r\n');
+/* ── «Заказать» ведёт в форму, а не в почтовый клиент ─────────
+   Раньше кнопка открывала mailto:. За компьютером почтовый клиент чаще
+   всего не настроен, а на телефоне открывается то приложение, в которое
+   человек может быть и не залогинен: кнопка выглядела нажатой и не
+   делала НИЧЕГО. При этом заявка с формы попадает и в базу, и письмом —
+   то есть единственный канал, который правда ловит обращения, жил ровно
+   на одной странице сайта.
 
-  var qs = '?subject=' + encodeURIComponent(subject) +
-           '&body=' + encodeURIComponent(body);
+   Теперь «Заказать» ведёт на эту форму и приносит с собой контекст:
+   товар и раздел уезжают в адрес, а форма на главной подставляет их
+   сама. Человеку не нужно вспоминать, что он смотрел. */
+(function () {
+  'use strict';
+  var links = document.querySelectorAll('a.cta-order, a[href*="m=order"]');
+  if (!links.length) return;
+
+  /* Раздел каталога → пункт списка «Интересующая продукция».
+     Ключи ищем в адресе страницы: он честнее заголовка, который
+     копирайт может переписать в любой момент. */
+  var MAP = [
+    ['/kotelnye/', 'Теплоснабжение (котлы)'],
+    ['/kotly/', 'Теплоснабжение (котлы)'],
+    ['/bogatyr/', 'Теплоснабжение (котлы)'],
+    ['vodosnabzhenie', 'Водоснабжение'],
+    ['vodootvedenie', 'Водоотведение'],
+    ['energosberezhenie', 'Энергосбережение'],
+    ['metallokonstrukcii', 'Металлоконструкции'],
+    ['blagoustrojstvo', 'Благоустройство'],
+    ['dop-oborudovanie', 'Доп. оборудование']
+  ];
+
+  function catFor(path) {
+    for (var i = 0; i < MAP.length; i++) {
+      if (path.indexOf(MAP[i][0]) > -1) return MAP[i][1];
+    }
+    return '';
+  }
+
+  function txt(el) { return el ? (el.textContent || '').trim() : ''; }
+
+  /* Товар берём из карточки, внутри которой стоит кнопка. Если кнопка
+     общая для страницы — из заголовка страницы. */
+  function productFor(a) {
+    var card = a.closest && (a.closest('.p-card') || a.closest('.prod-card')
+                          || a.closest('.srow') || a.closest('.scard'));
+    if (card) {
+      var nm = txt(card.querySelector('.p-name, .prod-card__name, .srow__title, .scard__title'));
+      if (nm) return { name: nm, cat: catFor((card.querySelector('a[href]') || a).href || '') };
+    }
+    var leaf = txt(document.querySelector('.pdp-hero__name'))
+            || txt(document.querySelector('.breadcrumb__current'))
+            || txt(document.querySelector('.cat-head h1'))
+            || txt(document.querySelector('h1'));
+    return { name: leaf, cat: catFor(location.pathname + location.hash) };
+  }
 
   links.forEach(function (a) {
-    var href = a.getAttribute('href') || '';
-    if (href.indexOf('?') === -1) {            // don't clobber explicit ones
-      a.setAttribute('href', 'mailto:' + EMAIL + qs);
-    }
+    var p = productFor(a);
+    var qs = '/?m=order';
+    if (p.name) qs += '&p=' + encodeURIComponent(p.name);
+    if (p.cat) qs += '&c=' + encodeURIComponent(p.cat);
+    qs += '&from=' + encodeURIComponent(location.pathname);
+    a.setAttribute('href', qs + '#contact');
   });
 })();
 
@@ -584,7 +646,11 @@
     '<div class="cmodal__panel" role="dialog" aria-modal="true" aria-labelledby="cmTitle2">' +
       '<button class="cmodal__x" type="button" data-close aria-label="Закрыть">&times;</button>' +
       '<h3 id="cmTitle2">Свяжитесь с нами</h3>' +
-      '<p class="cmodal__lede">Позвоните или напишите — подберём оборудование и посчитаем стоимость. Бесплатно.</p>' +
+      '<p class="cmodal__lede">Позвоните или оставьте заявку — подберём оборудование и посчитаем стоимость. Бесплатно.</p>' +
+      /* Заявка первой строкой: это единственный путь, который работает
+         одинаково у всех. Телефон и адрес ниже — их копируют в свою
+         почту или в телефон, и для этого рядом стоят кнопки копирования. */
+      '<a class="btn-primary cmodal__cta cta-order" href="/?m=order#contact">Оставить заявку</a>' +
       '<div class="cmodal__row"><span class="cmodal__lbl">Телефон</span>' +
         '<a class="cmodal__val" href="tel:+78007078114">+7 (800) 707-81-14</a>' +
         '<button class="cmodal__copy" type="button" data-copy="+78007078114">Копировать</button></div>' +

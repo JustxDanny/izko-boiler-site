@@ -1259,6 +1259,23 @@ input, select { font: inherit; }
   gap: 14px;
   flex-wrap: wrap;
 }
+/* Второй путь связи — строкой ниже и обычной ссылкой, не кнопкой.
+   Две одинаковые по весу кнопки делили внимание пополам, и человек
+   выбирал между ними вместо того, чтобы просто связаться. Кнопка одна,
+   альтернатива рядом и не спорит. Скрыта до отработки JS: без него в
+   ней нет смысла, а пустая строка занимала бы место. */
+.cta-band__alt {
+  margin: 12px 0 0;
+  font-size: .84rem;
+  color: var(--muted);
+}
+.cta-band__alt a {
+  color: var(--gold-ink);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast, .18s) var(--ease-out, ease);
+}
+.cta-band__alt a:hover { border-bottom-color: var(--gold-ink); }
+.cta-band__alt[hidden] { display: none; }
 
 /* ── Финал страницы: CTA-полоса + логотип «наверх» ───────────
    Большой подвал (три колонки ссылок, адрес, копирайт) снят
@@ -1615,6 +1632,9 @@ body.modal-open { overflow: hidden; }
   letter-spacing: .03em; margin-bottom: .4rem;
 }
 .cmodal__lede { font-size: .9rem; color: var(--muted-lt); line-height: 1.5; margin-bottom: 1.1rem; }
+/* Заявка — главное действие окна: она одна работает одинаково у всех.
+   Телефон и почта под ней остаются для тех, кто предпочитает свой канал. */
+.cmodal__cta { display: block; text-align: center; width: 100%; margin-bottom: 1.1rem; }
 .cmodal__row { display: flex; align-items: center; gap: .7rem; padding: .8rem 0; border-top: 1px solid var(--border); }
 .cmodal__lbl { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); width: 60px; flex-shrink: 0; }
 .cmodal__val { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--text); flex: 1; transition: color .2s; }
@@ -2098,26 +2118,29 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 
 /* ── Шаблон C: полосы ── */
 .sec-band { position: relative; border-radius: var(--r-lg); border: 1px solid var(--border); overflow: hidden; }
-.sec-band--mk { min-height: 300px; display: flex; align-items: center; }
+.sec-band--mk { display: flex; flex-direction: column; background: var(--card); }
+.sec-band__inner { padding: 30px clamp(24px,4vw,48px); max-width: 78ch; }
+.sec-band--mk .sec-band__inner p { font-size: .92rem; line-height: 1.65; margin: 0 0 10px; color: var(--muted-lt); }
+/* Полоса, а не портрет: исходник 886×665 во всю ширину дал бы почти
+   метр высоты на десктопе. Соотношение задаём обёртке — <picture> сама
+   по себе строчная и высоту не держит, из-за чего до загрузки не
+   резервировалось место. */
+.sec-band__pic {
+  display: block; width: 100%;
+  aspect-ratio: 13 / 3;        /* −40% высоты: полоса, а не панорама */
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+}
 .sec-band__img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; filter: saturate(.92) contrast(1.04);
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: center 62%;
+  filter: saturate(.92) contrast(1.04);
   transition: transform .7s cubic-bezier(.22,.61,.36,1);
 }
 .sec-band--mk:hover .sec-band__img { transform: scale(1.03); }
-.sec-band--mk::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(9,11,16,.93) 0 46%, rgba(9,11,16,.5) 75%, rgba(9,11,16,.35));
-}
-.sec-band__inner { position: relative; z-index: 1; padding: 32px clamp(24px,4vw,48px); max-width: 60ch; }
-/* текст на скриме тем не подчиняется — всегда светлый */
-.sec-band--mk .sec-band__inner, .sec-band--mk .sec-band__inner p { color: #EDEAE2; }
-.sec-band--mk .sec-band__inner p { font-size: .92rem; line-height: 1.65; margin: 0 0 4px; }
-.sec-band--mk .p-meta span { color: #DEE5F5; border-color: rgba(255,255,255,.22); }
-.sec-band--mk .p-meta span.pow { color: var(--gold-lt); border-color: rgba(201,164,53,.45); }
 @media (max-width: 700px) {
-  .sec-band--mk::after { background: linear-gradient(180deg, rgba(9,11,16,.55), rgba(9,11,16,.9)); }
-  .sec-band__inner { padding: 24px 20px; }
+  .sec-band__inner { padding: 22px 20px; }
+  .sec-band__pic { aspect-ratio: 8 / 3; }
 }
 .sec-band--dop {
   background-color: var(--card);
@@ -2873,3 +2896,10 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
 }
 .bp__lb-x:hover { background: var(--gold); color: #0B0D12; border-color: var(--gold); }
 .bp__lb-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ═══ Поблочная прокрутка ════════════════════════════════════
+   Переход по блокам работает и здесь, но высоту блоков не трогаем.
+   Каталог и страница модели — рабочие документы, а не рассказ: там
+   выигрывает плотность, а растянутый до экрана блок вернул бы ту самую
+   пустоту, которую мы из этих страниц выбивали. Полноэкранные блоки
+   остались там, где они уместны, — на главной. */

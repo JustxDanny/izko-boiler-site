@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/kotelnye/buran-g.html">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=d95a8799">
+  <link rel="stylesheet" href="../css/catalog.css?v=d226c7bd">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -253,8 +253,8 @@
           </div>
 
           <div class="pdp-cta">
-            <a class="btn-primary" href="tel:+78007078114">Запросить КП</a>
-            <a class="btn-secondary" href="mailto:info@izko18.ru">Написать</a>
+            <a class="btn-primary cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
+            <a class="btn-secondary cta-order" href="/?m=order#contact">Заказать</a>
           </div>
         </div>
       </div>
@@ -386,18 +386,23 @@
         <h2>Нужна консультация?</h2>
       <p>Наши специалисты подберут оборудование под ваши задачи и объект.</p>
       <div class="cta-band__actions">
-        <a class="btn-primary" href="tel:+78007078114">Позвонить</a>
-        <a class="btn-secondary" href="mailto:info@izko18.ru">Написать на email</a>
+        <!-- Одна кнопка вместо двух. Действие подбирается под устройство:
+             с телефона звонок срабатывает сразу, за компьютером звонить
+             некуда — там открывается форма. Без JS остаётся звонок:
+             рабочее умолчание, а не заглушка. -->
+        <a class="btn-primary cta-duo" href="tel:+78007078114">Позвонить</a>
       </div>
+      <p class="cta-band__alt" hidden></p>
     </div>
   </section>
   <!-- Мобильная sticky CTA -->
   <div class="pdp-mobile-cta" aria-label="Действия">
-    <a class="btn-primary" href="tel:+78007078114">Запросить КП</a>
-    <a class="btn-secondary" href="mailto:info@izko18.ru">Написать</a>
+    <a class="btn-primary cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
+    <a class="btn-secondary cta-order" href="/?m=order#contact">Заказать</a>
   </div>
 
-  <script src="../js/catalog.js?v=c77af775"></script>
+  <script src="../js/catalog.js?v=7f3df77a"></script>
   <script src="/catalog/js/blueprint.js?v=84dc350c" defer></script>
+  <script src="/js/section-snap.js?v=6b4985e5" defer></script>
 </body>
 </html>
