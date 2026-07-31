@@ -450,7 +450,13 @@
       var nm = txt(card.querySelector('.p-name, .prod-card__name, .srow__title, .scard__title'));
       if (nm) return { name: nm, cat: catFor((card.querySelector('a[href]') || a).href || '') };
     }
+    /* На одностраничнике ИЗКО заголовок всей страницы — «ИЗКО», и в
+       сообщении получалось «...условия поставки — ИЗКО», что человеку
+       ничего не говорит. Старые адреса /catalog/izko/<раздел>/ отвечают
+       301 на якорь, так что раздел надо брать из якоря, а не из h1. */
+    var anchored = location.hash && document.querySelector(location.hash);
     var leaf = txt(document.querySelector('.pdp-hero__name'))
+            || (anchored ? txt(anchored.querySelector('h2')) : '')
             || txt(document.querySelector('.breadcrumb__current'))
             || txt(document.querySelector('.cat-head h1'))
             || txt(document.querySelector('h1'));
