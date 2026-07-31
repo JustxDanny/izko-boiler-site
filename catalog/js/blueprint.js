@@ -685,7 +685,7 @@
     path.setAttribute('stroke-width', part.w);
     g.appendChild(path);
     gParts.appendChild(g);
-    return { part: part, g: g, path: path };
+    return { part: part, g: g, path: path, seg: [], box: [0, 0, 0, 0] };
   });
 
   var hint = document.createElement('span');
@@ -725,11 +725,30 @@
   host.appendChild(legend);
   host.appendChild(readout);
 
+  /* Подсветка ходит в обе стороны. Наводишь строку или фишку — узел
+     загорается на чертеже; наводишь узел на чертеже — загорается его
+     фишка в легенде и в подписи появляется, что это такое. Иначе
+     человек видит объёмную железку и не знает, как называется то, на
+     что он смотрит, — а спрашивать некого. */
   function hover(id) {
     nodes.forEach(function (n) {
       n.g.classList.toggle('is-dim', !!id && id !== selected && n.part.id !== id);
       n.g.classList.toggle('is-hot', n.part.id === id);
     });
+    items.forEach(function (it) {
+      it.btn.classList.toggle('is-hot', !!id && it.part.id === id);
+    });
+    say(id);
+  }
+
+  /* Подпись под чертежом: пока курсор на узле — показываем его, ушёл —
+     возвращаем выбранный. Место под строку зарезервировано в CSS, так
+     что она появляется и исчезает, ничего не двигая. */
+  function say(id) {
+    var key = id || selected;
+    var p = key && parts.filter(function (x) { return x.id === key; })[0];
+    readout.textContent = p ? p.label + ' — ' + p.spec : '';
+    readout.classList.toggle('is-on', !!p);
   }
 
   function select(id) {
@@ -744,9 +763,7 @@
       n.g.classList.toggle('is-off', !!id && n.part.id !== id);
       n.g.classList.remove('is-dim', 'is-hot');
     });
-    var p = id && parts.filter(function (x) { return x.id === id; })[0];
-    readout.textContent = p ? p.label + ' — ' + p.spec : '';
-    readout.classList.toggle('is-on', !!p);
+    say(null);
   }
 
   /* ── Отрисовка ─────────────────────────────────────────────── */
@@ -755,11 +772,23 @@
     nodes.forEach(function (n) {
       var geo = n.part.geo, d = '', i;
       var proj = geo.pts.map(project);
+      /* Отрезки и габаритную рамку складываем прямо здесь: попадание
+         курсора считается по ним, а пересчитывать проекцию второй раз
+         на каждое движение мыши — впустую жечь батарею. */
+      var seg = n.seg;
+      seg.length = 0;
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (i = 0; i < geo.edges.length; i++) {
         var a = proj[geo.edges[i][0]], b = proj[geo.edges[i][1]];
         d += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) +
              'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
+        seg.push(a[0], a[1], b[0], b[1]);
+        if (a[0] < x0) x0 = a[0]; if (a[0] > x1) x1 = a[0];
+        if (b[0] < x0) x0 = b[0]; if (b[0] > x1) x1 = b[0];
+        if (a[1] < y0) y0 = a[1]; if (a[1] > y1) y1 = a[1];
+        if (b[1] < y0) y0 = b[1]; if (b[1] > y1) y1 = b[1];
       }
+      n.box = [x0, y0, x1, y1];
       n.path.setAttribute('d', d);
     });
 
@@ -778,6 +807,68 @@
       grid.appendChild(gp);
     }
     grid.firstChild.setAttribute('d', g);
+  }
+
+  /* ── Попадание курсора в узел ───────────────────────────────
+     На чертеже нет заливок — одни линии толщиной в полтора пикселя.
+     Штатный pointer-events по ним промахивается: попасть мышью в
+     волосок нельзя, а увеличивать зону кликом по невидимой заливке
+     значит, что верхняя коробка перехватит всё, что внутри неё.
+
+     Поэтому ищем ближайший отрезок сами. Сначала отсекаем по
+     габаритной рамке — обычно остаётся два-три узла из десяти,
+     потом честно считаем расстояние до отрезков. При равном
+     расстоянии выигрывает мелкий узел: горелка внутри корпуса
+     должна перебивать корпус, иначе до неё не добраться. */
+
+  var HIT = 9;                       /* радиус в единицах viewBox */
+
+  function segDist2(px, py, ax, ay, bx, by) {
+    var dx = bx - ax, dy = by - ay;
+    var len = dx * dx + dy * dy;
+    var t = len ? ((px - ax) * dx + (py - ay) * dy) / len : 0;
+    t = t < 0 ? 0 : (t > 1 ? 1 : t);
+    var qx = ax + t * dx - px, qy = ay + t * dy - py;
+    return qx * qx + qy * qy;
+  }
+
+  function pick(vx, vy) {
+    var best = null, bestD = HIT * HIT, bestArea = Infinity, i, k;
+    for (i = 0; i < nodes.length; i++) {
+      var n = nodes[i], b = n.box;
+      if (vx < b[0] - HIT || vx > b[2] + HIT || vy < b[1] - HIT || vy > b[3] + HIT) continue;
+      var s = n.seg, d = Infinity;
+      for (k = 0; k < s.length; k += 4) {
+        var dd = segDist2(vx, vy, s[k], s[k + 1], s[k + 2], s[k + 3]);
+        if (dd < d) { d = dd; if (d === 0) break; }
+      }
+      if (d > bestD) continue;
+      var area = (b[2] - b[0]) * (b[3] - b[1]);
+      if (d < bestD - 1 || area < bestArea) { best = n.part.id; bestD = d; bestArea = area; }
+    }
+    return best;
+  }
+
+  /* Курсор в координатах viewBox. Соотношение сторон холста и viewBox
+     совпадает (height: auto), поэтому хватает простого масштаба. */
+  function toView(e) {
+    var r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return [(e.clientX - r.left) * VB_W / r.width,
+            (e.clientY - r.top) * VB_H / r.height];
+  }
+
+  var hotId = null, hitRaf = null, lastEv = null;
+
+  function repick() {
+    hitRaf = null;
+    if (!lastEv || dragging) return;
+    var v = toView(lastEv);
+    var id = v ? pick(v[0], v[1]) : null;
+    if (id === hotId) return;
+    hotId = id;
+    stage.classList.toggle('is-over', !!id);
+    hover(id);
   }
 
   /* ── Движение ──────────────────────────────────────────────
@@ -810,7 +901,13 @@
     stage.classList.add('is-grabbing');
   });
   stage.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
+    if (!dragging) {
+      /* Поиск узла под курсором — не чаще кадра. Пересчитывать на
+         каждое событие мыши незачем: их прилетает вдвое больше. */
+      lastEv = e;
+      if (hitRaf === null) hitRaf = requestAnimationFrame(repick);
+      return;
+    }
     var dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
     moved += Math.abs(dx) + Math.abs(dy);
@@ -819,11 +916,28 @@
     kick();
     e.preventDefault();
   });
-  function endDrag() {
+
+  /* Ушли с холста — гасим подсветку, но выбранный узел не трогаем. */
+  stage.addEventListener('pointerleave', function () {
+    lastEv = null;
+    if (hotId === null) return;
+    hotId = null;
+    stage.classList.remove('is-over');
+    hover(null);
+  });
+
+  function endDrag(e) {
     if (!dragging) return;
     dragging = false;
     stage.classList.remove('is-grabbing');
-    if (moved < 4) select(null);   /* клик без протяжки — снять выделение */
+    /* Тап или клик без протяжки: выбираем узел под пальцем. Раньше
+       любое касание чертежа просто снимало выделение — на телефоне,
+       где наведения нет вовсе, ткнуть в узел было нечем. */
+    if (moved < 4) {
+      var v = e ? toView(e) : null;
+      var id = v ? pick(v[0], v[1]) : null;
+      select(id && id !== selected ? id : null);
+    }
     kick();
   }
   stage.addEventListener('pointerup', endDrag);

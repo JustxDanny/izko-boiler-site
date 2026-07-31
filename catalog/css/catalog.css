@@ -2497,6 +2497,9 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
   aspect-ratio: 480 / 340;
 }
 .bp__stage.is-grabbing { cursor: grabbing; }
+/* Над узлом курсор меняется на палец: единственный способ сказать «сюда
+   можно ткнуть» на чертеже, где нет ни кнопок, ни рамок. */
+.bp__stage.is-over:not(.is-grabbing) { cursor: pointer; }
 .bp__stage:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 .bp__svg { display: block; width: 100%; height: auto; }
@@ -2563,6 +2566,14 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
   border-color: var(--gold-ink); color: var(--gold-ink);
   background: var(--gold-dim);
 }
+/* Курсор на узле чертежа — загорается его фишка. Подсветка слабее, чем
+   у выбранного: наведение это вопрос «что это такое», выбор — ответ,
+   который остаётся на экране. Путать их нельзя. */
+.bp__chip.is-hot:not(.is-on) {
+  border-color: var(--border-g); color: var(--text);
+  background: color-mix(in srgb, var(--gold-ink) 9%, transparent);
+}
+.bp__chip.is-hot::before { transform: scale(1.5); }
 .bp__chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .bp__readout {
