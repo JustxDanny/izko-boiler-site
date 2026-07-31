@@ -2546,6 +2546,66 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
 .bp__part--ember path { stroke: #D97B3C; }
 .bp__part--dim   path { stroke: #6A7A9A; opacity: 0.7; }
 
+/* ═══ Потоки: что и куда течёт ═══════════════════════════════════
+   Бегущий пунктир по ниткам отвечает на вопрос «зачем это железо»
+   без единого слова. Движение даёт CSS через stroke-dashoffset —
+   в покое JS не считает ни кадра, а сама анимация уезжает
+   на композитор.
+   ═══════════════════════════════════════════════════════════════ */
+.bp__flow-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 13;
+  opacity: 0;
+  transition: opacity var(--dur-base, .25s) var(--ease-out, ease);
+}
+/* Пунктир бежит только когда чертёж на экране */
+.bp__stage.is-live .bp__flow-line {
+  opacity: .85;
+  animation: bp-flow 2.4s linear infinite;
+}
+@keyframes bp-flow { to { stroke-dashoffset: -40; } }
+
+.bp__flow-line--fuel  { stroke: #E08A45; }
+.bp__flow-line--flue  { stroke: #8C93A6; }
+.bp__flow-line--water { stroke: #5E93D6; }
+.bp__flow-line--hot   { stroke: var(--gold); }
+
+/* Выбран узел — потоки уходят на второй план: вопрос сменился с
+   «как оно работает» на «что это за деталь», и спорить им незачем. */
+.bp:has(.bp__part.is-on) .bp__flow-line { opacity: .18; }
+
+.bp__key {
+  position: absolute; right: 12px; bottom: 10px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end;
+  gap: 3px 12px; max-width: 62%;
+  pointer-events: none;
+}
+.bp__key-item {
+  font-size: .62rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+.bp__key-item::before {
+  content: ''; display: inline-block;
+  width: 12px; height: 2px; border-radius: 2px;
+  margin-right: 5px; vertical-align: 3px;
+}
+.bp__key-item--fuel::before  { background: #E08A45; }
+.bp__key-item--flue::before  { background: #8C93A6; }
+.bp__key-item--water::before { background: #5E93D6; }
+.bp__key-item--hot::before   { background: var(--gold); }
+.bp__stage.is-grabbing .bp__key { opacity: 0; }
+
+@media (max-width: 700px) {
+  /* На узком экране подсказка и ключ дерутся за один угол — ключ
+     важнее, подсказку про поворот всё равно проверяют пальцем. */
+  .bp__key { max-width: 100%; right: 10px; bottom: 8px; }
+  .bp__key-item { font-size: .58rem; }
+  .bp__stage .bp__hint { display: none; }
+}
+
 .bp__part.is-dim  path { opacity: 0.22; }
 .bp__part.is-off  path { opacity: 0.16; }
 .bp__part.is-hot  path,
@@ -2632,6 +2692,10 @@ h3, .p-name, .prod-card__name, .pv__name, .scard__body h3, .srow__body h3,
 
 @media (prefers-reduced-motion: reduce) {
   .bp__part path, .bp__readout, .bp__hint { transition: none; }
+  /* Пунктир замирает, но остаётся виден: трассы сред — это информация,
+     а не украшение, и отнимать её у человека из-за настройки движения
+     неправильно. Гасим движение, не смысл. */
+  .bp__stage.is-live .bp__flow-line { animation: none; opacity: .75; }
 }
 
 /* ═══ Страница модели: плотная раскладка (пилот на «Буран К») ═══

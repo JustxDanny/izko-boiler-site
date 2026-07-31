@@ -367,6 +367,102 @@
     );
   }
 
+  /* ── Потоки: что и куда течёт ───────────────────────────────
+     Чертёж показывал, из чего изделие собрано, но не показывал, зачем
+     оно. Бегущий пунктир по ниткам отвечает на второй вопрос без
+     единого слова: топливо приходит слева, газы уходят в трубу,
+     холодная вода заходит снизу и выходит сверху горячей.
+
+     Нитки намеренно ложатся поверх уже нарисованных трубопроводов —
+     это те же трассы, а не отдельная схема рядом. */
+
+  function houseFlow(v) {
+    var L = v.len, H = 3;
+    var bx = -L * 0.18, bLen = L * 0.28, front = bx - bLen / 2;
+    var f = [];
+
+    /* Вода: обратка с объекта → насосная → котёл → подача на объект */
+    f.push({ kind: 'water', pts: [
+      [L * 0.49, 1.4, -0.85], [L * 0.11, 1.4, -0.85],
+      [L * 0.11, 0.6, 0.3], [bx + bLen / 2, 0.6, 0.3]] });
+    f.push({ kind: 'hot', pts: [
+      [bx + bLen / 2, 1.9, -0.3], [L * 0.11, 1.9, -0.3],
+      [L * 0.11, 1.9, -0.85], [L * 0.49, 1.9, -0.85]] });
+
+    /* Дымовые газы: из котла вверх в трубу. У «Г» котлов два — и труб
+       тоже две, поэтому и ниток две. */
+    if (v.cascade) {
+      f.push({ kind: 'flue', pts: [
+        [bx - 0.22, 1.85, -0.8], [bx + bLen * 0.30, 2.2, -0.8],
+        [bx + bLen * 0.30, H + 5.1, -0.8]] });
+      f.push({ kind: 'flue', pts: [
+        [bx + 0.22, 1.85, 0.8], [bx + bLen * 0.36, 2.2, 0.8],
+        [bx + bLen * 0.36, H + 5.1, 0.8]] });
+    } else {
+      f.push({ kind: 'flue', pts: [
+        [bx, 1.97, 0], [bx, 2.4, 0], [bx, H + 5.1, 0]] });
+    }
+
+    /* Топливо — у каждой модификации своё, в этом и разница */
+    if (v.feed === 'bunker') {
+      f.push({ kind: 'fuel', pts: [
+        [front - 1.15, 2.5, 0], [front - 1.15, 0.6, 0],
+        [front - 0.62, 0.5, 0], [front + 0.45, 1.0, 0]] });
+    } else if (v.feed === 'burner') {
+      f.push({ kind: 'fuel', pts: [
+        [-L / 2 - 0.3, 1.55, -1.12], [front - 1.25, 1.55, -1.12],
+        [front - 1.25, 1.25, -0.8], [front - 0.35, 1.25, -0.8]] });
+      f.push({ kind: 'fuel', pts: [
+        [front - 1.25, 1.55, -1.12], [front - 1.25, 1.25, 0.8],
+        [front + 0.09, 1.25, 0.8]] });
+    } else {
+      f.push({ kind: 'fuel', pts: [
+        [front - 1.0, 1.55, 0], [front - 0.1, 1.35, 0],
+        [bx - bLen * 0.2, 0.95, 0]] });
+    }
+    return f;
+  }
+
+  function unitFlow(c) {
+    var L = c.len, H = c.h, f = [];
+
+    /* Вода идёт одной ниткой: вошла снизу у газоходного торца, прошла
+       корпус и вышла сверху. Две отдельные нитки читались бы как два
+       независимых контура, а он один. */
+    f.push({ kind: 'water', pts: [
+      [L * 0.5 + 0.3, H * 0.2, 0], [L * 0.44, H * 0.2, 0],
+      [-L * 0.36, H * 0.26, 0], [-L * 0.36, H * 0.74, 0],
+      [L * 0.44, H * 0.8, 0], [L * 0.5 + 0.3, H * 0.8, 0]] });
+
+    /* Газовый тракт. У жаротрубных он трёхходовой — это их главный
+       довод, и ломаная показывает его нагляднее любой подписи. */
+    if (c.flame === 'tube') {
+      f.push({ kind: 'flue', pts: [
+        [-L * 0.46, H * 0.42, 0], [L * 0.40, H * 0.42, 0],
+        [L * 0.40, H * 0.72, 0], [-L * 0.38, H * 0.72, 0],
+        [c.flueX * L, H * 0.95, 0], [c.flueX * L, H * 1.21, 0]] });
+    } else {
+      f.push({ kind: 'flue', pts: [
+        [0, H * 0.45, 0], [c.flueX * L, H * 0.88, 0],
+        [c.flueX * L, H * 1.21, 0]] });
+    }
+
+    if (c.feed === 'bunker') {
+      f.push({ kind: 'fuel', pts: [
+        [-L * 0.70, H * 0.85, 0], [-L * 0.70, 0.32, 0],
+        [-L * 0.40, 0.3, 0], [-L * 0.16, H * 0.22, 0]] });
+    } else if (c.feed === 'burner') {
+      f.push({ kind: 'fuel', pts: [
+        [-L * 0.80, H * 0.42, 0], [-L * 0.60, H * 0.42, 0],
+        [-L * 0.44, H * 0.42, 0]] });
+    } else {
+      f.push({ kind: 'fuel', pts: [
+        [-L * 0.62, H * 0.52, 0], [-L * 0.44, H * 0.48, 0],
+        [-L * 0.18, H * 0.24, 0]] });
+    }
+    return f;
+  }
+
   function boilerUnit(c) {
     var L = c.len, H = c.h, W = c.w, parts = [];
     function add(id, label, spec, tone, w, geo) {
@@ -572,15 +668,20 @@
      семьи свой сборщик, а страница выбирает по data-blueprint. */
   var MODELS = {};
   Object.keys(VARIANTS).forEach(function (k) {
-    MODELS[k] = function () { return boilerHouse(VARIANTS[k]); };
+    MODELS[k] = function () {
+      return { parts: boilerHouse(VARIANTS[k]), flows: houseFlow(VARIANTS[k]) };
+    };
   });
   Object.keys(BOILERS).forEach(function (k) {
-    MODELS[k] = function () { return boilerUnit(BOILERS[k]); };
+    MODELS[k] = function () {
+      return { parts: boilerUnit(BOILERS[k]), flows: unitFlow(BOILERS[k]) };
+    };
   });
 
   var key = host.getAttribute('data-blueprint');
   if (!MODELS[key]) return;                 /* незнакомая модель — оставляем статичную схему */
-  var parts = MODELS[key]();
+  var model = MODELS[key]();
+  var parts = model.parts, flows = model.flows || [];
 
   /* ── Проекция ──────────────────────────────────────────────
      Поворот вокруг Y (рыскание) и X (тангаж), затем перспектива. */
@@ -609,6 +710,9 @@
   (function fit() {
     var all = [];
     parts.forEach(function (p) { p.geo.pts.forEach(function (q) { all.push(q); }); });
+    /* Нитки потоков тоже в габарит: газовый ввод и верх трубы выходят
+       за корпус, и без них масштаб подобрался бы по одному корпусу. */
+    flows.forEach(function (f) { f.pts.forEach(function (q) { all.push(q); }); });
 
     /* Вертикальный центр — по самой модели: у котла 2 м и у блока 3,45 м
        он разный, а прибитая к 2,4 м константа кренила мелкие изделия. */
@@ -677,6 +781,24 @@
   var gParts = document.createElementNS(SVGNS, 'g');
   svg.appendChild(gParts);
 
+  /* Потоки рисуем ПОВЕРХ узлов: они и должны читаться первыми — это
+     то, ради чего железо собрано. Каждая нитка своя <path>, движение
+     даёт CSS через stroke-dashoffset, так что в покое JS не работает. */
+  var gFlow = document.createElementNS(SVGNS, 'g');
+  gFlow.setAttribute('class', 'bp__flow');
+  gFlow.setAttribute('aria-hidden', 'true');
+  svg.appendChild(gFlow);
+
+  var flowNodes = flows.map(function (f, i) {
+    var p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('class', 'bp__flow-line bp__flow-line--' + f.kind);
+    /* Разбег по фазе — иначе все нитки пульсируют в такт и выглядят
+       как одна мигающая гирлянда, а не как разные среды. */
+    p.style.animationDelay = (-i * 0.45) + 's';
+    gFlow.appendChild(p);
+    return { flow: f, path: p };
+  });
+
   var nodes = parts.map(function (part) {
     var g = document.createElementNS(SVGNS, 'g');
     g.setAttribute('class', 'bp__part bp__part--' + part.tone);
@@ -690,10 +812,28 @@
 
   var hint = document.createElement('span');
   hint.className = 'bp__hint';
-  hint.textContent = reduced ? 'Тяните, чтобы повернуть' : 'Тяните, чтобы повернуть';
+  hint.textContent = 'Тяните, чтобы повернуть';
+
+  /* Три цвета бегут по чертежу — без ключа человек гадает, что есть
+     что. Ключ маленький и в углу: он нужен один раз, на первой
+     секунде, и не должен спорить с самим чертежом. */
+  var KINDS = [['fuel', 'топливо'], ['flue', 'дымовые газы'],
+               ['water', 'обратка'], ['hot', 'подача']];
+  var used = {};
+  flows.forEach(function (f) { used[f.kind] = true; });
+  var fkey = document.createElement('span');
+  fkey.className = 'bp__key';
+  KINDS.forEach(function (k) {
+    if (!used[k[0]]) return;
+    var s = document.createElement('span');
+    s.className = 'bp__key-item bp__key-item--' + k[0];
+    s.textContent = k[1];
+    fkey.appendChild(s);
+  });
 
   stage.appendChild(svg);
   stage.appendChild(hint);
+  if (fkey.firstChild) stage.appendChild(fkey);
   host.appendChild(stage);
   if (keepPhoto) host.appendChild(keepPhoto);
 
@@ -789,6 +929,15 @@
         if (b[1] < y0) y0 = b[1]; if (b[1] > y1) y1 = b[1];
       }
       n.box = [x0, y0, x1, y1];
+      n.path.setAttribute('d', d);
+    });
+
+    flowNodes.forEach(function (n) {
+      var d = '', i, p;
+      for (i = 0; i < n.flow.pts.length; i++) {
+        p = project(n.flow.pts[i]);
+        d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+      }
       n.path.setAttribute('d', d);
     });
 
@@ -958,8 +1107,13 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (ents) {
       visible = ents[0].isIntersecting;
+      /* Пунктир — тоже работа для видеокарты. За экраном его гасим:
+         анимация, которую никто не видит, это просто нагрев телефона. */
+      stage.classList.toggle('is-live', visible);
       if (visible) kick();
     }, { threshold: 0.15 }).observe(host);
+  } else {
+    stage.classList.add('is-live');
   }
 
   /* Автоповорот только до первого касания: дальше управляет человек */
