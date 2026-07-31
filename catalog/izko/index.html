@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://test.izko18.ru/catalog/izko/">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/oswald-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-400.woff2">
-  <link rel="stylesheet" href="../css/catalog.css?v=5ed75582">
+  <link rel="stylesheet" href="../css/catalog.css?v=73456575">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -116,7 +116,26 @@
     </header>
     <p class="sec__lede">Оборудование для водоснабжения и водоочистки. Поставки по всей России.</p>
 
-    <article class="srow">
+    
+    <!-- Чертёж раздела. Каркас в разметке, а не из скрипта: иначе блок
+         появляется после загрузки и сдвигает всё, что ниже. -->
+    <div class="izko-bp" data-blueprint="vodosnabzhenie">
+      <div class="bp">
+        <div class="bp__stage"></div>
+        <ul class="bp__legend">
+          <li><button class="bp__chip bp__chip--gold" type="button">Блок-контейнер</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Фильтровальные колонны</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Насосная станция</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Бак чистой воды</button></li>
+          <li><button class="bp__chip bp__chip--ember" type="button">Обеззараживание</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Шкаф управления</button></li>
+          <li><button class="bp__chip bp__chip--dim" type="button">Трубопроводы и арматура</button></li>
+        </ul>
+        <p class="bp__readout"></p>
+      </div>
+    </div>
+
+<article class="srow">
       <div class="srow__media reveal--l">
         <picture><source srcset="/img/products/vodosnabzhenie/blochno-modulnye-v2.768.avif" type="image/avif"><img src="/img/products/vodosnabzhenie/blochno-modulnye-v2.768.jpg" alt="Блочно-модульная установка водоочистки ИЗКО — общий вид" width="1024" height="1024" fetchpriority="high" decoding="async"></picture>
       </div>
@@ -126,7 +145,7 @@
         <div class="p-meta"><span>модульное исполнение</span><span>питьевая вода</span></div>
         <div class="srow__cta">
           <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-          <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%91%D0%BB%D0%BE%D1%87%D0%BD%D0%BE-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8%20%D0%B2%D0%BE%D0%B4%D0%BE%D0%BE%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B8">Написать</a>
+          <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
         </div>
       </div>
     </article>
@@ -141,7 +160,7 @@
         <div class="p-meta"><span>сталь</span><span class="pow">до −40 °C</span></div>
         <div class="srow__cta">
           <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-          <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%9F%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%BE%D0%B4%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BA%D0%B0">Написать</a>
+          <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
         </div>
       </div>
     </article>
@@ -157,7 +176,25 @@
     </header>
     <p class="sec__lede">Системы очистки и отведения сточных вод. Проектирование, производство, шеф-монтаж.</p>
 
-    <article class="srow">
+    
+    <!-- Чертёж раздела. Каркас в разметке, а не из скрипта: иначе блок
+         появляется после загрузки и сдвигает всё, что ниже. -->
+    <div class="izko-bp" data-blueprint="vodootvedenie">
+      <div class="bp">
+        <div class="bp__stage"></div>
+        <ul class="bp__legend">
+          <li><button class="bp__chip bp__chip--gold" type="button">Приёмная камера</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Аэротенк</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Вторичный отстойник</button></li>
+          <li><button class="bp__chip bp__chip--ember" type="button">Воздуходувки</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Люки обслуживания</button></li>
+          <li><button class="bp__chip bp__chip--dim" type="button">Отметка грунта</button></li>
+        </ul>
+        <p class="bp__readout"></p>
+      </div>
+    </div>
+
+<article class="srow">
       <div class="srow__media reveal--l">
         <picture><source srcset="/img/products/vodootvedenie/localnye-ochistnye-sooruzheniya.768.avif" type="image/avif"><img src="/img/products/vodootvedenie/localnye-ochistnye-sooruzheniya.768.jpg" alt="Локальные очистные сооружения ИЗКО — модуль на площадке очистки" width="1024" height="1024" loading="lazy" decoding="async"></picture>
       </div>
@@ -167,7 +204,7 @@
         <div class="p-meta"><span>дождевые стоки</span><span>промышленные стоки</span><span class="pow">полная заводская готовность</span></div>
         <div class="srow__cta">
           <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-          <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BE%D1%87%D0%B8%D1%81%D1%82%D0%BD%D1%8B%D0%B5%20%D1%81%D0%BE%D0%BE%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F">Написать</a>
+          <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
         </div>
       </div>
     </article>
@@ -182,7 +219,7 @@
         <div class="p-meta"><span class="pow">ГОСТ 8020-90</span></div>
         <div class="srow__cta">
           <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-          <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%9A%D0%BE%D0%BB%D1%8C%D1%86%D0%B0%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D1%8B%D0%B5%20%D0%96%D0%91%D0%98">Написать</a>
+          <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
         </div>
       </div>
     </article>
@@ -197,7 +234,25 @@
       <span class="sec__rule" aria-hidden="true"></span>
     </header>
 
-    <!-- Текст стоит НАД фотографией, а не поверх неё. Скрим приходилось
+    
+    <!-- Чертёж раздела. Каркас в разметке, а не из скрипта: иначе блок
+         появляется после загрузки и сдвигает всё, что ниже. -->
+    <div class="izko-bp" data-blueprint="metallokonstrukcii">
+      <div class="bp">
+        <div class="bp__stage"></div>
+        <ul class="bp__legend">
+          <li><button class="bp__chip bp__chip--gold" type="button">Ферма</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Связи по фермам</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Колонны</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Базы и анкеры</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Прогоны</button></li>
+          <li><button class="bp__chip bp__chip--ember" type="button">Узлы сопряжения</button></li>
+        </ul>
+        <p class="bp__readout"></p>
+      </div>
+    </div>
+
+<!-- Текст стоит НАД фотографией, а не поверх неё. Скрим приходилось
          держать почти непрозрачным, чтобы абзац читался, — и снимок цеха
          под ним всё равно было не разглядеть. Так оба видны целиком. -->
     <div class="sec-band sec-band--mk reveal--l">
@@ -223,7 +278,25 @@
       <span class="sec__rule" aria-hidden="true"></span>
     </header>
 
-    <div class="sec-grid">
+    
+    <!-- Чертёж раздела. Каркас в разметке, а не из скрипта: иначе блок
+         появляется после загрузки и сдвигает всё, что ниже. -->
+    <div class="izko-bp" data-blueprint="blagoustrojstvo">
+      <div class="bp">
+        <div class="bp__stage"></div>
+        <ul class="bp__legend">
+          <li><button class="bp__chip bp__chip--gold" type="button">Основание из ЖБИ</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Ограждающие стены</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Кровля</button></li>
+          <li><button class="bp__chip bp__chip--ember" type="button">Ворота</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Контейнеры</button></li>
+          <li><button class="bp__chip bp__chip--dim" type="button">Приямок и трап</button></li>
+        </ul>
+        <p class="bp__readout"></p>
+      </div>
+    </div>
+
+<div class="sec-grid">
       <article class="scard">
         <div class="scard__media">
           <picture><source srcset="/img/products/blagoustrojstvo/uzp.768.avif" type="image/avif"><img src="/img/products/blagoustrojstvo/uzp.768.jpg" alt="Устройство заграждения переезда (УЗП) производства ИЗКО" width="1024" height="1024" loading="lazy" decoding="async"></picture>
@@ -234,7 +307,7 @@
           <div class="p-meta"><span>ж/д переезды</span></div>
           <div class="srow__cta">
             <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-            <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE%20%D0%B7%D0%B0%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B5%D0%B7%D0%B4%D0%B0%20%28%D0%A3%D0%97%D0%9F%29">Написать</a>
+            <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
           </div>
         </div>
       </article>
@@ -249,7 +322,7 @@
           <div class="p-meta"><span>переезды и переходы</span></div>
           <div class="srow__cta">
             <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-            <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%A0%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%BA%D0%BE%D1%80%D0%B4%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D0%BB">Написать</a>
+            <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
           </div>
         </div>
       </article>
@@ -264,7 +337,7 @@
           <div class="p-meta"><span>противоскользящее</span><span>не накапливает влагу</span></div>
           <div class="srow__cta">
             <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-            <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%9F%D0%BE%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5%20%D0%B8%D0%B7%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BA%D1%80%D0%BE%D1%88%D0%BA%D0%B8">Написать</a>
+            <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
           </div>
         </div>
       </article>
@@ -279,7 +352,7 @@
           <div class="p-meta"><span class="pow">24 объекта по Удмуртии</span></div>
           <div class="srow__cta">
             <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-            <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%97%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D0%96%D0%91%D0%98">Написать</a>
+            <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
           </div>
         </div>
       </article>
@@ -295,7 +368,26 @@
       <span class="sec__rule" aria-hidden="true"></span>
     </header>
 
-    <article class="srow">
+    
+    <!-- Чертёж раздела. Каркас в разметке, а не из скрипта: иначе блок
+         появляется после загрузки и сдвигает всё, что ниже. -->
+    <div class="izko-bp" data-blueprint="energosberezhenie">
+      <div class="bp">
+        <div class="bp__stage"></div>
+        <ul class="bp__legend">
+          <li><button class="bp__chip bp__chip--gold" type="button">Корпус ВРУ</button></li>
+          <li><button class="bp__chip bp__chip--ember" type="button">Вводной аппарат</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Сборные шины</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Групповые автоматы</button></li>
+          <li><button class="bp__chip bp__chip--ember" type="button">Узел учёта</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Компенсация реактивной мощности</button></li>
+          <li><button class="bp__chip bp__chip--dim" type="button">Шина заземления</button></li>
+        </ul>
+        <p class="bp__readout"></p>
+      </div>
+    </div>
+
+<article class="srow">
       <div class="srow__media reveal--l">
         <picture><source srcset="/img/products/energosberezhenie/vru.768.avif" type="image/avif"><img src="/img/products/energosberezhenie/vru.768.jpg" alt="Вводные распределительные устройства (ВРУ) ИЗКО в шкафном исполнении" width="860" height="764" loading="lazy" decoding="async"></picture>
       </div>
@@ -305,7 +397,7 @@
         <div class="p-meta"><span>шкафное исполнение</span></div>
         <div class="srow__cta">
           <a class="p-call cta-duo cta-duo--price" href="tel:+78007078114">Уточнить цену</a>
-          <a class="p-more" href="mailto:info@izko18.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20%D0%92%D0%B2%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%28%D0%92%D0%A0%D0%A3%29">Написать</a>
+          <a class="p-more cta-order" href="/?m=order#contact">Заказать</a>
         </div>
       </div>
     </article>
@@ -320,7 +412,26 @@
       <span class="sec__rule" aria-hidden="true"></span>
     </header>
 
-    <div class="sec-band sec-band--dop">
+    
+    <!-- Чертёж раздела. Каркас в разметке, а не из скрипта: иначе блок
+         появляется после загрузки и сдвигает всё, что ниже. -->
+    <div class="izko-bp" data-blueprint="dop-oborudovanie">
+      <div class="bp">
+        <div class="bp__stage"></div>
+        <ul class="bp__legend">
+          <li><button class="bp__chip bp__chip--gold" type="button">Опорная рама</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Основной аппарат</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Насосная группа</button></li>
+          <li><button class="bp__chip bp__chip--ember" type="button">Запорная арматура и КИП</button></li>
+          <li><button class="bp__chip bp__chip--gold" type="button">Шкаф автоматики</button></li>
+          <li><button class="bp__chip bp__chip--steel" type="button">Изоляция и обшивка</button></li>
+          <li><button class="bp__chip bp__chip--dim" type="button">Присоединительные патрубки</button></li>
+        </ul>
+        <p class="bp__readout"></p>
+      </div>
+    </div>
+
+<div class="sec-band sec-band--dop">
       <p>Вспомогательное оборудование для котельных и инженерных систем. Комплектуем под конкретный проект — пришлите спецификацию, рассчитаем состав поставки и сроки.</p>
       <div class="sec-band__actions">
         <a class="btn-primary" href="tel:+78007078114">8 800 707-81-14</a>
@@ -372,5 +483,6 @@
 
 <script src="../js/catalog.js?v=183f6f18"></script>
   <script src="/js/section-snap.js?v=6b4985e5" defer></script>
+  <script src="/catalog/js/blueprint.js?v=909d0d29" defer></script>
 </body>
 </html>

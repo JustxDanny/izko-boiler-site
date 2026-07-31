@@ -17,8 +17,8 @@
 (function () {
   'use strict';
 
-  var host = document.querySelector('[data-blueprint]');
-  if (!host || !document.createElementNS) return;
+  if (!document.createElementNS) return;
+
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -678,533 +678,864 @@
     };
   });
 
-  var key = host.getAttribute('data-blueprint');
-  if (!MODELS[key]) return;                 /* незнакомая модель — оставляем статичную схему */
-  var model = MODELS[key]();
-  var parts = model.parts, flows = model.flows || [];
 
-  /* ── Проекция ──────────────────────────────────────────────
-     Поворот вокруг Y (рыскание) и X (тангаж), затем перспектива. */
+  /* ═══ Линейка ИЗКО ═══════════════════════════════════════════
+     Шесть разделов коммунального оборудования. Здесь чертежи проще,
+     чем у котлов, и намеренно: это не изделие с одним устройством, а
+     семейство, и рисунок должен объяснить принцип, а не выдать
+     конструкторскую документацию. Daniel обещал прислать нормальные
+     примеры — тогда и уточним геометрию.
 
-  var yaw = -0.62, pitch = -0.30, targetYaw = yaw, targetPitch = pitch;
-  var FOCAL = 30, DIST = 13, SCALE = 30, CENTER_Y = 2.4;
-  var VB_W = 480, VB_H = 340;
+     Что важно сохранить при уточнении: у каждого узла своя подпись и
+     своя строка характеристики, а трассы показывают направление —
+     откуда пришло и куда ушло. Именно это делает чертёж полезным, а
+     не число рёбер. */
 
-  function project(p) {
-    var x = p[0], y = p[1] - CENTER_Y, z = p[2];
-    var cy = Math.cos(yaw), sy = Math.sin(yaw);
-    var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
-    var cx = Math.cos(pitch), sx = Math.sin(pitch);
-    var y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
-    var k = FOCAL / (FOCAL + z2 + DIST);
-    return [VB_W / 2 + x1 * SCALE * k, VB_H / 2 - y1 * SCALE * k, z2];
+  /* Ферма: пояса плюс раскосы. Треугольник — вся суть конструкции,
+     поэтому решётку рисуем честно, а не намекаем на неё. */
+  function truss(x, y, z, len, h, bays) {
+    var pts = [], edges = [], i, hx = len / 2;
+    for (i = 0; i <= bays; i++) {
+      var t = x - hx + (len * i) / bays;
+      pts.push([t, y, z]);          /* нижний пояс */
+      pts.push([t, y + h, z]);      /* верхний пояс */
+    }
+    for (i = 0; i < bays; i++) {
+      edges.push([i * 2, (i + 1) * 2]);
+      edges.push([i * 2 + 1, (i + 1) * 2 + 1]);
+      edges.push([i * 2, (i + 1) * 2 + 1]);            /* раскос */
+      if (i % 2 === 0) edges.push([i * 2, i * 2 + 1]);  /* стойка */
+    }
+    edges.push([bays * 2, bays * 2 + 1]);
+    return { pts: pts, edges: edges };
   }
 
-  /* Пол рисуем по следу самой модели, а не по фиксированным ±7,5 м:
-     под котлом на три метра прежняя сетка выглядела аэродромом. */
-  var GRID_X = 7.5, GRID_Z = 6.6, GRID_STEP = 1.1;
+  var IZKO = {
 
-  /* Подбираем масштаб один раз — по худшему ракурсу из тех, что
-     пользователь реально может выкрутить. Иначе при повороте длинный
-     блок вылезал бы за рамку, а на старте болтался в пустоте. */
-  (function fit() {
-    var all = [];
-    parts.forEach(function (p) { p.geo.pts.forEach(function (q) { all.push(q); }); });
-    /* Нитки потоков тоже в габарит: газовый ввод и верх трубы выходят
-       за корпус, и без них масштаб подобрался бы по одному корпусу. */
-    flows.forEach(function (f) { f.pts.forEach(function (q) { all.push(q); }); });
+    /* ── Водоснабжение: блочно-модульная водоочистка ───────── */
+    'vodosnabzhenie': function () {
+      var parts = [], flows = [];
+      function add(id, label, spec, tone, w, geo) {
+        parts.push({ id: id, label: label, spec: spec, tone: tone, w: w, geo: geo });
+      }
+      add('blok', 'Блок-контейнер',
+        'Утеплённый модуль заводской готовности, монтаж на площадке без стройки', 'gold', 2,
+        merge(box(0, 1.4, 0, 6, 2.8, 3),
+              poly([-3, 2.8, 0], [-3, 3.2, 0], [3, 3.2, 0], [3, 2.8, 0])));
+      add('filtry', 'Фильтровальные колонны',
+        'Обезжелезивание и умягчение, загрузка по анализу воды', 'gold', 1.6,
+        merge(cyl(-1.6, 1.35, -0.7, 0.42, 2.1, 'y', 12),
+              cyl(-0.4, 1.35, -0.7, 0.42, 2.1, 'y', 12),
+              cyl(0.8, 1.35, -0.7, 0.42, 2.1, 'y', 12)));
+      add('nasosy', 'Насосная станция',
+        'Повысительные насосы с частотным регулированием', 'steel', 1.3,
+        merge(box(1.9, 0.6, -0.8, 1.1, 1.0, 0.8),
+              cyl(1.6, 1.2, -0.8, 0.2, 0.5, 'y', 8),
+              cyl(2.2, 1.2, -0.8, 0.2, 0.5, 'y', 8)));
+      add('bak', 'Бак чистой воды',
+        'Запас очищенной воды, объём по расчёту суточного потребления', 'steel', 1.3,
+        cyl(0.6, 1.1, 0.95, 0.62, 1.9, 'y', 12));
+      add('uf', 'Обеззараживание',
+        'Ультрафиолетовая установка на выходе, без реагентов', 'ember', 1.4,
+        merge(cyl(2.1, 1.9, 0.6, 0.16, 1.2, 'x', 8),
+              box(2.1, 2.35, 0.6, 0.5, 0.3, 0.3)));
+      add('shchit', 'Шкаф управления',
+        'Автоматика промывки фильтров и контроля уровней', 'gold', 1.2,
+        box(2.6, 1.3, -1.3, 0.55, 1.6, 0.35));
+      add('truby', 'Трубопроводы и арматура',
+        'Обвязка из нержавеющей стали, пробоотборники на каждой ступени', 'dim', 1,
+        merge(poly([-3.2, 0.5, -0.7], [-1.6, 0.5, -0.7]),
+              poly([0.8, 0.5, -0.7], [0.6, 0.5, 0.95]),
+              poly([2.1, 1.9, 0.6], [3.2, 1.9, 0.6])));
+      flows.push({ kind: 'water', label: 'исходная вода', pts: [
+        [-3.6, 0.5, -0.7], [-1.6, 0.5, -0.7], [-1.6, 2.3, -0.7],
+        [-0.4, 2.3, -0.7], [-0.4, 0.5, -0.7], [0.8, 0.5, -0.7], [0.8, 2.3, -0.7]] });
+      flows.push({ kind: 'hot', label: 'питьевая вода', pts: [
+        [0.8, 2.3, -0.7], [0.6, 2.0, 0.95], [0.6, 1.1, 0.95],
+        [1.9, 0.9, -0.8], [2.1, 1.9, 0.6], [3.5, 1.9, 0.6]] });
+      return { parts: parts, flows: flows };
+    },
 
-    /* Вертикальный центр — по самой модели: у котла 2 м и у блока 3,45 м
-       он разный, а прибитая к 2,4 м константа кренила мелкие изделия. */
-    var yLo = Infinity, yHi = -Infinity, xMax = 0, zMax = 0, q;
-    for (var b = 0; b < all.length; b++) {
-      q = all[b];
-      if (q[1] < yLo) yLo = q[1];
-      if (q[1] > yHi) yHi = q[1];
-      if (Math.abs(q[0]) > xMax) xMax = Math.abs(q[0]);
-      if (Math.abs(q[2]) > zMax) zMax = Math.abs(q[2]);
+    /* ── Водоотведение: локальные очистные сооружения ──────── */
+    'vodootvedenie': function () {
+      var parts = [], flows = [];
+      function add(id, label, spec, tone, w, geo) {
+        parts.push({ id: id, label: label, spec: spec, tone: tone, w: w, geo: geo });
+      }
+      add('priyomnaya', 'Приёмная камера',
+        'Усреднитель залпового сброса, решётка грубой очистки', 'gold', 1.6,
+        merge(cyl(-2.6, 1.0, 0, 0.85, 2.0, 'y', 12),
+              poly([-2.6, 2.0, -0.85], [-2.6, 2.0, 0.85])));
+      add('aerotenk', 'Аэротенк',
+        'Биологическая очистка активным илом, аэрация мелкопузырчатая', 'gold', 1.8,
+        merge(cyl(0, 1.0, 0, 1.15, 2.0, 'y', 14),
+              grate(0, 0.25, 0, 1.6, 1.6, 6)));
+      add('otstoynik', 'Вторичный отстойник',
+        'Отделение ила от очищенной воды, возврат ила в аэротенк', 'gold', 1.6,
+        merge(cyl(2.4, 1.0, 0, 0.85, 2.0, 'y', 12),
+              cone(2.4, 0.5, 0, 0.8, 0.9, 'y', 10)));
+      add('vozduh', 'Воздуходувки',
+        'Подача воздуха в аэротенк, работа в дежурном и форсированном режиме', 'ember', 1.3,
+        merge(box(0, 2.5, -1.6, 1.2, 0.7, 0.7),
+              cyl(0, 1.6, -1.6, 0.12, 1.8, 'y', 8)));
+      add('lyuki', 'Люки обслуживания',
+        'Доступ к каждой камере без вскрытия грунта', 'steel', 1.2,
+        merge(cyl(-2.6, 2.15, 0, 0.35, 0.3, 'y', 10),
+              cyl(0, 2.15, 0, 0.35, 0.3, 'y', 10),
+              cyl(2.4, 2.15, 0, 0.35, 0.3, 'y', 10)));
+      add('grunt', 'Отметка грунта',
+        'Подземная установка, на поверхности только люки', 'dim', 1,
+        grate(0, 2.0, 0, 8.4, 4.2, 7));
+      flows.push({ kind: 'water', label: 'стоки', pts: [
+        [-4.0, 1.6, 0], [-2.6, 1.6, 0], [-2.6, 0.8, 0],
+        [0, 0.8, 0], [0, 1.5, 0], [2.4, 1.5, 0]] });
+      flows.push({ kind: 'hot', label: 'очищенная вода', pts: [[2.4, 1.5, 0], [2.4, 1.7, 0], [4.0, 1.7, 0]] });
+      flows.push({ kind: 'fuel', label: 'воздух на аэрацию', pts: [[0, 2.5, -1.6], [0, 0.7, -1.6], [0, 0.35, 0]] });
+      return { parts: parts, flows: flows };
+    },
+
+    /* ── Металлоконструкции: ферма и опоры ─────────────────── */
+    'metallokonstrukcii': function () {
+      var parts = [], flows = [];
+      function add(id, label, spec, tone, w, geo) {
+        parts.push({ id: id, label: label, spec: spec, tone: tone, w: w, geo: geo });
+      }
+      add('ferma', 'Ферма',
+        'Стропильная ферма пролётом по проекту, сварка полуавтоматом', 'gold', 1.8,
+        merge(truss(0, 3.0, -1.4, 8, 1.1, 8), truss(0, 3.0, 1.4, 8, 1.1, 8)));
+      add('svyazi', 'Связи по фермам',
+        'Горизонтальные связи — устойчивость покрытия из плоскости', 'gold', 1.2,
+        merge(poly([-4, 4.1, -1.4], [-2, 4.1, 1.4], [0, 4.1, -1.4],
+                   [2, 4.1, 1.4], [4, 4.1, -1.4]),
+              poly([-4, 4.1, 1.4], [4, 4.1, 1.4]),
+              poly([-4, 4.1, -1.4], [4, 4.1, -1.4])));
+      add('kolonny', 'Колонны',
+        'Сварной двутавр, база под анкерные болты', 'gold', 1.7,
+        merge(box(-3.9, 1.5, -1.4, 0.36, 3.0, 0.36),
+              box(3.9, 1.5, -1.4, 0.36, 3.0, 0.36),
+              box(-3.9, 1.5, 1.4, 0.36, 3.0, 0.36),
+              box(3.9, 1.5, 1.4, 0.36, 3.0, 0.36)));
+      add('bazy', 'Базы и анкеры',
+        'Опорные плиты, крепление к фундаменту анкерными болтами', 'steel', 1.3,
+        merge(box(-3.9, 0.05, -1.4, 0.9, 0.1, 0.9),
+              box(3.9, 0.05, -1.4, 0.9, 0.1, 0.9),
+              box(-3.9, 0.05, 1.4, 0.9, 0.1, 0.9),
+              box(3.9, 0.05, 1.4, 0.9, 0.1, 0.9)));
+      add('progony', 'Прогоны',
+        'Гнутый профиль под кровельный настил, шаг по расчёту', 'steel', 1.1,
+        merge(cyl(0, 4.2, -0.7, 0.09, 8, 'x', 6),
+              cyl(0, 4.2, 0, 0.09, 8, 'x', 6),
+              cyl(0, 4.2, 0.7, 0.09, 8, 'x', 6)));
+      add('uzly', 'Узлы сопряжения',
+        'Фланцевые и сварные узлы, лазерная резка Bystronic, точность ±0,1 мм', 'ember', 1.4,
+        merge(panel(-3.9, 3.0, -1.4, 0.7, 0.7, 'z'),
+              panel(3.9, 3.0, -1.4, 0.7, 0.7, 'z'),
+              panel(-3.9, 3.0, 1.4, 0.7, 0.7, 'z'),
+              panel(3.9, 3.0, 1.4, 0.7, 0.7, 'z')));
+      /* Поток здесь — не среда, а нагрузка: с покрытия через прогоны и
+         ферму в колонны и дальше в фундамент. Тот же приём объясняет,
+         зачем конструкция устроена именно так. */
+      flows.push({ kind: 'fuel', label: 'путь нагрузки', pts: [
+        [0, 4.6, 0], [0, 4.2, 0], [0, 4.1, -1.4], [-3.9, 3.0, -1.4], [-3.9, 0.1, -1.4]] });
+      flows.push({ kind: 'fuel', label: 'путь нагрузки', pts: [
+        [0, 4.2, 0], [0, 4.1, 1.4], [3.9, 3.0, 1.4], [3.9, 0.1, 1.4]] });
+      return { parts: parts, flows: flows };
+    },
+
+    /* ── Благоустройство: закрытая контейнерная площадка ───── */
+    'blagoustrojstvo': function () {
+      var parts = [], flows = [];
+      function add(id, label, spec, tone, w, geo) {
+        parts.push({ id: id, label: label, spec: spec, tone: tone, w: w, geo: geo });
+      }
+      add('osnovanie', 'Основание из ЖБИ',
+        'Плита с уклоном к приямку, выдерживает заезд мусоровоза', 'gold', 1.7,
+        merge(box(0, 0.12, 0, 6.4, 0.24, 3.6),
+              poly([-3.2, 0.24, -1.8], [3.2, 0.24, -1.8])));
+      add('steny', 'Ограждающие стены',
+        'Три стены из ЖБИ или профлиста, гасят ветровой разнос', 'gold', 1.5,
+        merge(box(0, 1.2, -1.75, 6.4, 2.1, 0.14),
+              box(-3.15, 1.2, 0, 0.14, 2.1, 3.6),
+              box(3.15, 1.2, 0, 0.14, 2.1, 3.6)));
+      add('krysha', 'Кровля',
+        'Односкатное покрытие — осадки не попадают в контейнеры', 'gold', 1.4,
+        merge(poly([-3.3, 2.5, -1.9], [3.3, 2.5, -1.9], [3.3, 2.15, 1.9],
+                   [-3.3, 2.15, 1.9], [-3.3, 2.5, -1.9]),
+              poly([0, 2.5, -1.9], [0, 2.15, 1.9])));
+      add('vorota', 'Ворота',
+        'Распашные створки, замок под ключ обслуживающей организации', 'ember', 1.4,
+        merge(panel(-1.6, 1.1, 1.8, 3.0, 2.0, 'z'),
+              panel(1.6, 1.1, 1.8, 3.0, 2.0, 'z'),
+              poly([0, 1.1, 1.8], [0, 1.1, 1.62])));
+      add('kontejnery', 'Контейнеры',
+        'Стандартные баки 0,75–1,1 м³, число по нормативу накопления', 'steel', 1.3,
+        merge(box(-1.9, 0.75, -0.4, 1.3, 1.0, 1.1),
+              box(-0.3, 0.75, -0.4, 1.3, 1.0, 1.1),
+              box(1.3, 0.75, -0.4, 1.3, 1.0, 1.1),
+              cyl(-1.9, 0.15, -0.95, 0.14, 1.1, 'x', 6),
+              cyl(-0.3, 0.15, -0.95, 0.14, 1.1, 'x', 6),
+              cyl(1.3, 0.15, -0.95, 0.14, 1.1, 'x', 6)));
+      add('priyamok', 'Приямок и трап',
+        'Сбор талых вод с уклона основания, отвод в ливнёвку', 'dim', 1.1,
+        merge(box(2.6, 0.06, 1.4, 0.6, 0.12, 0.6),
+              cyl(2.6, 0.06, 1.4, 0.12, 0.8, 'x', 6)));
+      flows.push({ kind: 'water', label: 'талые воды', pts: [
+        [-2.4, 0.3, -1.4], [1.0, 0.28, 0.4], [2.6, 0.14, 1.4], [3.6, 0.1, 1.4]] });
+      flows.push({ kind: 'fuel', label: 'загрузка отходов', pts: [[0, 1.1, 2.6], [0, 1.0, 1.8], [-0.3, 0.9, -0.4]] });
+      return { parts: parts, flows: flows };
+    },
+
+    /* ── Энергосбережение: вводное распределительное устройство ── */
+    'energosberezhenie': function () {
+      var parts = [], flows = [];
+      function add(id, label, spec, tone, w, geo) {
+        parts.push({ id: id, label: label, spec: spec, tone: tone, w: w, geo: geo });
+      }
+      add('shkaf', 'Корпус ВРУ',
+        'Напольный шкаф, степень защиты по месту установки', 'gold', 2,
+        merge(box(0, 1.0, 0, 2.4, 2.0, 0.5),
+              panel(-0.6, 1.0, 0.26, 1.0, 1.7, 'z'),
+              panel(0.6, 1.0, 0.26, 1.0, 1.7, 'z')));
+      add('vvod', 'Вводной аппарат',
+        'Рубильник или автомат на вводе, отключение всей нагрузки', 'ember', 1.5,
+        merge(box(-0.75, 1.65, -0.1, 0.5, 0.35, 0.25),
+              cyl(-0.75, 1.95, -0.1, 0.06, 0.3, 'y', 6)));
+      add('shiny', 'Сборные шины',
+        'Медные шины, распределение по группам', 'gold', 1.4,
+        merge(cyl(0, 1.35, -0.12, 0.05, 2.0, 'x', 6),
+              cyl(0, 1.25, -0.12, 0.05, 2.0, 'x', 6),
+              cyl(0, 1.15, -0.12, 0.05, 2.0, 'x', 6)));
+      add('avtomaty', 'Групповые автоматы',
+        'Отходящие линии, селективность по току срабатывания', 'gold', 1.2,
+        merge(box(-0.4, 0.85, -0.1, 0.9, 0.3, 0.22),
+              box(0.7, 0.85, -0.1, 0.9, 0.3, 0.22),
+              box(-0.4, 0.45, -0.1, 0.9, 0.3, 0.22),
+              box(0.7, 0.45, -0.1, 0.9, 0.3, 0.22)));
+      add('uchet', 'Узел учёта',
+        'Счётчик с интерфейсом опроса — расход видно, а не угадывается', 'ember', 1.4,
+        merge(box(0.75, 1.65, -0.1, 0.55, 0.4, 0.25),
+              panel(0.75, 1.65, 0.04, 0.35, 0.22, 'z')));
+      add('kompensaciya', 'Компенсация реактивной мощности',
+        'Конденсаторные ступени — за реактивную мощность перестаёт капать штраф', 'steel', 1.3,
+        merge(cyl(-0.55, 0.2, -0.1, 0.14, 0.35, 'y', 8),
+              cyl(-0.2, 0.2, -0.1, 0.14, 0.35, 'y', 8),
+              cyl(0.15, 0.2, -0.1, 0.14, 0.35, 'y', 8)));
+      add('zazemlenie', 'Шина заземления',
+        'PE-шина по всей длине шкафа, к ней приходят все корпуса', 'dim', 1.1,
+        merge(cyl(0, 0.08, -0.12, 0.04, 2.2, 'x', 6),
+              poly([-1.0, 0.08, -0.12], [-1.0, -0.35, -0.12])));
+      flows.push({ kind: 'fuel', label: 'ввод', pts: [
+        [-1.6, 2.2, -0.1], [-0.75, 2.1, -0.1], [-0.75, 1.65, -0.1],
+        [-0.75, 1.35, -0.12], [0.9, 1.35, -0.12]] });
+      flows.push({ kind: 'hot', label: 'отходящие линии', pts: [
+        [0.9, 1.25, -0.12], [0.7, 0.85, -0.1], [0.7, 0.45, -0.1], [1.5, 0.45, -0.1]] });
+      flows.push({ kind: 'hot', label: 'отходящие линии', pts: [
+        [-0.6, 1.15, -0.12], [-0.4, 0.85, -0.1], [-0.4, 0.45, -0.1], [-1.5, 0.45, -0.1]] });
+      return { parts: parts, flows: flows };
+    },
+
+    /* ── Доп. оборудование: рама-модуль под заказ ──────────── */
+    'dop-oborudovanie': function () {
+      var parts = [], flows = [];
+      function add(id, label, spec, tone, w, geo) {
+        parts.push({ id: id, label: label, spec: spec, tone: tone, w: w, geo: geo });
+      }
+      add('rama', 'Опорная рама',
+        'Сварная рама под перевозку и монтаж целиком, без разборки', 'gold', 1.8,
+        merge(box(0, 0.15, 0, 4.4, 0.3, 2.2),
+              cyl(-1.9, 0.15, -0.9, 0.1, 0.4, 'y', 6),
+              cyl(1.9, 0.15, -0.9, 0.1, 0.4, 'y', 6),
+              cyl(-1.9, 0.15, 0.9, 0.1, 0.4, 'y', 6),
+              cyl(1.9, 0.15, 0.9, 0.1, 0.4, 'y', 6)));
+      add('apparat', 'Основной аппарат',
+        'Ёмкость, теплообменник или реактор — по техническому заданию', 'gold', 1.6,
+        merge(cyl(-0.6, 1.15, 0, 0.75, 2.4, 'x', 14),
+              cyl(-1.8, 1.15, 0, 0.75, 0.04, 'x', 14),
+              cyl(0.6, 1.15, 0, 0.75, 0.04, 'x', 14)));
+      add('nasos', 'Насосная группа',
+        'Подача и рециркуляция, резервирование по схеме', 'steel', 1.3,
+        merge(box(1.5, 0.62, -0.55, 0.9, 0.65, 0.6),
+              cyl(1.5, 1.1, -0.55, 0.18, 0.45, 'y', 8)));
+      add('armatura', 'Запорная арматура и КИП',
+        'Краны, обратные клапаны, манометры и термометры на каждой линии', 'ember', 1.3,
+        merge(cyl(-1.9, 1.15, 0, 0.14, 0.5, 'x', 6),
+              cyl(0.85, 1.15, 0, 0.14, 0.5, 'x', 6),
+              poly([-1.9, 1.9, 0], [-1.9, 1.55, 0]),
+              poly([0.85, 1.9, 0], [0.85, 1.55, 0])));
+      add('shchit', 'Шкаф автоматики',
+        'Собственная сборка, режимы и аварийные блокировки по ТЗ', 'gold', 1.2,
+        merge(box(1.75, 1.15, 0.75, 0.5, 1.5, 0.35),
+              panel(1.75, 1.35, 0.93, 0.3, 0.22, 'z')));
+      add('izolyaciya', 'Изоляция и обшивка',
+        'Тепловая изоляция с металлической обшивкой по требованию', 'steel', 1.1,
+        cyl(-0.6, 1.15, 0, 0.86, 2.3, 'x', 12));
+      add('patrubki', 'Присоединительные патрубки',
+        'Фланцы под врезку в существующие сети', 'dim', 1.1,
+        merge(cyl(-2.15, 1.5, 0, 0.11, 0.5, 'x', 6),
+              cyl(1.1, 0.8, 0, 0.11, 0.5, 'x', 6)));
+      flows.push({ kind: 'water', label: 'вход', pts: [
+        [-2.6, 1.5, 0], [-1.9, 1.5, 0], [-1.9, 1.15, 0], [0.6, 1.15, 0]] });
+      flows.push({ kind: 'hot', label: 'выход', pts: [
+        [0.6, 1.15, 0], [0.85, 1.15, 0], [1.35, 0.8, 0], [1.6, 0.8, 0]] });
+      flows.push({ kind: 'fuel', label: 'рециркуляция', pts: [
+        [1.5, 0.62, -0.55], [1.5, 1.4, -0.55], [-0.6, 1.6, 0]] });
+      return { parts: parts, flows: flows };
     }
-    CENTER_Y = (yLo + yHi) / 2;
-    GRID_STEP = xMax > 6 ? 1.1 : 0.55;
-    GRID_X = Math.ceil((xMax * 1.25) / GRID_STEP) * GRID_STEP;
-    GRID_Z = Math.ceil((Math.max(zMax * 1.6, xMax * 0.55)) / GRID_STEP) * GRID_STEP;
+  };
 
-    var saveYaw = yaw, savePitch = pitch, worst = 0;
-    var angles = [0, 0.5, 1.0, Math.PI / 2, -0.62, 2.2, Math.PI];
-    var tilts = [-0.55, -0.30, 0.1];
-    SCALE = 1;
-    for (var a = 0; a < angles.length; a++) {
-      for (var t = 0; t < tilts.length; t++) {
-        yaw = angles[a]; pitch = tilts[t];
-        for (var i = 0; i < all.length; i++) {
-          var pr = project(all[i]);
-          worst = Math.max(worst,
-            Math.abs(pr[0] - VB_W / 2) / (VB_W / 2 - 14),
-            Math.abs(pr[1] - VB_H / 2) / (VB_H / 2 - 14));
+  Object.keys(IZKO).forEach(function (k) { MODELS[k] = IZKO[k]; });
+
+  /* ── Монтаж одного чертежа ────────────────────────────────
+     Всё состояние — поворот, масштаб, узлы — живёт внутри вызова.
+     Раньше оно было на уровне модуля, и второй чертёж на странице
+     затирал бы первому и ракурс, и подсветку. */
+  function mount(host) {
+    var key = host.getAttribute('data-blueprint');
+    if (!MODELS[key]) return;                 /* незнакомая модель — оставляем статичную схему */
+    var model = MODELS[key]();
+    var parts = model.parts, flows = model.flows || [];
+
+    /* ── Проекция ──────────────────────────────────────────────
+       Поворот вокруг Y (рыскание) и X (тангаж), затем перспектива. */
+
+    var yaw = -0.62, pitch = -0.30, targetYaw = yaw, targetPitch = pitch;
+    var FOCAL = 30, DIST = 13, SCALE = 30, CENTER_Y = 2.4;
+    var VB_W = 480, VB_H = 340;
+
+    function project(p) {
+      var x = p[0], y = p[1] - CENTER_Y, z = p[2];
+      var cy = Math.cos(yaw), sy = Math.sin(yaw);
+      var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+      var cx = Math.cos(pitch), sx = Math.sin(pitch);
+      var y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+      var k = FOCAL / (FOCAL + z2 + DIST);
+      return [VB_W / 2 + x1 * SCALE * k, VB_H / 2 - y1 * SCALE * k, z2];
+    }
+
+    /* Пол рисуем по следу самой модели, а не по фиксированным ±7,5 м:
+       под котлом на три метра прежняя сетка выглядела аэродромом. */
+    var GRID_X = 7.5, GRID_Z = 6.6, GRID_STEP = 1.1;
+
+    /* Подбираем масштаб один раз — по худшему ракурсу из тех, что
+       пользователь реально может выкрутить. Иначе при повороте длинный
+       блок вылезал бы за рамку, а на старте болтался в пустоте. */
+    (function fit() {
+      var all = [];
+      parts.forEach(function (p) { p.geo.pts.forEach(function (q) { all.push(q); }); });
+      /* Нитки потоков тоже в габарит: газовый ввод и верх трубы выходят
+         за корпус, и без них масштаб подобрался бы по одному корпусу. */
+      flows.forEach(function (f) { f.pts.forEach(function (q) { all.push(q); }); });
+
+      /* Вертикальный центр — по самой модели: у котла 2 м и у блока 3,45 м
+         он разный, а прибитая к 2,4 м константа кренила мелкие изделия. */
+      var yLo = Infinity, yHi = -Infinity, xMax = 0, zMax = 0, q;
+      for (var b = 0; b < all.length; b++) {
+        q = all[b];
+        if (q[1] < yLo) yLo = q[1];
+        if (q[1] > yHi) yHi = q[1];
+        if (Math.abs(q[0]) > xMax) xMax = Math.abs(q[0]);
+        if (Math.abs(q[2]) > zMax) zMax = Math.abs(q[2]);
+      }
+      CENTER_Y = (yLo + yHi) / 2;
+      GRID_STEP = xMax > 6 ? 1.1 : 0.55;
+      GRID_X = Math.ceil((xMax * 1.25) / GRID_STEP) * GRID_STEP;
+      GRID_Z = Math.ceil((Math.max(zMax * 1.6, xMax * 0.55)) / GRID_STEP) * GRID_STEP;
+
+      var saveYaw = yaw, savePitch = pitch, worst = 0;
+      var angles = [0, 0.5, 1.0, Math.PI / 2, -0.62, 2.2, Math.PI];
+      var tilts = [-0.55, -0.30, 0.1];
+      SCALE = 1;
+      for (var a = 0; a < angles.length; a++) {
+        for (var t = 0; t < tilts.length; t++) {
+          yaw = angles[a]; pitch = tilts[t];
+          for (var i = 0; i < all.length; i++) {
+            var pr = project(all[i]);
+            worst = Math.max(worst,
+              Math.abs(pr[0] - VB_W / 2) / (VB_W / 2 - 14),
+              Math.abs(pr[1] - VB_H / 2) / (VB_H / 2 - 14));
+          }
         }
       }
+      SCALE = worst > 0 ? 1 / worst : 30;
+      yaw = saveYaw; pitch = savePitch;
+    }());
+
+    /* ── Разметка ──────────────────────────────────────────────── */
+
+    /* Каркас уже лежит в разметке — забираем из него то, что скрипт не
+       перерисовывает (переключатель вида и саму фотографию), и только
+       потом чистим. Иначе живой чертёж сносил бы кнопки «Чертёж/Фото». */
+    var keepViews = host.querySelector('.bp__views');
+    var keepPhoto = host.querySelector('.bp__photo');
+    if (keepViews) keepViews.parentNode.removeChild(keepViews);
+    if (keepPhoto) keepPhoto.parentNode.removeChild(keepPhoto);
+    while (host.firstChild) host.removeChild(host.firstChild);
+    host.classList.add('bp');
+    if (keepViews) host.appendChild(keepViews);
+
+    var stage = document.createElement('div');
+    stage.className = 'bp__stage';
+    stage.setAttribute('tabindex', '0');
+    stage.setAttribute('role', 'application');
+    stage.setAttribute('aria-label',
+      'Объёмная схема котельной. Тяните мышью или стрелками, чтобы повернуть.');
+
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + VB_W + ' ' + VB_H);
+    svg.setAttribute('class', 'bp__svg');
+    svg.setAttribute('aria-hidden', 'true');
+
+    /* Пол — опора для взгляда, иначе блок «висит» */
+    var grid = document.createElementNS(SVGNS, 'g');
+    grid.setAttribute('class', 'bp__grid');
+    svg.appendChild(grid);
+
+    var gParts = document.createElementNS(SVGNS, 'g');
+    svg.appendChild(gParts);
+
+    /* Потоки рисуем ПОВЕРХ узлов: они и должны читаться первыми — это
+       то, ради чего железо собрано. Каждая нитка своя <path>, движение
+       даёт CSS через stroke-dashoffset, так что в покое JS не работает. */
+    var gFlow = document.createElementNS(SVGNS, 'g');
+    gFlow.setAttribute('class', 'bp__flow');
+    gFlow.setAttribute('aria-hidden', 'true');
+    svg.appendChild(gFlow);
+
+    var flowNodes = flows.map(function (f, i) {
+      var p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('class', 'bp__flow-line bp__flow-line--' + f.kind);
+      /* Разбег по фазе — иначе все нитки пульсируют в такт и выглядят
+         как одна мигающая гирлянда, а не как разные среды. */
+      p.style.animationDelay = (-i * 0.45) + 's';
+      gFlow.appendChild(p);
+      return { flow: f, path: p };
+    });
+
+    var nodes = parts.map(function (part) {
+      var g = document.createElementNS(SVGNS, 'g');
+      g.setAttribute('class', 'bp__part bp__part--' + part.tone);
+      g.setAttribute('data-id', part.id);
+      var path = document.createElementNS(SVGNS, 'path');
+      path.setAttribute('stroke-width', part.w);
+      g.appendChild(path);
+      gParts.appendChild(g);
+      return { part: part, g: g, path: path, seg: [], box: [0, 0, 0, 0] };
+    });
+
+    var hint = document.createElement('span');
+    hint.className = 'bp__hint';
+    hint.textContent = 'Тяните, чтобы повернуть';
+
+    /* Три цвета бегут по чертежу — без ключа человек гадает, что есть
+       что. Ключ маленький и в углу: он нужен один раз, на первой
+       секунде, и не должен спорить с самим чертежом. */
+    var KINDS = [['fuel', 'топливо'], ['flue', 'дымовые газы'],
+                 ['water', 'обратка'], ['hot', 'подача']];
+    /* Подпись берём из самой нитки, если модель её задала: цвета общие,
+       а смысл у каждого изделия свой. Под фермой «топливо» — враньё. */
+    var used = {};
+    flows.forEach(function (f) {
+      if (!(f.kind in used) || (!used[f.kind] && f.label)) used[f.kind] = f.label || null;
+    });
+    var fkey = document.createElement('span');
+    fkey.className = 'bp__key';
+    KINDS.forEach(function (k) {
+      if (!(k[0] in used)) return;
+      var s = document.createElement('span');
+      s.className = 'bp__key-item bp__key-item--' + k[0];
+      s.textContent = used[k[0]] || k[1];
+      fkey.appendChild(s);
+    });
+
+    stage.appendChild(svg);
+    stage.appendChild(hint);
+    if (fkey.firstChild) stage.appendChild(fkey);
+    host.appendChild(stage);
+    if (keepPhoto) host.appendChild(keepPhoto);
+
+    /* Легенда — она же список узлов для клавиатуры и скринридера */
+    var legend = document.createElement('ul');
+    legend.className = 'bp__legend';
+    var readout = document.createElement('p');
+    readout.className = 'bp__readout';
+    readout.setAttribute('aria-live', 'polite');
+
+    var selected = null;
+    var items = parts.map(function (part) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bp__chip bp__chip--' + part.tone;
+      btn.textContent = part.label;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', function () { select(part.id === selected ? null : part.id); });
+      btn.addEventListener('mouseenter', function () { hover(part.id); });
+      btn.addEventListener('mouseleave', function () { hover(null); });
+      btn.addEventListener('focus', function () { hover(part.id); });
+      btn.addEventListener('blur', function () { hover(null); });
+      li.appendChild(btn);
+      legend.appendChild(li);
+      return { part: part, btn: btn };
+    });
+
+    host.appendChild(legend);
+    host.appendChild(readout);
+
+    /* Подсветка ходит в обе стороны. Наводишь строку или фишку — узел
+       загорается на чертеже; наводишь узел на чертеже — загорается его
+       фишка в легенде и в подписи появляется, что это такое. Иначе
+       человек видит объёмную железку и не знает, как называется то, на
+       что он смотрит, — а спрашивать некого. */
+    function hover(id) {
+      nodes.forEach(function (n) {
+        n.g.classList.toggle('is-dim', !!id && id !== selected && n.part.id !== id);
+        n.g.classList.toggle('is-hot', n.part.id === id);
+      });
+      items.forEach(function (it) {
+        it.btn.classList.toggle('is-hot', !!id && it.part.id === id);
+      });
+      say(id);
     }
-    SCALE = worst > 0 ? 1 / worst : 30;
-    yaw = saveYaw; pitch = savePitch;
-  }());
 
-  /* ── Разметка ──────────────────────────────────────────────── */
+    /* Подпись под чертежом: пока курсор на узле — показываем его, ушёл —
+       возвращаем выбранный. Место под строку зарезервировано в CSS, так
+       что она появляется и исчезает, ничего не двигая. */
+    function say(id) {
+      var key = id || selected;
+      var p = key && parts.filter(function (x) { return x.id === key; })[0];
+      readout.textContent = p ? p.label + ' — ' + p.spec : '';
+      readout.classList.toggle('is-on', !!p);
+    }
 
-  /* Каркас уже лежит в разметке — забираем из него то, что скрипт не
-     перерисовывает (переключатель вида и саму фотографию), и только
-     потом чистим. Иначе живой чертёж сносил бы кнопки «Чертёж/Фото». */
-  var keepViews = host.querySelector('.bp__views');
-  var keepPhoto = host.querySelector('.bp__photo');
-  if (keepViews) keepViews.parentNode.removeChild(keepViews);
-  if (keepPhoto) keepPhoto.parentNode.removeChild(keepPhoto);
-  while (host.firstChild) host.removeChild(host.firstChild);
-  host.classList.add('bp');
-  if (keepViews) host.appendChild(keepViews);
+    function select(id) {
+      selected = id;
+      items.forEach(function (it) {
+        var on = it.part.id === id;
+        it.btn.classList.toggle('is-on', on);
+        it.btn.setAttribute('aria-pressed', String(on));
+      });
+      nodes.forEach(function (n) {
+        n.g.classList.toggle('is-on', n.part.id === id);
+        n.g.classList.toggle('is-off', !!id && n.part.id !== id);
+        n.g.classList.remove('is-dim', 'is-hot');
+      });
+      say(null);
+    }
 
-  var stage = document.createElement('div');
-  stage.className = 'bp__stage';
-  stage.setAttribute('tabindex', '0');
-  stage.setAttribute('role', 'application');
-  stage.setAttribute('aria-label',
-    'Объёмная схема котельной. Тяните мышью или стрелками, чтобы повернуть.');
+    /* ── Отрисовка ─────────────────────────────────────────────── */
 
-  var svg = document.createElementNS(SVGNS, 'svg');
-  svg.setAttribute('viewBox', '0 0 ' + VB_W + ' ' + VB_H);
-  svg.setAttribute('class', 'bp__svg');
-  svg.setAttribute('aria-hidden', 'true');
+    function draw() {
+      nodes.forEach(function (n) {
+        var geo = n.part.geo, d = '', i;
+        var proj = geo.pts.map(project);
+        /* Отрезки и габаритную рамку складываем прямо здесь: попадание
+           курсора считается по ним, а пересчитывать проекцию второй раз
+           на каждое движение мыши — впустую жечь батарею. */
+        var seg = n.seg;
+        seg.length = 0;
+        var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (i = 0; i < geo.edges.length; i++) {
+          var a = proj[geo.edges[i][0]], b = proj[geo.edges[i][1]];
+          d += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) +
+               'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
+          seg.push(a[0], a[1], b[0], b[1]);
+          if (a[0] < x0) x0 = a[0]; if (a[0] > x1) x1 = a[0];
+          if (b[0] < x0) x0 = b[0]; if (b[0] > x1) x1 = b[0];
+          if (a[1] < y0) y0 = a[1]; if (a[1] > y1) y1 = a[1];
+          if (b[1] < y0) y0 = b[1]; if (b[1] > y1) y1 = b[1];
+        }
+        n.box = [x0, y0, x1, y1];
+        n.path.setAttribute('d', d);
+      });
 
-  /* Пол — опора для взгляда, иначе блок «висит» */
-  var grid = document.createElementNS(SVGNS, 'g');
-  grid.setAttribute('class', 'bp__grid');
-  svg.appendChild(grid);
+      flowNodes.forEach(function (n) {
+        var d = '', i, p;
+        for (i = 0; i < n.flow.pts.length; i++) {
+          p = project(n.flow.pts[i]);
+          d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+        }
+        n.path.setAttribute('d', d);
+      });
 
-  var gParts = document.createElementNS(SVGNS, 'g');
-  svg.appendChild(gParts);
-
-  /* Потоки рисуем ПОВЕРХ узлов: они и должны читаться первыми — это
-     то, ради чего железо собрано. Каждая нитка своя <path>, движение
-     даёт CSS через stroke-dashoffset, так что в покое JS не работает. */
-  var gFlow = document.createElementNS(SVGNS, 'g');
-  gFlow.setAttribute('class', 'bp__flow');
-  gFlow.setAttribute('aria-hidden', 'true');
-  svg.appendChild(gFlow);
-
-  var flowNodes = flows.map(function (f, i) {
-    var p = document.createElementNS(SVGNS, 'path');
-    p.setAttribute('class', 'bp__flow-line bp__flow-line--' + f.kind);
-    /* Разбег по фазе — иначе все нитки пульсируют в такт и выглядят
-       как одна мигающая гирлянда, а не как разные среды. */
-    p.style.animationDelay = (-i * 0.45) + 's';
-    gFlow.appendChild(p);
-    return { flow: f, path: p };
-  });
-
-  var nodes = parts.map(function (part) {
-    var g = document.createElementNS(SVGNS, 'g');
-    g.setAttribute('class', 'bp__part bp__part--' + part.tone);
-    g.setAttribute('data-id', part.id);
-    var path = document.createElementNS(SVGNS, 'path');
-    path.setAttribute('stroke-width', part.w);
-    g.appendChild(path);
-    gParts.appendChild(g);
-    return { part: part, g: g, path: path, seg: [], box: [0, 0, 0, 0] };
-  });
-
-  var hint = document.createElement('span');
-  hint.className = 'bp__hint';
-  hint.textContent = 'Тяните, чтобы повернуть';
-
-  /* Три цвета бегут по чертежу — без ключа человек гадает, что есть
-     что. Ключ маленький и в углу: он нужен один раз, на первой
-     секунде, и не должен спорить с самим чертежом. */
-  var KINDS = [['fuel', 'топливо'], ['flue', 'дымовые газы'],
-               ['water', 'обратка'], ['hot', 'подача']];
-  var used = {};
-  flows.forEach(function (f) { used[f.kind] = true; });
-  var fkey = document.createElement('span');
-  fkey.className = 'bp__key';
-  KINDS.forEach(function (k) {
-    if (!used[k[0]]) return;
-    var s = document.createElement('span');
-    s.className = 'bp__key-item bp__key-item--' + k[0];
-    s.textContent = k[1];
-    fkey.appendChild(s);
-  });
-
-  stage.appendChild(svg);
-  stage.appendChild(hint);
-  if (fkey.firstChild) stage.appendChild(fkey);
-  host.appendChild(stage);
-  if (keepPhoto) host.appendChild(keepPhoto);
-
-  /* Легенда — она же список узлов для клавиатуры и скринридера */
-  var legend = document.createElement('ul');
-  legend.className = 'bp__legend';
-  var readout = document.createElement('p');
-  readout.className = 'bp__readout';
-  readout.setAttribute('aria-live', 'polite');
-
-  var selected = null;
-  var items = parts.map(function (part) {
-    var li = document.createElement('li');
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'bp__chip bp__chip--' + part.tone;
-    btn.textContent = part.label;
-    btn.setAttribute('aria-pressed', 'false');
-    btn.addEventListener('click', function () { select(part.id === selected ? null : part.id); });
-    btn.addEventListener('mouseenter', function () { hover(part.id); });
-    btn.addEventListener('mouseleave', function () { hover(null); });
-    btn.addEventListener('focus', function () { hover(part.id); });
-    btn.addEventListener('blur', function () { hover(null); });
-    li.appendChild(btn);
-    legend.appendChild(li);
-    return { part: part, btn: btn };
-  });
-
-  host.appendChild(legend);
-  host.appendChild(readout);
-
-  /* Подсветка ходит в обе стороны. Наводишь строку или фишку — узел
-     загорается на чертеже; наводишь узел на чертеже — загорается его
-     фишка в легенде и в подписи появляется, что это такое. Иначе
-     человек видит объёмную железку и не знает, как называется то, на
-     что он смотрит, — а спрашивать некого. */
-  function hover(id) {
-    nodes.forEach(function (n) {
-      n.g.classList.toggle('is-dim', !!id && id !== selected && n.part.id !== id);
-      n.g.classList.toggle('is-hot', n.part.id === id);
-    });
-    items.forEach(function (it) {
-      it.btn.classList.toggle('is-hot', !!id && it.part.id === id);
-    });
-    say(id);
-  }
-
-  /* Подпись под чертежом: пока курсор на узле — показываем его, ушёл —
-     возвращаем выбранный. Место под строку зарезервировано в CSS, так
-     что она появляется и исчезает, ничего не двигая. */
-  function say(id) {
-    var key = id || selected;
-    var p = key && parts.filter(function (x) { return x.id === key; })[0];
-    readout.textContent = p ? p.label + ' — ' + p.spec : '';
-    readout.classList.toggle('is-on', !!p);
-  }
-
-  function select(id) {
-    selected = id;
-    items.forEach(function (it) {
-      var on = it.part.id === id;
-      it.btn.classList.toggle('is-on', on);
-      it.btn.setAttribute('aria-pressed', String(on));
-    });
-    nodes.forEach(function (n) {
-      n.g.classList.toggle('is-on', n.part.id === id);
-      n.g.classList.toggle('is-off', !!id && n.part.id !== id);
-      n.g.classList.remove('is-dim', 'is-hot');
-    });
-    say(null);
-  }
-
-  /* ── Отрисовка ─────────────────────────────────────────────── */
-
-  function draw() {
-    nodes.forEach(function (n) {
-      var geo = n.part.geo, d = '', i;
-      var proj = geo.pts.map(project);
-      /* Отрезки и габаритную рамку складываем прямо здесь: попадание
-         курсора считается по ним, а пересчитывать проекцию второй раз
-         на каждое движение мыши — впустую жечь батарею. */
-      var seg = n.seg;
-      seg.length = 0;
-      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (i = 0; i < geo.edges.length; i++) {
-        var a = proj[geo.edges[i][0]], b = proj[geo.edges[i][1]];
-        d += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) +
-             'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
-        seg.push(a[0], a[1], b[0], b[1]);
-        if (a[0] < x0) x0 = a[0]; if (a[0] > x1) x1 = a[0];
-        if (b[0] < x0) x0 = b[0]; if (b[0] > x1) x1 = b[0];
-        if (a[1] < y0) y0 = a[1]; if (a[1] > y1) y1 = a[1];
-        if (b[1] < y0) y0 = b[1]; if (b[1] > y1) y1 = b[1];
+      /* сетка пола поворачивается вместе с блоком */
+      var g = '', t, a, b;
+      for (t = -GRID_Z; t <= GRID_Z + 1e-6; t += GRID_STEP * 2) {
+        a = project([-GRID_X, 0, t]); b = project([GRID_X, 0, t]);
+        g += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
       }
-      n.box = [x0, y0, x1, y1];
-      n.path.setAttribute('d', d);
-    });
-
-    flowNodes.forEach(function (n) {
-      var d = '', i, p;
-      for (i = 0; i < n.flow.pts.length; i++) {
-        p = project(n.flow.pts[i]);
-        d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+      for (t = -GRID_X; t <= GRID_X + 1e-6; t += GRID_STEP) {
+        a = project([t, 0, -GRID_Z]); b = project([t, 0, GRID_Z]);
+        g += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
       }
-      n.path.setAttribute('d', d);
-    });
-
-    /* сетка пола поворачивается вместе с блоком */
-    var g = '', t, a, b;
-    for (t = -GRID_Z; t <= GRID_Z + 1e-6; t += GRID_STEP * 2) {
-      a = project([-GRID_X, 0, t]); b = project([GRID_X, 0, t]);
-      g += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
-    }
-    for (t = -GRID_X; t <= GRID_X + 1e-6; t += GRID_STEP) {
-      a = project([t, 0, -GRID_Z]); b = project([t, 0, GRID_Z]);
-      g += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
-    }
-    if (!grid.firstChild) {
-      var gp = document.createElementNS(SVGNS, 'path');
-      grid.appendChild(gp);
-    }
-    grid.firstChild.setAttribute('d', g);
-  }
-
-  /* ── Попадание курсора в узел ───────────────────────────────
-     На чертеже нет заливок — одни линии толщиной в полтора пикселя.
-     Штатный pointer-events по ним промахивается: попасть мышью в
-     волосок нельзя, а увеличивать зону кликом по невидимой заливке
-     значит, что верхняя коробка перехватит всё, что внутри неё.
-
-     Поэтому ищем ближайший отрезок сами. Сначала отсекаем по
-     габаритной рамке — обычно остаётся два-три узла из десяти,
-     потом честно считаем расстояние до отрезков. При равном
-     расстоянии выигрывает мелкий узел: горелка внутри корпуса
-     должна перебивать корпус, иначе до неё не добраться. */
-
-  var HIT = 9;                       /* радиус в единицах viewBox */
-
-  function segDist2(px, py, ax, ay, bx, by) {
-    var dx = bx - ax, dy = by - ay;
-    var len = dx * dx + dy * dy;
-    var t = len ? ((px - ax) * dx + (py - ay) * dy) / len : 0;
-    t = t < 0 ? 0 : (t > 1 ? 1 : t);
-    var qx = ax + t * dx - px, qy = ay + t * dy - py;
-    return qx * qx + qy * qy;
-  }
-
-  function pick(vx, vy) {
-    var best = null, bestD = HIT * HIT, bestArea = Infinity, i, k;
-    for (i = 0; i < nodes.length; i++) {
-      var n = nodes[i], b = n.box;
-      if (vx < b[0] - HIT || vx > b[2] + HIT || vy < b[1] - HIT || vy > b[3] + HIT) continue;
-      var s = n.seg, d = Infinity;
-      for (k = 0; k < s.length; k += 4) {
-        var dd = segDist2(vx, vy, s[k], s[k + 1], s[k + 2], s[k + 3]);
-        if (dd < d) { d = dd; if (d === 0) break; }
+      if (!grid.firstChild) {
+        var gp = document.createElementNS(SVGNS, 'path');
+        grid.appendChild(gp);
       }
-      if (d > bestD) continue;
-      var area = (b[2] - b[0]) * (b[3] - b[1]);
-      if (d < bestD - 1 || area < bestArea) { best = n.part.id; bestD = d; bestArea = area; }
+      grid.firstChild.setAttribute('d', g);
     }
-    return best;
-  }
 
-  /* Курсор в координатах viewBox. Соотношение сторон холста и viewBox
-     совпадает (height: auto), поэтому хватает простого масштаба. */
-  function toView(e) {
-    var r = svg.getBoundingClientRect();
-    if (!r.width || !r.height) return null;
-    return [(e.clientX - r.left) * VB_W / r.width,
-            (e.clientY - r.top) * VB_H / r.height];
-  }
+    /* ── Попадание курсора в узел ───────────────────────────────
+       На чертеже нет заливок — одни линии толщиной в полтора пикселя.
+       Штатный pointer-events по ним промахивается: попасть мышью в
+       волосок нельзя, а увеличивать зону кликом по невидимой заливке
+       значит, что верхняя коробка перехватит всё, что внутри неё.
 
-  var hotId = null, hitRaf = null, lastEv = null;
+       Поэтому ищем ближайший отрезок сами. Сначала отсекаем по
+       габаритной рамке — обычно остаётся два-три узла из десяти,
+       потом честно считаем расстояние до отрезков. При равном
+       расстоянии выигрывает мелкий узел: горелка внутри корпуса
+       должна перебивать корпус, иначе до неё не добраться. */
 
-  function repick() {
-    hitRaf = null;
-    if (!lastEv || dragging) return;
-    var v = toView(lastEv);
-    var id = v ? pick(v[0], v[1]) : null;
-    if (id === hotId) return;
-    hotId = id;
-    stage.classList.toggle('is-over', !!id);
-    hover(id);
-  }
+    var HIT = 9;                       /* радиус в единицах viewBox */
 
-  /* ── Движение ──────────────────────────────────────────────
-     Кадр считаем только когда есть что менять: пока идёт инерция,
-     автоповорот или палец на экране. В покое — ноль работы. */
-
-  var raf = null, idle = !reduced, visible = true, spun = 0;
-
-  function loop() {
-    raf = null;
-    /* Автоповорот — только приглашение: он живёт около шести секунд,
-       показывает, что блок живой, и замолкает. Крутиться вечно в
-       фоне значит зря греть телефон. */
-    if (idle && visible && ++spun > 380) idle = false;
-    if (idle && visible) targetYaw += 0.0022;
-    yaw += (targetYaw - yaw) * 0.12;
-    pitch += (targetPitch - pitch) * 0.12;
-    draw();
-    var moving = Math.abs(targetYaw - yaw) > 0.0004 || Math.abs(targetPitch - pitch) > 0.0004;
-    if (moving || (idle && visible)) raf = requestAnimationFrame(loop);
-  }
-  function kick() { if (raf === null) raf = requestAnimationFrame(loop); }
-
-  var dragging = false, lastX = 0, lastY = 0, moved = 0;
-
-  stage.addEventListener('pointerdown', function (e) {
-    dragging = true; moved = 0; idle = false;
-    lastX = e.clientX; lastY = e.clientY;
-    stage.setPointerCapture(e.pointerId);
-    stage.classList.add('is-grabbing');
-  });
-  stage.addEventListener('pointermove', function (e) {
-    if (!dragging) {
-      /* Поиск узла под курсором — не чаще кадра. Пересчитывать на
-         каждое событие мыши незачем: их прилетает вдвое больше. */
-      lastEv = e;
-      if (hitRaf === null) hitRaf = requestAnimationFrame(repick);
-      return;
+    function segDist2(px, py, ax, ay, bx, by) {
+      var dx = bx - ax, dy = by - ay;
+      var len = dx * dx + dy * dy;
+      var t = len ? ((px - ax) * dx + (py - ay) * dy) / len : 0;
+      t = t < 0 ? 0 : (t > 1 ? 1 : t);
+      var qx = ax + t * dx - px, qy = ay + t * dy - py;
+      return qx * qx + qy * qy;
     }
-    var dx = e.clientX - lastX, dy = e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY;
-    moved += Math.abs(dx) + Math.abs(dy);
-    targetYaw += dx * 0.008;
-    targetPitch = Math.max(-0.85, Math.min(0.5, targetPitch + dy * 0.005));
-    kick();
-    e.preventDefault();
-  });
 
-  /* Ушли с холста — гасим подсветку, но выбранный узел не трогаем. */
-  stage.addEventListener('pointerleave', function () {
-    lastEv = null;
-    if (hotId === null) return;
-    hotId = null;
-    stage.classList.remove('is-over');
-    hover(null);
-  });
+    function pick(vx, vy) {
+      var best = null, bestD = HIT * HIT, bestArea = Infinity, i, k;
+      for (i = 0; i < nodes.length; i++) {
+        var n = nodes[i], b = n.box;
+        if (vx < b[0] - HIT || vx > b[2] + HIT || vy < b[1] - HIT || vy > b[3] + HIT) continue;
+        var s = n.seg, d = Infinity;
+        for (k = 0; k < s.length; k += 4) {
+          var dd = segDist2(vx, vy, s[k], s[k + 1], s[k + 2], s[k + 3]);
+          if (dd < d) { d = dd; if (d === 0) break; }
+        }
+        if (d > bestD) continue;
+        var area = (b[2] - b[0]) * (b[3] - b[1]);
+        if (d < bestD - 1 || area < bestArea) { best = n.part.id; bestD = d; bestArea = area; }
+      }
+      return best;
+    }
 
-  function endDrag(e) {
-    if (!dragging) return;
-    dragging = false;
-    stage.classList.remove('is-grabbing');
-    /* Тап или клик без протяжки: выбираем узел под пальцем. Раньше
-       любое касание чертежа просто снимало выделение — на телефоне,
-       где наведения нет вовсе, ткнуть в узел было нечем. */
-    if (moved < 4) {
-      var v = e ? toView(e) : null;
+    /* Курсор в координатах viewBox. Соотношение сторон холста и viewBox
+       совпадает (height: auto), поэтому хватает простого масштаба. */
+    function toView(e) {
+      var r = svg.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      return [(e.clientX - r.left) * VB_W / r.width,
+              (e.clientY - r.top) * VB_H / r.height];
+    }
+
+    var hotId = null, hitRaf = null, lastEv = null;
+
+    function repick() {
+      hitRaf = null;
+      if (!lastEv || dragging) return;
+      var v = toView(lastEv);
       var id = v ? pick(v[0], v[1]) : null;
-      select(id && id !== selected ? id : null);
+      if (id === hotId) return;
+      hotId = id;
+      stage.classList.toggle('is-over', !!id);
+      hover(id);
     }
-    kick();
-  }
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
 
-  stage.addEventListener('keydown', function (e) {
-    var step = 0.18, used = true;
-    if (e.key === 'ArrowLeft') targetYaw -= step;
-    else if (e.key === 'ArrowRight') targetYaw += step;
-    else if (e.key === 'ArrowUp') targetPitch = Math.max(-0.85, targetPitch - 0.12);
-    else if (e.key === 'ArrowDown') targetPitch = Math.min(0.5, targetPitch + 0.12);
-    else if (e.key === 'Home') { targetYaw = -0.62; targetPitch = -0.30; }
-    else used = false;
-    if (used) { idle = false; kick(); e.preventDefault(); }
-  });
+    /* ── Движение ──────────────────────────────────────────────
+       Кадр считаем только когда есть что менять: пока идёт инерция,
+       автоповорот или палец на экране. В покое — ноль работы. */
 
-  /* Пока блок за экраном — не считаем ни кадра */
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (ents) {
-      visible = ents[0].isIntersecting;
-      /* Пунктир — тоже работа для видеокарты. За экраном его гасим:
-         анимация, которую никто не видит, это просто нагрев телефона. */
-      stage.classList.toggle('is-live', visible);
-      if (visible) kick();
-    }, { threshold: 0.15 }).observe(host);
-  } else {
-    stage.classList.add('is-live');
-  }
+    var raf = null, idle = !reduced, visible = true, spun = 0;
 
-  /* Автоповорот только до первого касания: дальше управляет человек */
-  stage.addEventListener('pointerenter', function () { idle = false; });
-
-  /* ── Связь с таблицей характеристик ────────────────────────
-     Строка «Подача топлива» подсвечивает загрузочный проём, строка
-     «Утепление» — корпус. Так характеристика перестаёт быть словом в
-     столбце и становится местом в изделии. Никаких абзацев с
-     объяснениями для этого не нужно. */
-  host.bpHighlight = function (id) { hover(id); };
-  host.bpSelect = function (id) { select(id); };
-  host.bpParts = parts.map(function (p) { return p.id; });
-
-  document.querySelectorAll('[data-part]').forEach(function (el) {
-    var id = el.getAttribute('data-part');
-    if (host.bpParts.indexOf(id) < 0) return;
-    el.classList.add('is-linked');
-    el.addEventListener('mouseenter', function () { hover(id); });
-    el.addEventListener('mouseleave', function () { hover(null); });
-    el.addEventListener('click', function () { select(id === selected ? null : id); });
-    if (el.tagName === 'TR' || el.classList.contains('spec-item')) {
-      el.setAttribute('tabindex', '0');
-      el.addEventListener('focus', function () { hover(id); });
-      el.addEventListener('blur', function () { hover(null); });
-      el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          select(id === selected ? null : id); e.preventDefault();
-        }
-      });
+    function loop() {
+      raf = null;
+      /* Автоповорот — только приглашение: он живёт около шести секунд,
+         показывает, что блок живой, и замолкает. Крутиться вечно в
+         фоне значит зря греть телефон. */
+      if (idle && visible && ++spun > 380) idle = false;
+      if (idle && visible) targetYaw += 0.0022;
+      yaw += (targetYaw - yaw) * 0.12;
+      pitch += (targetPitch - pitch) * 0.12;
+      draw();
+      var moving = Math.abs(targetYaw - yaw) > 0.0004 || Math.abs(targetPitch - pitch) > 0.0004;
+      if (moving || (idle && visible)) raf = requestAnimationFrame(loop);
     }
-  });
+    function kick() { if (raf === null) raf = requestAnimationFrame(loop); }
 
-  /* ── Переключатель «Чертёж / Фото» ──────────────────────────
-     Чертёж отвечает, как изделие устроено; фотография — как оно
-     выглядит вживую. Это разные вопросы, и прятать один ответ за
-     другой незачем. Разметка уже в HTML, скрипт только оживляет. */
-  var views = keepViews, photo = keepPhoto;
-  if (views && photo) {
-    var stageWrap = stage;
-    var legendEl = legend;
-    views.addEventListener('click', function (e) {
-      var btn = e.target.closest('.bp__view');
-      if (!btn) return;
-      var wantPhoto = btn.getAttribute('data-view') === 'photo';
-      views.querySelectorAll('.bp__view').forEach(function (x) {
-        var on = x === btn;
-        x.classList.toggle('is-on', on);
-        x.setAttribute('aria-selected', String(on));
-      });
-      photo.hidden = !wantPhoto;
-      stageWrap.hidden = wantPhoto;
-      if (legendEl) legendEl.hidden = wantPhoto;
-      if (readout) readout.hidden = wantPhoto;
-      if (!wantPhoto) kick();
+    var dragging = false, lastX = 0, lastY = 0, moved = 0;
+
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true; moved = 0; idle = false;
+      lastX = e.clientX; lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('is-grabbing');
     });
-
-    /* Лайтбокс: снимок раскрывается по центру экрана. Крестик 44px,
-       Esc и клик по фону закрывают — те же правила, что у остальных
-       накладок сайта. */
-    var img = photo.querySelector('img');
-    photo.querySelector('.bp__photo-btn').addEventListener('click', function () {
-      var lb = document.createElement('div');
-      lb.className = 'bp__lb';
-      lb.innerHTML = '';
-      var bg = document.createElement('div');
-      bg.className = 'bp__lb-bg';
-      var big = document.createElement('img');
-      big.src = img.currentSrc || img.src;
-      big.alt = img.alt;
-      var x = document.createElement('button');
-      x.type = 'button';
-      x.className = 'bp__lb-x';
-      x.setAttribute('aria-label', 'Закрыть');
-      x.textContent = '×';
-      lb.appendChild(bg); lb.appendChild(big); lb.appendChild(x);
-      document.body.appendChild(lb);
-      document.body.classList.add('modal-open');
-      function close() {
-        document.body.classList.remove('modal-open');
-        if (lb.parentNode) lb.parentNode.removeChild(lb);
-        document.removeEventListener('keydown', onKey);
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging) {
+        /* Поиск узла под курсором — не чаще кадра. Пересчитывать на
+           каждое событие мыши незачем: их прилетает вдвое больше. */
+        lastEv = e;
+        if (hitRaf === null) hitRaf = requestAnimationFrame(repick);
+        return;
       }
-      function onKey(e) { if (e.key === 'Escape') close(); }
-      bg.addEventListener('click', close);
-      x.addEventListener('click', close);
-      document.addEventListener('keydown', onKey);
-      x.focus();
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      targetYaw += dx * 0.008;
+      targetPitch = Math.max(-0.85, Math.min(0.5, targetPitch + dy * 0.005));
+      kick();
+      e.preventDefault();
     });
+
+    /* Ушли с холста — гасим подсветку, но выбранный узел не трогаем. */
+    stage.addEventListener('pointerleave', function () {
+      lastEv = null;
+      if (hotId === null) return;
+      hotId = null;
+      stage.classList.remove('is-over');
+      hover(null);
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('is-grabbing');
+      /* Тап или клик без протяжки: выбираем узел под пальцем. Раньше
+         любое касание чертежа просто снимало выделение — на телефоне,
+         где наведения нет вовсе, ткнуть в узел было нечем. */
+      if (moved < 4) {
+        var v = e ? toView(e) : null;
+        var id = v ? pick(v[0], v[1]) : null;
+        select(id && id !== selected ? id : null);
+      }
+      kick();
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    stage.addEventListener('keydown', function (e) {
+      var step = 0.18, used = true;
+      if (e.key === 'ArrowLeft') targetYaw -= step;
+      else if (e.key === 'ArrowRight') targetYaw += step;
+      else if (e.key === 'ArrowUp') targetPitch = Math.max(-0.85, targetPitch - 0.12);
+      else if (e.key === 'ArrowDown') targetPitch = Math.min(0.5, targetPitch + 0.12);
+      else if (e.key === 'Home') { targetYaw = -0.62; targetPitch = -0.30; }
+      else used = false;
+      if (used) { idle = false; kick(); e.preventDefault(); }
+    });
+
+    /* Пока блок за экраном — не считаем ни кадра */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (ents) {
+        visible = ents[0].isIntersecting;
+        /* Пунктир — тоже работа для видеокарты. За экраном его гасим:
+           анимация, которую никто не видит, это просто нагрев телефона. */
+        stage.classList.toggle('is-live', visible);
+        if (visible) kick();
+      }, { threshold: 0.15 }).observe(host);
+    } else {
+      stage.classList.add('is-live');
+    }
+
+    /* Автоповорот только до первого касания: дальше управляет человек */
+    stage.addEventListener('pointerenter', function () { idle = false; });
+
+    /* ── Связь с таблицей характеристик ────────────────────────
+       Строка «Подача топлива» подсвечивает загрузочный проём, строка
+       «Утепление» — корпус. Так характеристика перестаёт быть словом в
+       столбце и становится местом в изделии. Никаких абзацев с
+       объяснениями для этого не нужно. */
+    host.bpHighlight = function (id) { hover(id); };
+    host.bpSelect = function (id) { select(id); };
+    host.bpParts = parts.map(function (p) { return p.id; });
+
+    /* Один чертёж на странице — ищем строки по всей странице: на
+       странице модели чертёж стоит в шапке, а характеристики ниже, в
+       другом разделе, и сужение области их бы отрезало.
+       Несколько чертежей — сужаем до своего раздела, иначе шесть
+       комплектов строк привязались бы все к первому чертежу. */
+    var scope = document;
+    if (document.querySelectorAll('[data-blueprint]').length > 1) {
+      scope = host.closest('section') || document;
+    }
+    scope.querySelectorAll('[data-part]').forEach(function (el) {
+      var id = el.getAttribute('data-part');
+      if (host.bpParts.indexOf(id) < 0) return;
+      el.classList.add('is-linked');
+      el.addEventListener('mouseenter', function () { hover(id); });
+      el.addEventListener('mouseleave', function () { hover(null); });
+      el.addEventListener('click', function () { select(id === selected ? null : id); });
+      if (el.tagName === 'TR' || el.classList.contains('spec-item')) {
+        el.setAttribute('tabindex', '0');
+        el.addEventListener('focus', function () { hover(id); });
+        el.addEventListener('blur', function () { hover(null); });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            select(id === selected ? null : id); e.preventDefault();
+          }
+        });
+      }
+    });
+
+    /* ── Переключатель «Чертёж / Фото» ──────────────────────────
+       Чертёж отвечает, как изделие устроено; фотография — как оно
+       выглядит вживую. Это разные вопросы, и прятать один ответ за
+       другой незачем. Разметка уже в HTML, скрипт только оживляет. */
+    var views = keepViews, photo = keepPhoto;
+    if (views && photo) {
+      var stageWrap = stage;
+      var legendEl = legend;
+      views.addEventListener('click', function (e) {
+        var btn = e.target.closest('.bp__view');
+        if (!btn) return;
+        var wantPhoto = btn.getAttribute('data-view') === 'photo';
+        views.querySelectorAll('.bp__view').forEach(function (x) {
+          var on = x === btn;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-selected', String(on));
+        });
+        photo.hidden = !wantPhoto;
+        stageWrap.hidden = wantPhoto;
+        if (legendEl) legendEl.hidden = wantPhoto;
+        if (readout) readout.hidden = wantPhoto;
+        if (!wantPhoto) kick();
+      });
+
+      /* Лайтбокс: снимок раскрывается по центру экрана. Крестик 44px,
+         Esc и клик по фону закрывают — те же правила, что у остальных
+         накладок сайта. */
+      var img = photo.querySelector('img');
+      photo.querySelector('.bp__photo-btn').addEventListener('click', function () {
+        var lb = document.createElement('div');
+        lb.className = 'bp__lb';
+        lb.innerHTML = '';
+        var bg = document.createElement('div');
+        bg.className = 'bp__lb-bg';
+        var big = document.createElement('img');
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'bp__lb-x';
+        x.setAttribute('aria-label', 'Закрыть');
+        x.textContent = '×';
+        lb.appendChild(bg); lb.appendChild(big); lb.appendChild(x);
+        document.body.appendChild(lb);
+        document.body.classList.add('modal-open');
+        function close() {
+          document.body.classList.remove('modal-open');
+          if (lb.parentNode) lb.parentNode.removeChild(lb);
+          document.removeEventListener('keydown', onKey);
+        }
+        function onKey(e) { if (e.key === 'Escape') close(); }
+        bg.addEventListener('click', close);
+        x.addEventListener('click', close);
+        document.addEventListener('keydown', onKey);
+        x.focus();
+      });
+    }
+
+    draw();
+    if (!reduced) kick();
   }
 
-  draw();
-  if (!reduced) kick();
+  /* Одностраничник ИЗКО держит шесть разделов сразу — монтируем
+     каждый. На странице модели он один, и ничего не меняется. */
+  var hosts = document.querySelectorAll('[data-blueprint]');
+  for (var hi = 0; hi < hosts.length; hi++) mount(hosts[hi]);
 })();
