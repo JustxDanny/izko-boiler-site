@@ -3770,10 +3770,12 @@
   <div class="hv-box is-paused" id="hvBox" title="Нажмите, чтобы открыть крупно">
     <!-- Крутится сразу и по кругу, без звука. Без звука — не вежливость,
          а условие: браузеры запускают автовоспроизведение только немым.
+         Автозапуск включает скрипт, а не атрибут: с атрибутом браузер
+         начинает качать 10 МБ до того, как мы спросим про связь.
          Звук включается по клику и сразу негромко (15%): дорожка громкая,
          и оглушить человека на первой секунде — верный способ получить
          закрытую вкладку вместо заявки. -->
-    <video id="izkoVideo" playsinline muted loop autoplay preload="metadata"
+    <video id="izkoVideo" playsinline muted loop preload="none"
            poster="/img/hero-grinder-sparks.jpg">
       <source src="/video/izko-promo.mp4" type="video/mp4">
     </video>
@@ -3874,6 +3876,36 @@
     v.muted = true; v.volume = SOFT;
     if (vol) vol.value = SOFT;
 
+    /* Автозапуск не любой ценой. Ролик весит 10,4 МБ и качается при
+       каждой загрузке — на мобильном интернете это десять мегабайт за
+       один заход на сайт котельных. Человек не просил ролик, он искал
+       цену.
+
+       На нормальной связи всё остаётся как задумано. Ограничитель
+       срабатывает только там, где ролик стоит денег: режим экономии
+       трафика или 2G/3G. Тогда не качаем вовсе, а на кадре ждёт кнопка
+       «плей». Тот же приём, что и отключение параллакса на слабых
+       машинах, только про трафик. */
+    function trafficIsCheap() {
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (!c) return true;                       /* не знаем — не мешаем */
+      if (c.saveData) return false;              /* прямая просьба экономить */
+      return !/(^|\b)(slow-2g|2g|3g)$/.test(c.effectiveType || '');
+    }
+
+    /* Автозапуск включаем ОТСЮДА, а не атрибутом в разметке. С атрибутом
+       браузер начинает качать ролик ещё при разборе HTML — до того, как
+       мы успеем спросить про связь, и на медленном интернете байты уже
+       ушли. Так на медленной связи не уходит ни одного. */
+    if (trafficIsCheap()) {
+      v.preload = 'auto';
+      v.play().catch(function () {});
+    } else {
+      /* Наблюдатель не должен «догонять» и запускать то, чего человек
+         не начинал. Снимается первым же нажатием на кадр. */
+      v.dataset.userPaused = '1';
+    }
+
     function syncPlay(){
       var p = !v.paused && !v.ended;
       box.classList.toggle('is-playing', p);
@@ -3883,12 +3915,13 @@
       var off = v.muted || v.volume === 0;
       mute.querySelector('use').setAttribute('href', off ? '#i-volume-x' : '#i-volume-2');
       mute.setAttribute('aria-pressed', off ? 'true' : 'false');
-      box.classList.toggle('is-muted', off);
-      /* Пока немой — на кадре значок звука, а не «плей»: ролик уже идёт,
-         предлагать его запустить бессмысленно. */
+      /* Стоит на паузе — предлагаем запустить, а не включить звук:
+         на медленной связи ролик и не начинался. */
+      var idle = v.paused || v.ended;
       var disc = overlay && overlay.querySelector('use');
-      if (disc) disc.setAttribute('href', off ? '#i-volume-x' : '#i-play');
-      if (overlay) overlay.setAttribute('aria-label', off ? 'Включить звук' : 'Смотреть видео');
+      if (disc) disc.setAttribute('href', idle ? '#i-play' : (off ? '#i-volume-x' : '#i-play'));
+      if (overlay) overlay.setAttribute('aria-label', idle ? 'Смотреть видео' : 'Включить звук');
+      box.classList.toggle('is-muted', off || idle);
     }
     var hint = document.getElementById('hvHint');
     var overlay = document.getElementById('hvPlayOverlay');
@@ -3899,6 +3932,7 @@
        идёт: человек, ткнувший в него, хочет услышать, а не выключить.
        Пауза осталась на своей кнопке. */
     function unmute(){
+      delete v.dataset.userPaused;   /* человек начал сам — наблюдатель свободен */
       v.muted = false;
       if (!v.volume) v.volume = SOFT;
       if (vol) vol.value = v.volume;
@@ -3917,8 +3951,8 @@
       if(v.paused || v.ended){ delete v.dataset.userPaused; doPlay(); }
       else { v.dataset.userPaused = '1'; v.pause(); }
     });
-    v.addEventListener('play', syncPlay);
-    v.addEventListener('pause', syncPlay);
+    v.addEventListener('play', function(){ syncPlay(); syncMute(); });
+    v.addEventListener('pause', function(){ syncPlay(); syncMute(); });
     v.addEventListener('ended', syncPlay);   // overlay/play btn reappear, video stays stopped
     mute.addEventListener('click', function(e){
       e.stopPropagation();
