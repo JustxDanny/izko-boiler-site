@@ -441,36 +441,71 @@
 
   function txt(el) { return el ? (el.textContent || '').trim() : ''; }
 
+  /* Раздел одностраничника ИЗКО. У каждого свой section[id], и id
+     совпадает с ключами MAP — это надёжнее ссылок внутри карточки:
+     первой ссылкой там идёт «Уточнить цену» с tel:, в котором пути нет
+     вовсе, и категория выходила пустой. */
+  function catAround(el) {
+    var sec = el.closest && el.closest('section[id]');
+    return sec ? catFor('/' + sec.id + '/') : '';
+  }
+
   /* Товар берём из карточки, внутри которой стоит кнопка. Если кнопка
      общая для страницы — из заголовка страницы. */
   function productFor(a) {
     var card = a.closest && (a.closest('.p-card') || a.closest('.prod-card')
                           || a.closest('.srow') || a.closest('.scard'));
     if (card) {
-      var nm = txt(card.querySelector('.p-name, .prod-card__name, .srow__title, .scard__title'));
-      if (nm) return { name: nm, cat: catFor((card.querySelector('a[href]') || a).href || '') };
+      /* `.srow__title` / `.scard__title` не существует в разметке: на
+         одностраничнике ИЗКО название лежит просто в <h3> внутри
+         `__body`. Селектор не находил ничего, имя выходило пустым, и
+         дальше подставлялся h1 всей страницы — «ИЗКО». Отсюда и письма
+         «...условия поставки — ИЗКО» вместо названия товара: одиннадцать
+         кнопок «Заказать» на странице приносили в заявку пустоту. */
+      var nm = txt(card.querySelector('.p-name, .prod-card__name, ' +
+                                      '.srow__body h3, .scard__body h3, h3'));
+      if (nm) {
+        return { name: nm,
+                 cat: catFor((card.querySelector('a[href]:not([href^="tel:"])') || a).href || '')
+                      || catAround(card) };
+      }
     }
     /* На одностраничнике ИЗКО заголовок всей страницы — «ИЗКО», и в
        сообщении получалось «...условия поставки — ИЗКО», что человеку
        ничего не говорит. Старые адреса /catalog/izko/<раздел>/ отвечают
        301 на якорь, так что раздел надо брать из якоря, а не из h1. */
     var anchored = location.hash && document.querySelector(location.hash);
+    var own = a.closest && a.closest('section[id]');       /* свой раздел страницы */
     var leaf = txt(document.querySelector('.pdp-hero__name'))
+            || (own ? txt(own.querySelector('h2')) : '')
             || (anchored ? txt(anchored.querySelector('h2')) : '')
             || txt(document.querySelector('.breadcrumb__current'))
             || txt(document.querySelector('.cat-head h1'))
             || txt(document.querySelector('h1'));
-    return { name: leaf, cat: catFor(location.pathname + location.hash) };
+    return { name: leaf,
+             cat: catFor(location.pathname + location.hash) || catAround(a) };
   }
 
-  links.forEach(function (a) {
+  /* Название самой страницы или марки товаром не считается: «интересует
+     ИЗКО» в заявке — это то же самое, что не написать ничего. Пусть
+     сообщение останется общим, оно хотя бы не выглядит ошибкой. */
+  var NOT_A_PRODUCT = /^(изко|каталог изко|богатырь|каталог)$/i;
+
+  function orderHref(a) {
     var p = productFor(a);
     var qs = '/?m=order';
-    if (p.name) qs += '&p=' + encodeURIComponent(p.name);
+    if (p.name && !NOT_A_PRODUCT.test(p.name)) qs += '&p=' + encodeURIComponent(p.name);
     if (p.cat) qs += '&c=' + encodeURIComponent(p.cat);
-    qs += '&from=' + encodeURIComponent(location.pathname);
-    a.setAttribute('href', qs + '#contact');
-  });
+    return qs + '&from=' + encodeURIComponent(location.pathname) + '#contact';
+  }
+
+  links.forEach(function (a) { a.setAttribute('href', orderHref(a)); });
+
+  /* Контактное окно собирается позже и своей карточки не знает — отдаём
+     ему ту же логику, чтобы «Оставить заявку» из окна тоже приносило
+     товар. Без этого человек открывал «Уточнить цену» у конкретной
+     колонки, жал заявку и уходил в форму с пустыми руками. */
+  window.izkoOrderHref = orderHref;
 })();
 
 /* scroll-spy рейки разделов удалён вместе с самой рейкой (2026-07-29) */
@@ -670,6 +705,11 @@
   var opener = null;
   function open(from) {
     opener = from || null;
+    /* Заявка из окна должна знать, у какого товара его открыли. */
+    var cta = cm.querySelector('.cmodal__cta');
+    if (cta && from && typeof window.izkoOrderHref === 'function') {
+      cta.setAttribute('href', window.izkoOrderHref(from));
+    }
     cm.hidden = false;
     document.body.style.overflow = 'hidden';
     cm.querySelector('.cmodal__x').focus();

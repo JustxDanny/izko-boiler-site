@@ -3534,22 +3534,53 @@
 
       /* ── контакты: форма и карта — разные единицы ── */
       .contact-inner { align-items: center; }
-      .contact-info .chapter { margin-bottom: clamp(0.5rem, 1.6vh, 1.2rem); }
-      .contact-info p { margin-bottom: clamp(0.8rem, 2.6vh, 2.6rem); }
-      /* Последний экран — карта И подвал вместе. Если растянуть карту
-         на целый экран, подвал уезжает за край и на него уходит отдельный
-         огрызок шага в 154px. Поэтому единица карты ровно на подвал ниже,
-         а его высоту меряет скрипт: она зависит от ширины окна (текст
-         копирайта переносится) и в CSS её честно не записать. */
-      .map-wrap { margin-top: 0; --map-h: clamp(240px, 52vh, 520px); }
-      .map-unit {
+      .contact-info .chapter { margin-bottom: clamp(0.3rem, 0.9vh, 1.2rem); }
+      .contact-info .chapter .chapter-rule { margin-bottom: clamp(0.3rem, 1vh, 1rem); }
+      .contact-info p { margin-bottom: clamp(0.4rem, 1vh, 2.2rem); }
+      .contact-info .cinfo .ci { padding-block: clamp(0.1rem, 0.2vh, 0.6rem); }
+      /* Карта больше не занимает отдельный экран: на нём стоял домик
+         посреди пустоты, и ради этого приходилось крутить колесо. Теперь
+         это узкая колонка слева от контактов — рядом с адресом, которому
+         она и служит. В разметке карта идёт последней (на телефоне ей
+         место в конце страницы, после формы), а на десктопе её выносит
+         вперёд order: -1. Один элемент, два места. */
+      .contact-inner {
+        grid-template-columns: clamp(104px, 9vw, 150px) 1fr 1fr;
+        align-items: center;
+        gap: clamp(1.2rem, 2.2vw, 2.8rem);
+      }
+      .contact-inner .map-wrap {
+        order: -1; margin: 0;
+        --map-h: clamp(150px, 19vh, 210px);
+      }
+      /* Фасад рисовался под полосу в 1200px: там помещались и адрес, и
+         подпись, и ссылка на Яндекс. В колонке 150px всё это налезает
+         друг на друга. Адрес рядом — в двух сантиметрах справа, — поэтому
+         внутри карточки он лишний: остаётся булавка и подпись. */
+      .contact-inner .map-facade { padding: 0.7rem 0.5rem; gap: 0.5rem; }
+      .contact-inner .map-facade__load {
+        flex-direction: column; gap: 0.5rem;
+        padding: 0.4rem 0.3rem; min-height: 0; text-align: center;
+      }
+      .contact-inner .map-facade__txt b { display: none; }
+      .contact-inner .map-facade__txt span {
+        font-size: 0.72rem; letter-spacing: 0.08em; line-height: 1.25;
+      }
+      .contact-inner .map-facade__pin svg { width: 30px; height: 30px; }
+      .contact-inner .map-facade__ext { display: none; }
+
+      /* Последний экран — контакты И подвал вместе, иначе на подвал
+         уходит отдельный огрызок шага в 154px. Высоту подвала меряет
+         скрипт: она зависит от ширины окна (копирайт переносится) и в
+         CSS её честно не записать. */
+      .contact-unit {
         min-height: calc(100vh - var(--snap-nav) - var(--snap-foot, 0px));
-        padding-bottom: clamp(0.6rem, 2vh, 2.5rem);
+        padding-bottom: clamp(0.4rem, 1.4vh, 1.6rem);
       }
       /* Знак в шапке контактов — 324px картинкой. На окне 800px именно
          он и не давал колонке уложиться в экран. Привязан к высоте окна,
          пропорция держится object-fit. */
-      .contact-info .chapter picture { display: block; height: clamp(150px, 24vh, 324px); }
+      .contact-info .chapter picture { display: block; height: clamp(88px, 12vh, 260px); }
       .contact-info .chapter picture img { height: 100%; width: auto; object-fit: contain; }
 
       /* Внутренние отступы героя — тоже от высоты окна: содержимому
@@ -4226,9 +4257,6 @@
         наш принцип работы без посредников и лишних согласований.
         <cite>— Принцип ИЗКО</cite>
       </blockquote>
-      <a href="#contact" class="cta reveal d4" style="margin-top:2rem; display:inline-flex;">
-        Написать нам <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
-      </a>
     </div>
 
     <!-- RIGHT: Наши проекты — clickable slider opens centered lightbox -->
@@ -4386,7 +4414,7 @@
 <section id="contact">
   <div class="contact-ghost">КОНТАКТЫ</div>
 
-  <div class="snap-unit sec">
+  <div class="snap-unit sec contact-unit">
   <div class="contact-inner">
     <div class="contact-info">
       <div class="chapter reveal-l">
@@ -4480,11 +4508,7 @@
         Отправить заявку <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg>
       </button>
     </form>
-  </div>
 
-  </div>
-
-  <div class="snap-unit sec map-unit">
   <!-- Карта: фасад вместо живого виджета.
        Виджет Яндекса тянул ~1,7 МБ скриптов и своих шрифтов при КАЖДОМ
        заходе на главную — loading="lazy" на iframe это не сдерживал.
@@ -4527,6 +4551,9 @@
     })();
   </script>
   </div>
+
+  </div>
+
 
 </section>
 

@@ -2045,6 +2045,23 @@ body { overflow-x: clip; } /* translateX(±24px) у нераскрытых revea
 }
 .srow:hover .srow__media img, .scard:hover .scard__media img { transform: scale(1.05); }
 .srow:hover .srow__media::after, .scard:hover .scard__media::after { background: rgba(15,18,26,.28); }
+
+/* ── Высокий узкий предмет: показывать целиком ────────────────────────
+   `cover` вписывает квадратный кадр в рамку 4:3 по ширине и срезает верх
+   и низ. Для водоразборной колонки это срезало ровно то, по чему её
+   узнают: поворотную стрелу сверху и основание с приводом снизу —
+   оставалась труба с манометрами, по которой не понять, что это.
+
+   Фон рамки равен фону самого рендера (взят пипеткой из угла файла,
+   #f0f1f3), поэтому поля по бокам не читаются как поля. */
+.srow__media--tall img, .scard__media--tall img {
+  object-fit: contain;
+  transform: scale(.94);                 /* воздух по краям, иначе упирается */
+}
+.srow__media--tall, .scard__media--tall { background: #f0f1f3; }
+.srow:hover .srow__media--tall img, .scard:hover .scard__media--tall img {
+  transform: scale(.99);
+}
 .srow__body h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 12px; }
 
 /* ── Кликабелен весь ряд / вся карточка ──────────────────────

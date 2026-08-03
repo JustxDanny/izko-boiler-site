@@ -22,3 +22,6 @@ video/*.mov
 *.pem
 *.credentials
 .claude/reviews/
+
+# локальное демо для показа Daniel, в прод не едет
+/demo/
