@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="dark" data-blockscroll>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -3434,6 +3434,133 @@
         padding-top: 2.25rem;
       }
     }
+
+    /* ═══ ЭКРАННЫЕ БЛОКИ ════════════════════════════════════════════
+       Страница делится на единицы ростом в экран. Один поворот колеса =
+       переход к следующей единице, и он же ровно один экран, потому что
+       единица и есть экран. Это и есть «как в Tilda»: там блок равен
+       экрану не потому, что так листает скрипт, а потому что блок таким
+       СДЕЛАН.
+
+       Прошлая попытка провалилась ровно на этом. Скрипт шагал на экран
+       по странице, где ни один раздел не был высотой в экран: герой
+       1.06–1.17, «о компании» 1.09–1.24, семейства 1.35–1.86, контакты
+       1.31–1.81, у ИЗКО до 2.99. Шаг физически не мог совпасть с
+       границей раздела, и каждая остановка резала раздел поперёк.
+
+       Отсюда два правила.
+
+       1. Размеры, задающие высоту, привязаны к высоте ОКНА, а не к
+          пикселям. Полоса 340px хороша на большом мониторе и не влезает
+          на ноутбуке; clamp с vh решает это сам. Иначе пришлось бы
+          подбирать числа под каждую высоту окна — а их не перечислить.
+
+       2. Длинные разделы разрезаны на единицы РУКАМИ, по смыслу:
+          семейства → ИЗКО отдельно, «Богатырь» отдельно; контакты →
+          форма отдельно, карта отдельно. Разрез по смыслу читается как
+          замысел, разрез по остатку — как поломка.
+
+       Только десктоп: на телефоне листают пальцем, там своя механика, и
+       поблочная прокрутка туда не заходит (скрипт сам это проверяет).
+       Нижняя граница по высоте окна — иначе на совсем низком окне текст
+       ужмётся до нечитаемого.
+       ═══════════════════════════════════════════════════════════════ */
+    @media (min-width: 1025px) and (min-height: 800px) {
+      :root { --snap-nav: 60px; }
+
+      .snap-unit {
+        min-height: calc(100vh - var(--snap-nav));
+        box-sizing: border-box;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+
+      /* ── герой ── */
+      /* Полоса цифр (207px) висела между героем и «о компании» ничьей:
+         первый шаг выходил 887 вместо 740. Отдавать ей отдельный экран
+         глупо — 207px содержимого на 740px пустоты. Поэтому она стоит
+         в подвале первого экрана: цифры «13 лет / 500+ объектов» человек
+         видит сразу, не прокручивая, а шаг становится ровным. */
+      /* Первая единица ростом в ЦЕЛОЕ окно, остальные — в окно минус
+         шапка. Шапка висит поверх страницы: наверху она перекрывает
+         герой (у того свой отступ сверху), а ниже съедает верх каждого
+         следующего блока, и его приходится подставлять под неё. Если
+         сделать первую единицу такой же, как прочие, первый шаг выходит
+         короче остальных ровно на высоту шапки. */
+      .hero-unit { min-height: 100vh; justify-content: flex-start; }
+      .hero-unit #hero { flex: 1 1 auto; }
+      #hero {
+        min-height: 0;
+        padding-top: clamp(3.6rem, 7.4vh, 8rem);
+        padding-bottom: clamp(0.6rem, 1.8vh, 6rem);
+      }
+
+      /* ── общий вертикальный ритм разделов ── */
+      .sec { padding-top: clamp(0.5rem, 1.6vh, 1.5rem);
+             padding-bottom: clamp(0.5rem, 1.6vh, 1.5rem); }
+      .chapter-rule { margin-bottom: clamp(0.7rem, 2vh, 1.75rem); }
+      .chapter-sub  { margin-top: clamp(0.5rem, 1.4vh, 1rem); }
+      .chapter-title { font-size: clamp(1.5rem, 3.4vh, 2.4rem); line-height: 1.15; }
+
+      /* ── о компании ── */
+      .about-inner { align-items: center; gap: clamp(2.5rem, 4vw, 5rem); }
+      .about-text p { line-height: 1.7; margin-bottom: clamp(0.5rem, 1.4vh, 1.1rem); }
+      .about-pull {
+        font-size: clamp(1.05rem, 2.3vh, 1.55rem);
+        line-height: 1.45;
+        margin: clamp(0.8rem, 2.2vh, 2rem) 0;
+        padding-top: clamp(0.3rem, 1vh, 0.8rem);
+        padding-bottom: clamp(0.3rem, 1vh, 0.8rem);
+      }
+      .about-text .cta { margin-top: clamp(0.8rem, 2.4vh, 2.4rem); }
+      .proj-slide-img { height: clamp(150px, 26vh, 340px); }
+      .proj-slide-body { padding: clamp(0.7rem, 1.8vh, 1.5rem) 2rem
+                                  clamp(0.9rem, 2.4vh, 2rem); }
+
+      /* ── семейства: две единицы, по одной на семейство ── */
+      .family-row { min-height: 0; margin-bottom: 0; }
+      .family-photo { min-height: 0; }
+      /* Высоту строки семейства задаёт не фото, а текстовая колонка:
+         чем уже окно, тем больше строк в описании. На 1280px она
+         вырастала на 44px и вышибала блок за экран. Поэтому размеры
+         текста тоже привязаны к высоте окна, а не только отступы. */
+      .family-body { padding-block: clamp(0.8rem, 2.6vh, 2rem); }
+      .family-name { font-size: clamp(1.3rem, 3.2vh, 2.2rem); line-height: 1.2; }
+      .family-story { font-size: clamp(0.84rem, 1.85vh, 1rem); line-height: 1.6; }
+      .families-section .chapter-sub { font-size: clamp(0.85rem, 1.9vh, 1rem); }
+
+      /* ── вопросы ── */
+      .faq-item summary { padding-top: clamp(0.5rem, 1.5vh, 1.1rem);
+                          padding-bottom: clamp(0.5rem, 1.5vh, 1.1rem); }
+
+      /* ── контакты: форма и карта — разные единицы ── */
+      .contact-inner { align-items: center; }
+      .contact-info .chapter { margin-bottom: clamp(0.5rem, 1.6vh, 1.2rem); }
+      .contact-info p { margin-bottom: clamp(0.8rem, 2.6vh, 2.6rem); }
+      /* Последний экран — карта И подвал вместе. Если растянуть карту
+         на целый экран, подвал уезжает за край и на него уходит отдельный
+         огрызок шага в 154px. Поэтому единица карты ровно на подвал ниже,
+         а его высоту меряет скрипт: она зависит от ширины окна (текст
+         копирайта переносится) и в CSS её честно не записать. */
+      .map-wrap { margin-top: 0; --map-h: clamp(240px, 52vh, 520px); }
+      .map-unit {
+        min-height: calc(100vh - var(--snap-nav) - var(--snap-foot, 0px));
+        padding-bottom: clamp(0.6rem, 2vh, 2.5rem);
+      }
+      /* Знак в шапке контактов — 324px картинкой. На окне 800px именно
+         он и не давал колонке уложиться в экран. Привязан к высоте окна,
+         пропорция держится object-fit. */
+      .contact-info .chapter picture { display: block; height: clamp(150px, 24vh, 324px); }
+      .contact-info .chapter picture img { height: 100%; width: auto; object-fit: contain; }
+
+      /* Внутренние отступы героя — тоже от высоты окна: содержимому
+         теперь нужно ужиться с полосой цифр на одном экране. */
+      .hero-mark-block   { margin-bottom: clamp(0.4rem, 1.4vh, 1.6rem); }
+      .hero-locale       { margin-bottom: clamp(0.3rem, 1.3vh, 1.5rem); }
+      .hero-wordmark     { margin-bottom: clamp(0.3rem, 1.2vh, 1.6rem); }
+      .hero-pillars-grid { margin-bottom: clamp(0.5rem, 1.7vh, 2.4rem); }
+      .hero-actions .cta { padding-block: clamp(0.62rem, 1.5vh, 1.05rem); }
+      #stats .stats-inner { padding-block: clamp(0.6rem, 2vh, 2.4rem); }
+    }
   </style>
 
   <!-- YANDEX-METRIKA-PLACEHOLDER
@@ -3541,6 +3668,7 @@
 </div>
 
 <!-- ════ HERO (D1 — collage + scroll-parallax) ═══════════════════════════ -->
+<div class="snap-unit hero-unit">
 <section id="hero" data-parallax-layers>
   <div class="hero-bg" data-parallax-layer="1"></div>
   <div class="hero-photo" id="heroSlideshow" data-parallax-layer="1">
@@ -4063,10 +4191,11 @@
     </div>
   </div>
 </div>
+</div>
 
 <!-- ════ PRODUCTS section removed — see /catalog/ for full catalog ════ -->
 <!-- ════ PRODUCTION CAPABILITIES (§2) ════════════════════ -->
-<section id="about" class="sec sec-production">
+<section id="about" class="snap-unit sec sec-production">
   <div class="about-ghost">КОМПАНИЯ</div>
 
   <div class="about-inner">
@@ -4140,7 +4269,9 @@
 </section>
 
 <!-- ════ TWO FAMILIES — VARIANT A (§3) ═══════════════════ -->
-<section id="families" class="sec families-section">
+<section id="families" class="families-section">
+
+  <div class="snap-unit sec family-unit">
 
   <div class="chapter reveal">
     <div class="chapter-rule">
@@ -4169,6 +4300,9 @@
     </div>
   </div>
 
+  </div>
+
+  <div class="snap-unit sec family-unit">
   <!-- Row 2: Bogatyr — photo right (mirrored layout) -->
   <div class="family-row family-row-bogatyr reveal">
     <div class="family-photo">
@@ -4182,6 +4316,8 @@
     </div>
   </div>
 
+  </div>
+
 </section>
 
 <!-- ════ CONTACT ═══════════════════════════════════════════ -->
@@ -4190,7 +4326,7 @@
      Тексты слово в слово совпадают с разметкой FAQPage выше по файлу.
      Расходиться им нельзя: за расхождение видимого и размеченного
      Google и наказывает. Правя один — правь второй. -->
-<section id="faq" class="sec">
+<section id="faq" class="snap-unit sec">
   <div class="chapter reveal">
     <div class="chapter-rule">
       <div class="chapter-rule-line"></div>
@@ -4247,9 +4383,10 @@
   </div>
 </section>
 
-<section id="contact" class="sec">
+<section id="contact">
   <div class="contact-ghost">КОНТАКТЫ</div>
 
+  <div class="snap-unit sec">
   <div class="contact-inner">
     <div class="contact-info">
       <div class="chapter reveal-l">
@@ -4345,6 +4482,9 @@
     </form>
   </div>
 
+  </div>
+
+  <div class="snap-unit sec map-unit">
   <!-- Карта: фасад вместо живого виджета.
        Виджет Яндекса тянул ~1,7 МБ скриптов и своих шрифтов при КАЖДОМ
        заходе на главную — loading="lazy" на iframe это не сдерживал.
@@ -4386,6 +4526,8 @@
       });
     })();
   </script>
+  </div>
+
 </section>
 
 <!-- ════ FOOTER ════════════════════════════════════════════ -->
@@ -5357,6 +5499,6 @@
   })();
 
 </script>
-  <script src="/js/section-snap.js?v=05e8ddd9" defer></script>
+  <script src="/js/section-snap.js?v=5f3fdc00" defer></script>
 </body>
 </html>
