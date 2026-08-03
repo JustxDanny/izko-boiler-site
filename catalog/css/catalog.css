@@ -3014,3 +3014,87 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
 @media (max-width: 700px) {
   .izko-bp { margin-bottom: 22px; }
 }
+
+/* ═══ ОДИН ПРИЗЫВ ВМЕСТО ДВУХ (03.08.2026) ══════════════════════════════
+   Было: у каждого товара «Уточнить цену» и «Заказать» рядом, одинакового
+   веса. Обе вели к разговору с человеком, но обещали разное — первая цену,
+   вторая заказ. Кто это замечал, переставал верить подписям.
+
+   Считано на живом сайте, ширина телефона: витрина каталога — 43 призыва
+   на страницу (20 «Уточнить цену», 20 «Подробнее» в двух написаниях),
+   одностраничник ИЗКО — 23. Двадцать одинаковых золотых кнопок подряд это
+   не двадцать шансов, а обои: по обоям не кликают.
+
+   Стало: цена отвечает на главный вопрос молча, до всякого клика.
+   Действие одно и называется «Рассчитать стоимость» — говорит ровно то,
+   что произойдёт. Телефон рядом строкой, а не кнопкой: он нужен не всем и
+   не должен спорить с основным действием.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Цена на карточке — не кнопка и не бейдж, просто заметная строка. */
+.p-price {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: .95rem; font-weight: 600;
+  color: var(--gold-ink); letter-spacing: .01em;
+  white-space: nowrap;
+}
+.srow__cta .p-price { flex: 0 0 auto; margin-right: auto; }
+
+/* Пояснение под ценой: без него «от» выглядит уловкой. */
+.pdp-price__note {
+  margin-top: 8px; max-width: 46ch;
+  font-size: .82rem; line-height: 1.55; color: var(--muted);
+}
+
+/* Телефон строкой. 44px по высоте — палец, а не мышь. */
+.cta-phone {
+  margin-top: 12px;
+  font-size: .86rem; line-height: 1.5; color: var(--muted);
+}
+.cta-phone a {
+  color: var(--gold-ink); font-weight: 600;
+  text-decoration: none; border-bottom: 1px solid var(--border-g);
+  padding: 4px 0; display: inline-block; min-height: 24px;
+}
+.cta-phone a:hover { border-bottom-color: var(--gold); }
+
+/* Один призыв — значит колонка, а не два в ряд. */
+.pdp-cta { flex-direction: column; align-items: flex-start; gap: 0; }
+.pdp-cta .btn-primary { min-height: 48px; }
+
+/* Липкая полоса на телефоне: кнопка и номер, а не две кнопки. */
+.pdp-mobile-cta__tel {
+  flex: 0 0 auto; display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 .9rem;
+  font-family: var(--font-display); font-size: .9rem; font-weight: 600;
+  color: var(--gold-ink); text-decoration: none;
+  border: 1px solid var(--border-g); border-radius: var(--r);
+}
+
+/* Лайтбокс витрины: цена над действием. */
+.pv__price {
+  margin: 10px 0 0;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+  color: var(--gold-ink);
+}
+.pv__price[hidden] { display: none; }
+.pv__cta { margin-top: 12px; }
+.pv__cta + .cta-phone { margin-top: 10px; }
+
+@media (max-width: 560px) {
+  .p-cta { row-gap: .35rem; }
+  .p-price { flex: 1 0 100%; white-space: normal; }
+  .pdp-price__note { font-size: .78rem; }
+}
+
+/* Полоса уезжает вниз, пока основная кнопка на экране. */
+.pdp-mobile-cta {
+  transition: transform .28s var(--ease-out, ease), opacity .28s var(--ease-out, ease);
+}
+.pdp-mobile-cta.is-away {
+  transform: translateY(115%); opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdp-mobile-cta { transition: none; }
+}

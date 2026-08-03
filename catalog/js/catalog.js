@@ -391,10 +391,12 @@
     a.textContent = 'оставьте заявку';
     tail.textContent = ' — ответим в рабочее время';
   } else {
-    alt.appendChild(document.createTextNode('или позвоните: '));
-    a.href = 'tel:+78007078114';
-    a.textContent = '8 800 707-81-14';
-    tail.textContent = ' — звонок по России бесплатный';
+    /* За компьютером номер уже стоит в этой же полосе крупно, и под ним
+       написано «звонок по России бесплатный». Строка «или позвоните…»
+       повторяла и то, и другое: номер встречался трижды на полутора
+       экранах. Оставляем её только на телефоне, где кнопка звонит и
+       заявка — действительно другой путь. */
+    return;
   }
   alt.appendChild(a);
   alt.appendChild(tail);
@@ -446,6 +448,18 @@
      первой ссылкой там идёт «Уточнить цену» с tel:, в котором пути нет
      вовсе, и категория выходила пустой. */
   function catAround(el) {
+    /* В витрине раздел висит на самой карточке (data-g) — там нет ни
+       section[id], ни ссылки с путём: у товаров ИЗКО отдельной страницы
+       нет вовсе, и категория уезжала в заявку пустой. */
+    var card = el.closest && el.closest('[data-g]');
+    if (card) {
+      var G = { kotelnye: 'Теплоснабжение (котлы)', kotly: 'Теплоснабжение (котлы)',
+                voda: 'Водоснабжение', stoki: 'Водоотведение',
+                metall: 'Металлоконструкции', blago: 'Благоустройство',
+                energo: 'Энергосбережение' };
+      var g = G[card.getAttribute('data-g')];
+      if (g) return g;
+    }
     var sec = el.closest && el.closest('section[id]');
     return sec ? catFor('/' + sec.id + '/') : '';
   }
@@ -736,4 +750,21 @@
       navigator.clipboard.writeText(val).then(done, function () {});
     }
   });
+})();
+
+
+/* ── Липкая полоса появляется, когда основная кнопка ушла ──────────────
+   Она повторяет действие из шапки товара. Пока обе на экране, человек
+   видит один и тот же призыв дважды — это и создаёт ощущение, что сайт
+   назойливо просит. Полоса нужна ровно тогда, когда кнопку уже
+   пролистали. */
+(function () {
+  'use strict';
+  var bar = document.querySelector('.pdp-mobile-cta');
+  var hero = document.querySelector('.pdp-cta');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  bar.classList.add('is-away');
+  new IntersectionObserver(function (es) {
+    bar.classList.toggle('is-away', es[0].isIntersecting);
+  }, { threshold: 0 }).observe(hero);
 })();

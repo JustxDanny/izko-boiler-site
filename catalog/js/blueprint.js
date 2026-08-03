@@ -1522,6 +1522,16 @@
           x.classList.toggle('is-on', on);
           x.setAttribute('aria-selected', String(on));
         });
+        /* Вместе со сценой прячутся легенда и подпись, и блок оседает:
+           на одностраничнике ИЗКО это 151px, на странице модели 95px —
+           всё, что ниже, подпрыгивает под курсором в момент нажатия.
+           Запоминаем высоту «чертёжного» вида и держим её: переключение
+           меняет содержимое, а не разметку страницы. */
+        var box = views.parentNode;
+        if (!wantPhoto) box.style.minHeight = '';
+        else if (!box.style.minHeight) {
+          box.style.minHeight = Math.ceil(box.getBoundingClientRect().height) + 'px';
+        }
         photo.hidden = !wantPhoto;
         stageWrap.hidden = wantPhoto;
         if (legendEl) legendEl.hidden = wantPhoto;
