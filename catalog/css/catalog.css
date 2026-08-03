@@ -2817,10 +2817,17 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
 
 .pdp-lean .related-row .prod-card {
   display: grid;
-  grid-template-columns: 104px 1fr;
-  align-items: stretch;
+  grid-template-columns: 132px 1fr;
+  align-items: center;
 }
-.pdp-lean .related-row .prod-card__img { aspect-ratio: auto; height: 100%; min-height: 96px; }
+/* Превью тянулось на всю высоту строки: снимок 754×566 попадал в рамку
+   84×176 и `cover` оставлял от котла вертикальную полоску — узнать в ней
+   котёл нельзя. 4:3 — это ровно пропорция самих снимков, поэтому кадр
+   не режется вовсе. */
+.pdp-lean .related-row .prod-card__img {
+  aspect-ratio: 4 / 3; height: auto; min-height: 0;
+  align-self: center; border-radius: 10px;
+}
 .pdp-lean .related-row .prod-card__body { padding: 12px 14px; }
 .pdp-lean .related-row .prod-card__subtitle,
 .pdp-lean .related-row .prod-card__desc { display: none; }
@@ -2869,17 +2876,26 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
   .pdp-lean .spec-strip {
     flex-direction: row;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* minmax(0,1fr), а не 1fr: у `1fr` неявный минимум `auto`, и он
+       пропускает вперёд min-width: 120px из базового правила. Три
+       колонки требовали 360px там, где под содержимое отведено 353 —
+       полоса вылезала вправо и вставала криво: слева отступ 20px,
+       справа 11. Ровно тот перекос, который видно глазом. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .pdp-lean .spec-strip__item {
     border-bottom: none;
     border-right: 1px solid var(--border);
-    padding: 10px 8px;
+    padding: 10px 6px;
+    min-width: 0;
     text-align: center;
   }
   .pdp-lean .spec-strip__item:last-child { border-right: none; }
   .pdp-lean .spec-strip__label { font-size: .64rem; margin-bottom: 2px; }
-  .pdp-lean .spec-strip__value { font-size: .86rem; line-height: 1.25; }
+  /* Значение самое длинное у мощности («0,5 – 3,0 МВт»). В колонку 117px
+     оно влезает впритык, а на 360px экране уже нет — поэтому размер
+     привязан к ширине окна и на узких телефонах чуть уменьшается. */
+  .pdp-lean .spec-strip__value { font-size: clamp(.72rem, 4vw, .86rem); line-height: 1.25; }
 }
 
 /* Характеристики как список пар, а не таблица: в две колонки на
