@@ -3019,7 +3019,12 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
    фотографии нет, потому что она уже стоит во вкладке «Фото» чертежа.
    Так было у металлоконструкций: снимок цеха показывался дважды подряд,
    первый раз во вкладке, второй — полосой ниже. */
+.izko-lead > .izko-bp { margin-bottom: 0; }
 .izko-brief { max-width: 78ch; margin-top: 26px; }
+.izko-brief > h3 {
+  font-family: var(--font-display); font-size: 1.14rem;
+  margin: 0 0 10px; line-height: 1.25;
+}
 .izko-brief > p {
   font-size: .92rem; line-height: 1.65; margin: 0 0 12px; color: var(--muted-lt);
 }
@@ -3079,8 +3084,7 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
      один: у «доп. оборудования» под ним полоса-призыв, у металла —
      описание с характеристиками (своей фотографии у металла нет, она
      во вкладке чертежа). Бюджет высоты у обоих меньше. */
-  [data-blockscroll] #dop-oborudovanie .izko-bp,
-  [data-blockscroll] #metallokonstrukcii .izko-bp {
+  [data-blockscroll] #dop-oborudovanie .izko-bp {
     --bp-h: clamp(240px, 34vh, 420px);
     margin-bottom: clamp(0.8rem, 2.4vh, 2rem);
   }
@@ -3106,18 +3110,33 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
   [data-blockscroll] .srow:only-of-type .srow__media {
-    height: clamp(320px, 56vh, 640px);
+    height: clamp(360px, 64vh, 720px);
   }
-  /* Описание под чертежом ужимается вместе с окном — оно делит экран
-     с чертежом, а не занимает свой. */
+  /* Описание становится РЯДОМ с чертежом, а не под ним. Под ним оно
+     добавляло ~218px, и раздел переставал влезать в экран; справа от
+     чертежа оно не стоит ничего — там и так была пустота, потому что
+     ширину холста держит бюджет высоты. Легенда при этом теряет часть
+     ширины и переносится в две строки — это дешевле на полторы сотни
+     пикселей, чем описание отдельной строкой. */
+  [data-blockscroll] .izko-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(240px, 26vw, 360px));
+    gap: clamp(20px, 2.6vw, 44px);
+    align-items: start;
+  }
+  [data-blockscroll] .izko-lead > .izko-brief { margin-top: 0; }
   [data-blockscroll] .izko-brief { margin-top: clamp(14px, 2.4vh, 26px); }
   [data-blockscroll] .izko-brief > p { margin-bottom: clamp(6px, 1.2vh, 12px); }
   [data-blockscroll] .izko-brief .srow__cta { margin-top: clamp(10px, 1.8vh, 18px); }
 
   /* Четыре карточки в ряд. В две строки они дают 1288px — полтора
      экрана, и нижняя пара всегда оставалась за краем. */
+  /* auto-fit, а не фиксированные четыре: изделие, которое рисует чертёж,
+     переехало наверх, и в сетке осталось три карточки. Четыре жёстких
+     колонки оставляли бы четвёртую пустой дырой справа; auto-fit пустые
+     дорожки схлопывает, и три карточки честно делят ширину. */
   [data-blockscroll] .sec-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
     gap: clamp(12px, 1.2vw, 20px);
   }
   [data-blockscroll] .sec-grid .scard__body { padding: clamp(12px, 2vh, 20px) 18px clamp(14px, 2.2vh, 22px); }

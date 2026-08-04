@@ -1392,6 +1392,13 @@
       font-size: 0.7rem; letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--muted);
     }
+    /* Пометка «необязательно» набрана иначе, чем сама подпись: строчными
+       и тусклее. Звёздочка отмечает обязательные поля, а их теперь два —
+       имя и телефон; про почту честнее сказать словами, зачем она. */
+    .fg-opt {
+      text-transform: none; letter-spacing: 0.02em;
+      color: var(--muted); opacity: 0.72; font-size: 0.92em;
+    }
     .fg input, .fg textarea, .fg select {
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 8px; padding: 0.8rem 1rem;
@@ -4619,8 +4626,8 @@
         </div>
       </div>
       <div class="fg">
-        <label>Email *</label>
-        <input id="fldEmail" type="email" placeholder="email@company.ru" required />
+        <label>Email <span class="fg-opt">— если удобнее письмом</span></label>
+        <input id="fldEmail" type="email" placeholder="email@company.ru" />
       </div>
       <!-- honeypot: невидимое для людей поле — боты его заполняют, сервер отбрасывает -->
       <input id="fldWebsite" type="text" name="website" tabindex="-1" autocomplete="off"
