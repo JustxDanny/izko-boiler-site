@@ -339,13 +339,13 @@ input, select { font: inherit; }
 .mm-col { display: flex; flex-direction: column; gap: 2px; min-width: 175px; }
 .mm-hd {
   font-family: var(--font-display);
-  font-size: .66rem; font-weight: 600;
+  font-size: .61rem; font-weight: 600;
   letter-spacing: .18em; text-transform: uppercase;
   color: var(--gold-ink);
   margin-bottom: 8px; white-space: nowrap;
 }
 .mm-panel .mm-col a {
-  font-size: .85rem; color: var(--muted-lt); white-space: nowrap;
+  font-size: .79rem; color: var(--muted-lt); white-space: nowrap;
   padding: 5px 0; border-left: 2px solid transparent;
   transition: color .2s, padding-left .25s, border-color .25s;
 }
@@ -355,11 +355,11 @@ input, select { font: inherit; }
 .mm-col--cta { border-left: 1px solid var(--border); padding-left: 30px; }
 .mm-tel {
   font-family: var(--font-display); font-weight: 700;
-  font-size: 1.15rem !important; color: var(--text) !important;
+  font-size: 1.05rem !important; color: var(--text) !important;
   margin-top: 4px;
 }
 .mm-panel .mm-col a.mm-tel:hover { padding-left: 0; border-left-color: transparent; color: var(--gold-ink) !important; }
-.mm-note { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+.mm-note { font-size: .63rem; color: var(--muted); margin-top: 2px; }
 
 /* ── Мобильное меню ─────────────────────────────────────────
    Выпадающая панель под шапкой — как на главной (был полноэкранный
@@ -3015,6 +3015,17 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
   .izko-bp { margin-bottom: 22px; }
 }
 
+/* Описание раздела ПОД чертежом — для товара, у которого своей отдельной
+   фотографии нет, потому что она уже стоит во вкладке «Фото» чертежа.
+   Так было у металлоконструкций: снимок цеха показывался дважды подряд,
+   первый раз во вкладке, второй — полосой ниже. */
+.izko-brief { max-width: 78ch; margin-top: 26px; }
+.izko-brief > p {
+  font-size: .92rem; line-height: 1.65; margin: 0 0 12px; color: var(--muted-lt);
+}
+.izko-brief .p-meta + .p-meta { margin-top: 6px; }
+.izko-brief .srow__cta { margin-top: 18px; }
+
 /* ═══ ЕДИНИЦЫ ПРОКРУТКИ НА ОДНОСТРАНИЧНИКЕ ИЗКО (04.08.2026) ═══════════
    Разделы шли от 1,09 до 3,02 экрана. Любой ровный шаг резал их поперёк
    — та самая ошибка, из-за которой поблочную прокрутку с главной сняли:
@@ -3064,9 +3075,12 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
   [data-blockscroll] .izko-bp .bp__photo {
     width: min(100%, calc(var(--bp-h) * 480 / 340));
   }
-  /* У «доп. оборудования» чертёж делит экран с полосой-призывом, а не
-     стоит на нём один: бюджет высоты меньше. */
-  [data-blockscroll] #dop-oborudovanie .izko-bp {
+  /* Два раздела, где чертёж делит экран с текстом, а не стоит на нём
+     один: у «доп. оборудования» под ним полоса-призыв, у металла —
+     описание с характеристиками (своей фотографии у металла нет, она
+     во вкладке чертежа). Бюджет высоты у обоих меньше. */
+  [data-blockscroll] #dop-oborudovanie .izko-bp,
+  [data-blockscroll] #metallokonstrukcii .izko-bp {
     --bp-h: clamp(240px, 34vh, 420px);
     margin-bottom: clamp(0.8rem, 2.4vh, 2rem);
   }
@@ -3094,11 +3108,11 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
   [data-blockscroll] .srow:only-of-type .srow__media {
     height: clamp(320px, 56vh, 640px);
   }
-  /* Полоса «металлоконструкции»: снимок цеха вместо панорамной ленты —
-     на отдельном экране 13:3 читается как обрезок. */
-  [data-blockscroll] .sec-band--mk .sec-band__pic {
-    aspect-ratio: auto; height: clamp(260px, 42vh, 540px);
-  }
+  /* Описание под чертежом ужимается вместе с окном — оно делит экран
+     с чертежом, а не занимает свой. */
+  [data-blockscroll] .izko-brief { margin-top: clamp(14px, 2.4vh, 26px); }
+  [data-blockscroll] .izko-brief > p { margin-bottom: clamp(6px, 1.2vh, 12px); }
+  [data-blockscroll] .izko-brief .srow__cta { margin-top: clamp(10px, 1.8vh, 18px); }
 
   /* Четыре карточки в ряд. В две строки они дают 1288px — полтора
      экрана, и нижняя пара всегда оставалась за краем. */

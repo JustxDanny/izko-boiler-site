@@ -292,8 +292,14 @@
 
 /* ── Scroll reveals (IntersectionObserver) ── */
 (function() {
+  /* ВНИМАНИЕ: класс reveal вешает ЭТОТ список, а не разметка. Написать
+     class="reveal" руками и не попасть в список — значит получить из CSS
+     opacity:0 навсегда: наблюдатель такой элемент не видит и .in-view ему
+     не поставит. Ровно так пропало описание металлоконструкций — блок
+     стоял в разметке, занимал 192px и не показывался никому. Добавляя
+     новый раскрывающийся блок, добавляйте селектор СЮДА. */
   var targets = document.querySelectorAll(
-    '.cat-hub__card, .trust-stat, .cat-head h1, .cat-head p, .cta-band h2, .cta-band p, .sec__head, .sec__lede, .srow__media, .srow__body, .scard, .sec-band'
+    '.cat-hub__card, .trust-stat, .cat-head h1, .cat-head p, .cta-band h2, .cta-band p, .sec__head, .sec__lede, .srow__media, .srow__body, .scard, .sec-band, .izko-brief'
   );
   targets.forEach(function(el) { el.classList.add('reveal'); });
 

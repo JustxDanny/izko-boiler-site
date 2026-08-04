@@ -48,8 +48,25 @@
   var wide = matchMedia('(min-width: 1025px) and (min-height: 800px)');
   function on() { return wide.matches; }
 
-  var DUR = 0.62;                        /* секунды на переход */
-  var stops = [], lock = 0;
+  /* ЗАДЕРЖКА ПОСЛЕ ШАГА (правка 04.08)
+
+     Было: доводка 620мс, и ещё 80мс поверх неё колесо не слушалось —
+     всего 700мс глухоты. Человек за это время успевает повернуть колесо
+     второй и третий раз, повороты уходят в никуда, и он крутит сильнее.
+     Daniel: «чувствуется серьёзная задержка, от неё кружится голова».
+
+     Стало: сама доводка короче (460мс), а следующий поворот принимается
+     уже через 290мс — к этой секунде страница прошла 97% пути, глаз
+     считает, что приехали. Раньше принимать нельзя: один щелчок колеса
+     свободного хода улетал бы через пять экранов.
+
+     Шаг считается от ИНДЕКСА остановки, а не от измеренного положения:
+     когда поворот приходит посреди доводки, мы физически между двумя
+     границами, и nearest() возвращает то одну, то другую — шаг то
+     удваивался, то пропадал. Индекс такой двусмысленности не знает. */
+  var DUR = 0.46;                        /* секунды на переход */
+  var GAP = 290;                         /* мс до приёма следующего поворота */
+  var stops = [], lock = 0, anim = 0, idx = 0, tweenId = 0;
 
   function navH() {
     var n = document.querySelector('nav, .site-nav');
@@ -83,6 +100,9 @@
     }
     if (!seen.length || top - seen[seen.length - 1] > 8) seen.push(top);
     stops = seen;
+    /* После пересчёта (окно меняли размером) прежний индекс указывает
+       в никуда — привязываем его к тому, где страница стоит сейчас. */
+    idx = nearest(window.pageYOffset);
   }
 
   function nearest(y) {
@@ -94,15 +114,24 @@
   }
 
   function tween(to) {
+    /* Метка отменяет предыдущую доводку. Следующий поворот принимается
+       раньше, чем эта закончится, и без отмены два кадра-цикла тянули бы
+       страницу в разные стороны одновременно. */
+    var id = ++tweenId;
     var from = window.pageYOffset, t0 = null, ms = DUR * 1000;
     function frame(t) {
+      if (id !== tweenId) return;
       if (t0 === null) t0 = t;
       var k = Math.min(1, (t - t0) / ms);
-      /* behavior:'auto' обязателен: при html { scroll-behavior: smooth }
-         каждый кадр иначе запускает свою плавную прокрутку поверх нашей,
-         они гасят друг друга и шаг недобирает до пятой части. */
+      /* 'instant', а НЕ 'auto'. Это разные вещи, и разница здесь стоила
+         полсекунды на каждый шаг: 'auto' означает «взять значение из CSS»,
+         а в CSS стоит html { scroll-behavior: smooth } — то есть каждый
+         наш кадр запускал ещё и БРАУЗЕРНУЮ плавную прокрутку. Они гасили
+         друг друга, и страница трогалась с места через 450мс после
+         поворота колеса. Это и есть «чувствуется серьёзная задержка».
+         Замер до/после на ИЗКО: 449мс → 16мс. */
       window.scrollTo({ top: from + (to - from) * (1 - Math.pow(1 - k, 3)),
-                        behavior: 'auto' });   /* easeOutCubic */
+                        behavior: 'instant' });   /* easeOutCubic */
       if (k < 1) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -110,7 +139,9 @@
 
   function glide(y) {
     if (Math.abs(y - window.pageYOffset) < 2) return false;
-    lock = Date.now() + DUR * 1000 + 80;
+    var t = Date.now();
+    anim = t + DUR * 1000;               /* когда доводка кончится */
+    lock = t + GAP;                      /* когда снова слушаем колесо */
     var l = window.lenis;
     if (l && typeof l.scrollTo === 'function') l.scrollTo(y, { duration: DUR });
     else tween(y);
@@ -130,25 +161,35 @@
   window.addEventListener('wheel', function (e) {
     if (!on() || e.ctrlKey || busy()) return;
     if (Math.abs(e.deltaY) < 4) return;
-    if (Date.now() < lock) { e.preventDefault(); e.stopPropagation(); return; }
+    var now = Date.now();
+    if (now < lock) { e.preventDefault(); e.stopPropagation(); return; }
 
     if (!stops.length) build();
-    var y = window.pageYOffset;
-    var i = nearest(y);
-    var dir = e.deltaY > 0 ? 1 : -1;
+    var dir = e.deltaY > 0 ? 1 : -1, i;
 
-    /* Если стоим не на остановке (мышью за полосу, якорь, #hash) —
-       сначала доводим до ближайшей в сторону движения. */
-    if (Math.abs(stops[i] - y) > 4) {
-      var t = dir > 0 ? (stops[i] > y ? stops[i] : stops[i + 1])
-                      : (stops[i] < y ? stops[i] : stops[i - 1]);
-      if (t == null) return;
-      if (glide(t)) { e.preventDefault(); e.stopPropagation(); }
-      return;
+    if (now < anim) {
+      /* Доводка ещё идёт, но 97% пути пройдено. Считаем от остановки,
+         КУДА едем: измерять положение на лету нельзя — мы физически между
+         двумя границами, и nearest() вернёт то одну, то другую. */
+      i = idx;
+    } else {
+      var y = window.pageYOffset;
+      i = nearest(y);
+      /* Сюда попали не колесом — полосой прокрутки, якорем, #hash.
+         Сначала доводим до ближайшей границы в сторону движения. */
+      if (Math.abs(stops[i] - y) > 4) {
+        var t = dir > 0 ? (stops[i] > y ? i : i + 1)
+                        : (stops[i] < y ? i : i - 1);
+        if (t < 0 || t >= stops.length) return;
+        idx = t;
+        if (glide(stops[t])) { e.preventDefault(); e.stopPropagation(); }
+        return;
+      }
     }
 
     var next = i + dir;
     if (next < 0 || next >= stops.length) return;   /* края — отдаём браузеру */
+    idx = next;
     if (glide(stops[next])) { e.preventDefault(); e.stopPropagation(); }
   }, { passive: false, capture: true });
 

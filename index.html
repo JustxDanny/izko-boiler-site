@@ -135,39 +135,47 @@
             "name": "Сколько стоит блочно-модульная котельная под ключ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Стоимость БМК «Богатырь» зависит от мощности (диапазон 0,1–7,56 МВт), вида топлива (газ, дизель, уголь, древесные отходы, твёрдое топливо) и комплектации. Базовая газовая котельная мощностью 1 МВт — от 3,5 млн ₽. Точная цена рассчитывается по техническому заданию: пришлите ТЗ или позвоните 8 800 707-81-14."
+              "text": "Цена зависит от мощности (диапазон 0,1–7,56 МВт), вида топлива и комплектации. Базовая газовая котельная мощностью 1 МВт — от 3,5 млн ₽, промышленные котлы «Богатырь» — от 1,8 млн ₽. Точная цифра считается по техническому заданию, расчёт бесплатный."
             }
           },
           {
             "@type": "Question",
-            "name": "Какой срок изготовления модульной котельной?",
+            "name": "Что прислать, чтобы получить расчёт?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Изготовление БМК «Богатырь» — 60–90 рабочих дней с момента согласования ТЗ и поступления аванса. Доставка готового блока на объект — 2–5 дней. Срочные заказы и проекты повышенной сложности обсуждаются индивидуально."
+              "text": "Достаточно четырёх строк: тепловая нагрузка объекта (или площадь и назначение), доступное на площадке топливо, требуемая температура теплоносителя и место под установку. Если этих данных нет — опишите объект своими словами, недостающее инженер спросит сам. Срок расчёта — один-два рабочих дня."
             }
           },
           {
             "@type": "Question",
-            "name": "Куда ИЗКО поставляет промышленные котельные?",
+            "name": "Какой срок изготовления и доставки?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ИЗКО поставляет котельные, котлы и оборудование по всей территории Российской Федерации и в страны СНГ. Налажены партнёрские отношения с транспортными компаниями для доставки крупногабаритного оборудования в любой регион — от Калининграда до Владивостока. Монтаж и пуско-наладка — по отдельному договору."
+              "text": "Изготовление — 60–90 рабочих дней с момента согласования технического задания и поступления аванса. Доставка готового блока на объект — 2–5 дней. Срочные заказы и проекты повышенной сложности обсуждаются отдельно."
             }
           },
           {
             "@type": "Question",
-            "name": "Какая гарантия на оборудование Богатырь и ИЗКО?",
+            "name": "Куда ИЗКО поставляет оборудование?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Гарантия 24 месяца с момента ввода в эксплуатацию (но не более 30 месяцев с даты отгрузки) — на котельные и котлы «Богатырь» производства ИЗКО. Расширенное сервисное обслуживание — по сервисному контракту."
+              "text": "По всей территории Российской Федерации и в страны СНГ — от Калининграда до Владивостока. С транспортными компаниями налажена перевозка крупногабаритных блоков в любой регион. Монтаж и пуско-наладка — по отдельному договору."
             }
           },
           {
             "@type": "Question",
-            "name": "На каком топливе работают котельные Богатырь?",
+            "name": "Какая гарантия на оборудование?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Линейка «Богатырь» включает котельные на природном и сжиженном газе, дизельном топливе, угле, древесных отходах, дровах и других видах твёрдого топлива. Возможны мультитопливные конфигурации. Подбор оптимального типа топлива выполняется на этапе технического задания исходя из доступности энергоносителя и экономики проекта."
+              "text": "24 месяца с момента ввода в эксплуатацию, но не более 30 месяцев с даты отгрузки — на котельные и котлы «Богатырь» производства ИЗКО. Расширенное сервисное обслуживание оформляется сервисным контрактом."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "На каком топливе работают котельные «Богатырь»?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Природный и сжиженный газ, дизельное топливо, уголь, древесные отходы, дрова и другие виды твёрдого топлива; возможны мультитопливные конфигурации. Тип топлива подбирается на этапе технического задания — исходя из того, что реально доступно на площадке, и из экономики проекта."
             }
           }
         ]
@@ -320,62 +328,113 @@
 
 
     /* ═══ ВОПРОСЫ ═══════════════════════════════════════
-       Пять ответов жили только в разметке FAQPage и были не видны
-       человеку. Google требует, чтобы размеченный вопрос был на
-       странице, иначе сниппет игнорируется; да и прятать ответы на
-       «сколько стоит» и «какой срок» — терять заявки на ровном месте.
-       <details> раскрывается без JS и с клавиатуры, а текст лежит в
-       HTML даже свёрнутым — это Google прямо разрешает. */
-    .faq-list { max-width: 820px; margin: 0 auto; }
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-      background: transparent;
+       Ответы обязаны быть ВИДНЫ: Google игнорирует размеченный вопрос,
+       которого нет на странице. <details> раскрывается без JS и с
+       клавиатуры, а текст лежит в HTML даже свёрнутым — это разрешено.
+
+       Рисунок перенесён с accordion-02 (React + shadcn). Кода оттуда не
+       взято ни строки — на статике без сборки React неоткуда взяться;
+       взято устройство: ряд с плюсом, который на раскрытии поворачивается
+       в минус; содержимое в две колонки — ответ и смежные разделы мелким
+       шрифтом; кнопка, вжатая в правый нижний угол панели; открыт всегда
+       один вопрос.
+       ═════════════════════════════════════════════════════ */
+    .faq-acc {
+      max-width: 980px; margin: 0 auto;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--card); overflow: hidden;
     }
-    .faq-item summary {
+    .faq-item + .faq-item { border-top: 1px solid var(--border); }
+
+    .faq-row {
       cursor: pointer; list-style: none;
-      display: flex; align-items: flex-start; gap: 1rem;
-      padding: 1.15rem 0.25rem;
+      display: flex; align-items: center; gap: 1.15rem;
+      padding: 1.25rem 1.6rem;
       font-family: var(--font-display);
-      font-size: 1.02rem; font-weight: 600; line-height: 1.4;
+      font-size: 1.04rem; font-weight: 600; line-height: 1.35;
       color: var(--text);
-      transition: color 0.2s var(--ease-out, ease);
+      transition: color 0.3s var(--ease-out, ease), background-color 0.3s;
     }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:hover { color: var(--gold-ink, var(--gold)); }
-    .faq-item summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .faq-q { flex: 1; }
-    /* Знак раскрытия рисуем сами: у встроенного маркера нет своего
-       цвета и он по-разному выглядит в разных браузерах. */
-    .faq-sign {
-      flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px;
-      position: relative;
-      border: 1px solid var(--border-g, var(--border)); border-radius: 50%;
-      transition: transform 0.25s var(--ease-out, ease), border-color 0.2s;
-    }
+    .faq-row::-webkit-details-marker { display: none; }
+    .faq-row::marker { content: ''; }
+    .faq-row:hover { color: var(--gold-ink, var(--gold)); background: var(--card-h, transparent); }
+    .faq-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+    .faq-item[open] > .faq-row { color: var(--gold-ink, var(--gold)); }
+    .faq-q { flex: 1; min-width: 0; }
+
+    /* Плюс превращается в минус поворотом — как в образце (500мс).
+       Рисуем сами: у встроенного маркера нет своего цвета и он выглядит
+       по-разному в разных браузерах. */
+    .faq-sign { position: relative; flex: none; width: 20px; height: 20px; color: var(--gold); }
     .faq-sign::before, .faq-sign::after {
       content: ''; position: absolute; left: 50%; top: 50%;
-      width: 9px; height: 1.5px; background: var(--gold);
+      width: 17px; height: 2px; border-radius: 1px; background: currentColor;
       transform: translate(-50%, -50%);
-      transition: opacity 0.2s var(--ease-out, ease);
+      transition: transform 0.5s var(--ease-out, cubic-bezier(.16,1,.3,1)),
+                  opacity 0.5s var(--ease-out, ease);
     }
     .faq-sign::after { transform: translate(-50%, -50%) rotate(90deg); }
-    .faq-item[open] .faq-sign { transform: rotate(135deg); border-color: var(--gold); }
-    .faq-item[open] .faq-sign::after { opacity: 0; }
-    .faq-a {
-      padding: 0 0 1.3rem 0.25rem;
-      max-width: 68ch;
-      font-size: 0.93rem; line-height: 1.75; color: var(--muted);
-      margin: 0;
+    .faq-item[open] .faq-sign::before { transform: translate(-50%, -50%) rotate(180deg); }
+    .faq-item[open] .faq-sign::after  { transform: translate(-50%, -50%) rotate(180deg); opacity: 0; }
+
+    /* overflow: hidden нужен для доводки высоты скриптом; без неё
+       раскрытие происходит рывком, как у голого <details>. */
+    .faq-panel { position: relative; overflow: hidden; padding-left: 3.65rem; }
+    .faq-panel__grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 270px);
+      gap: 2.4rem; padding: 0.1rem 1.6rem 4.9rem 0;
     }
+    .faq-a {
+      margin: 0; max-width: 62ch;
+      font-size: 0.93rem; line-height: 1.78; color: var(--muted-lt, var(--muted));
+    }
+    .faq-aside__hd {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-display); font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-ink, var(--gold));
+    }
+    .faq-aside__links { margin: 0; font-size: 0.75rem; line-height: 1.95; color: var(--muted); }
+    .faq-aside__links a { color: var(--muted-lt, var(--muted)); }
+    .faq-aside__links a:hover { color: var(--gold-ink, var(--gold)); text-decoration: underline; }
+
+    /* Кнопка вжата в угол панели: внешние углы прямые, скруглён только
+       внутренний. В образце ровно этот приём, и он держит призыв на
+       одном месте — куда бы ни доехал текст ответа. */
+    .faq-corner {
+      position: absolute; right: 0; bottom: 0;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      height: 3.5rem; padding: 0 2.1rem;
+      background: var(--gold); color: #0B0D12;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase;
+      border-radius: 12px 0 0 0;
+      transition: background-color 0.25s var(--ease-out, ease),
+                  box-shadow 0.25s var(--ease-out, ease);
+    }
+    .faq-corner::after { content: '→'; font-size: 0.95em; }
+    /* Как у остальных золотых кнопок: подсветка тем же золотом, а не
+       выворот в белое. Сдвига по Y здесь нет — кнопка прижата к углу,
+       и приподнимать её значит отрывать от края. */
+    .faq-corner:hover {
+      background: var(--gold-lt);
+      box-shadow: 0 -4px 26px rgba(201, 164, 53, 0.3);
+    }
+    .faq-corner:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
     .faq-more {
-      max-width: 820px; margin: 1.6rem auto 0;
+      max-width: 980px; margin: 1.6rem auto 0;
       font-size: 0.88rem; color: var(--muted);
     }
-    .faq-more a { color: var(--gold-ink, var(--gold)); }
-    .faq-more a:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      .faq-panel__grid { grid-template-columns: 1fr; gap: 1.3rem; padding-bottom: 4.4rem; }
+    }
     @media (max-width: 700px) {
-      .faq-item summary { font-size: 0.95rem; padding: 1rem 0.15rem; gap: 0.75rem; }
-      .faq-a { font-size: 0.88rem; padding-bottom: 1.1rem; }
+      .faq-row { font-size: 0.95rem; padding: 1rem 1.05rem; gap: 0.8rem; }
+      .faq-panel { padding-left: 1.05rem; }
+      .faq-panel__grid { padding-right: 1.05rem; }
+      .faq-a { font-size: 0.88rem; }
+      .faq-corner { height: 3rem; padding: 0 1.4rem; font-size: 0.72rem; }
     }
 
 
@@ -3324,13 +3383,13 @@
     .mm-col { display: flex; flex-direction: column; gap: 2px; min-width: 175px; }
     .mm-hd {
       font-family: var(--font-display);
-      font-size: .66rem; font-weight: 600;
+      font-size: .61rem; font-weight: 600;
       letter-spacing: .18em; text-transform: uppercase;
       color: var(--gold-ink);
       margin-bottom: 8px; white-space: nowrap;
     }
     .mm-panel .mm-col a {
-      font-size: .85rem; color: var(--muted-lt); white-space: nowrap;
+      font-size: .79rem; color: var(--muted-lt); white-space: nowrap;
       padding: 5px 0 5px 0; border-left: 2px solid transparent;
       transition: color .2s, padding-left .25s, border-color .25s;
     }
@@ -3340,11 +3399,11 @@
     .mm-col--cta { border-left: 1px solid var(--border); padding-left: 30px; }
     .mm-tel {
       font-family: var(--font-display); font-weight: 700;
-      font-size: 1.15rem !important; color: var(--text) !important;
+      font-size: 1.05rem !important; color: var(--text) !important;
       margin-top: 4px;
     }
     .mm-panel .mm-col a.mm-tel:hover { padding-left: 0; border-left-color: transparent; color: var(--gold-ink) !important; }
-    .mm-note { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+    .mm-note { font-size: .63rem; color: var(--muted); margin-top: 2px; }
     @media (max-width: 1060px) { .mm-panel, .mm-caret { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       .mm-panel, .mm-caret, .mm-panel .mm-col a { transition: none; }
@@ -3528,9 +3587,17 @@
       .family-story { font-size: clamp(0.84rem, 1.85vh, 1rem); line-height: 1.6; }
       .families-section .chapter-sub { font-size: clamp(0.85rem, 1.9vh, 1rem); }
 
-      /* ── вопросы ── */
-      .faq-item summary { padding-top: clamp(0.5rem, 1.5vh, 1.1rem);
-                          padding-bottom: clamp(0.5rem, 1.5vh, 1.1rem); }
+      /* ── вопросы ──
+         Шесть рядов плюс раскрытая панель не влезали в экран на окне 800:
+         785px против 740 полезных, и единица рвала экран. Ряды и запас
+         под угловую кнопку привязаны к высоте окна — на большом мониторе
+         остаются просторными, на ноутбуке ужимаются ровно настолько,
+         чтобы блок оставался одним экраном. */
+      .faq-row { padding-top: clamp(0.55rem, 1.5vh, 1.25rem);
+                 padding-bottom: clamp(0.55rem, 1.5vh, 1.25rem); }
+      .faq-panel__grid { padding-bottom: clamp(3.4rem, 6vh, 4.9rem); }
+      .faq-a { font-size: clamp(0.84rem, 1.85vh, 0.93rem); line-height: 1.7; }
+      .faq-corner { height: clamp(2.7rem, 5vh, 3.5rem); }
 
       /* ── контакты: форма и карта — разные единицы ── */
       .contact-inner { align-items: center; }
@@ -4372,41 +4439,111 @@
   </div>
 
   <div class="container">
-    <div class="faq-list reveal">
+    <div class="faq-acc reveal">
       <details class="faq-item" open>
-        <summary>
+        <summary class="faq-row">
+          <span class="faq-sign" aria-hidden="true"></span>
           <span class="faq-q">Сколько стоит блочно-модульная котельная под ключ?</span>
-          <span class="faq-sign" aria-hidden="true"></span>
         </summary>
-        <p class="faq-a">Стоимость БМК «Богатырь» зависит от мощности (диапазон 0,1–7,56 МВт), вида топлива (газ, дизель, уголь, древесные отходы, твёрдое топливо) и комплектации. Базовая газовая котельная мощностью 1 МВт — от 3,5 млн ₽. Точная цена рассчитывается по техническому заданию: пришлите ТЗ или позвоните 8 800 707-81-14.</p>
+        <div class="faq-panel">
+          <div class="faq-panel__grid">
+            <p class="faq-a">Цена зависит от мощности (диапазон 0,1–7,56 МВт), вида топлива и комплектации. Базовая газовая котельная мощностью 1 МВт — от 3,5 млн ₽, промышленные котлы «Богатырь» — от 1,8 млн ₽. Точная цифра считается по техническому заданию, расчёт бесплатный.</p>
+            <div class="faq-aside">
+              <p class="faq-aside__hd">Смежные разделы</p>
+              <p class="faq-aside__links"><a href="/catalog/kotelnye/">Котельные «Буран»</a>,
+            <a href="/catalog/kotly/">Промышленные котлы</a>,
+            <a href="/catalog/sravnit/">Сравнить оборудование</a></p>
+            </div>
+          </div>
+          <a class="faq-corner" href="#contact">Рассчитать стоимость</a>
+        </div>
       </details>
       <details class="faq-item">
-        <summary>
-          <span class="faq-q">Какой срок изготовления модульной котельной?</span>
+        <summary class="faq-row">
           <span class="faq-sign" aria-hidden="true"></span>
+          <span class="faq-q">Что прислать, чтобы получить расчёт?</span>
         </summary>
-        <p class="faq-a">Изготовление БМК «Богатырь» — 60–90 рабочих дней с момента согласования ТЗ и поступления аванса. Доставка готового блока на объект — 2–5 дней. Срочные заказы и проекты повышенной сложности обсуждаются индивидуально.</p>
+        <div class="faq-panel">
+          <div class="faq-panel__grid">
+            <p class="faq-a">Достаточно четырёх строк: тепловая нагрузка объекта (или площадь и назначение), доступное на площадке топливо, требуемая температура теплоносителя и место под установку. Если этих данных нет — опишите объект своими словами, недостающее инженер спросит сам. Срок расчёта — один-два рабочих дня.</p>
+            <div class="faq-aside">
+              <p class="faq-aside__hd">Смежные разделы</p>
+              <p class="faq-aside__links"><a href="#contact">Оставить заявку</a>,
+            <a href="/catalog/bogatyr/">Каталог «Богатырь»</a>,
+            <a href="/catalog/izko/">Каталог ИЗКО</a></p>
+            </div>
+          </div>
+          <a class="faq-corner" href="#contact">Рассчитать стоимость</a>
+        </div>
       </details>
       <details class="faq-item">
-        <summary>
-          <span class="faq-q">Куда ИЗКО поставляет промышленные котельные?</span>
+        <summary class="faq-row">
           <span class="faq-sign" aria-hidden="true"></span>
+          <span class="faq-q">Какой срок изготовления и доставки?</span>
         </summary>
-        <p class="faq-a">ИЗКО поставляет котельные, котлы и оборудование по всей территории Российской Федерации и в страны СНГ. Налажены партнёрские отношения с транспортными компаниями для доставки крупногабаритного оборудования в любой регион — от Калининграда до Владивостока. Монтаж и пуско-наладка — по отдельному договору.</p>
+        <div class="faq-panel">
+          <div class="faq-panel__grid">
+            <p class="faq-a">Изготовление — 60–90 рабочих дней с момента согласования технического задания и поступления аванса. Доставка готового блока на объект — 2–5 дней. Срочные заказы и проекты повышенной сложности обсуждаются отдельно.</p>
+            <div class="faq-aside">
+              <p class="faq-aside__hd">Смежные разделы</p>
+              <p class="faq-aside__links"><a href="/catalog/kotelnye/">Котельные «Буран»</a>,
+            <a href="#about">Наши проекты</a></p>
+            </div>
+          </div>
+          <a class="faq-corner" href="#contact">Рассчитать стоимость</a>
+        </div>
       </details>
       <details class="faq-item">
-        <summary>
-          <span class="faq-q">Какая гарантия на оборудование Богатырь и ИЗКО?</span>
+        <summary class="faq-row">
           <span class="faq-sign" aria-hidden="true"></span>
+          <span class="faq-q">Куда ИЗКО поставляет оборудование?</span>
         </summary>
-        <p class="faq-a">Гарантия 24 месяца с момента ввода в эксплуатацию (но не более 30 месяцев с даты отгрузки) — на котельные и котлы «Богатырь» производства ИЗКО. Расширенное сервисное обслуживание — по сервисному контракту.</p>
+        <div class="faq-panel">
+          <div class="faq-panel__grid">
+            <p class="faq-a">По всей территории Российской Федерации и в страны СНГ — от Калининграда до Владивостока. С транспортными компаниями налажена перевозка крупногабаритных блоков в любой регион. Монтаж и пуско-наладка — по отдельному договору.</p>
+            <div class="faq-aside">
+              <p class="faq-aside__hd">Смежные разделы</p>
+              <p class="faq-aside__links"><a href="#contact">Контакты и адрес</a>,
+            <a href="/catalog/">Весь каталог</a></p>
+            </div>
+          </div>
+          <a class="faq-corner" href="#contact">Рассчитать стоимость</a>
+        </div>
       </details>
       <details class="faq-item">
-        <summary>
-          <span class="faq-q">На каком топливе работают котельные Богатырь?</span>
+        <summary class="faq-row">
           <span class="faq-sign" aria-hidden="true"></span>
+          <span class="faq-q">Какая гарантия на оборудование?</span>
         </summary>
-        <p class="faq-a">Линейка «Богатырь» включает котельные на природном и сжиженном газе, дизельном топливе, угле, древесных отходах, дровах и других видах твёрдого топлива. Возможны мультитопливные конфигурации. Подбор оптимального типа топлива выполняется на этапе технического задания исходя из доступности энергоносителя и экономики проекта.</p>
+        <div class="faq-panel">
+          <div class="faq-panel__grid">
+            <p class="faq-a">24 месяца с момента ввода в эксплуатацию, но не более 30 месяцев с даты отгрузки — на котельные и котлы «Богатырь» производства ИЗКО. Расширенное сервисное обслуживание оформляется сервисным контрактом.</p>
+            <div class="faq-aside">
+              <p class="faq-aside__hd">Смежные разделы</p>
+              <p class="faq-aside__links"><a href="/catalog/kotly/">Промышленные котлы</a>,
+            <a href="/catalog/izko/#dop-oborudovanie">Доп. оборудование</a></p>
+            </div>
+          </div>
+          <a class="faq-corner" href="#contact">Рассчитать стоимость</a>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-row">
+          <span class="faq-sign" aria-hidden="true"></span>
+          <span class="faq-q">На каком топливе работают котельные «Богатырь»?</span>
+        </summary>
+        <div class="faq-panel">
+          <div class="faq-panel__grid">
+            <p class="faq-a">Природный и сжиженный газ, дизельное топливо, уголь, древесные отходы, дрова и другие виды твёрдого топлива; возможны мультитопливные конфигурации. Тип топлива подбирается на этапе технического задания — исходя из того, что реально доступно на площадке, и из экономики проекта.</p>
+            <div class="faq-aside">
+              <p class="faq-aside__hd">Смежные разделы</p>
+              <p class="faq-aside__links"><a href="/catalog/kotly/07-06-drevesnye-otkhody.html">Котлы на древесных отходах</a>,
+            <a href="/catalog/kotelnye/buran-g.html">Котельная «Буран Г» (газ / дизель)</a>,
+            <a href="/catalog/kotelnye/buran-ka.html">Котельная «Буран КА»</a></p>
+            </div>
+          </div>
+          <a class="faq-corner" href="#contact">Рассчитать стоимость</a>
+        </div>
       </details>
     </div>
     <p class="faq-more">Не нашли свой вопрос — <a href="#contact">напишите нам</a> или позвоните <a href="tel:+78007078114">8 800 707-81-14</a>, звонок по России бесплатный.</p>
@@ -5528,6 +5665,7 @@
   })();
 
 </script>
-  <script src="/js/section-snap.js?v=5f3fdc00" defer></script>
+  <script src="/js/section-snap.js?v=875c83ba" defer></script>
+  <script src="/js/faq-accordion.js?v=c4b9eee2" defer></script>
 </body>
 </html>
