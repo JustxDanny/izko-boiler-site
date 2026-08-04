@@ -3015,6 +3015,112 @@ button.pdp-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 
   .izko-bp { margin-bottom: 22px; }
 }
 
+/* ═══ ЕДИНИЦЫ ПРОКРУТКИ НА ОДНОСТРАНИЧНИКЕ ИЗКО (04.08.2026) ═══════════
+   Разделы шли от 1,09 до 3,02 экрана. Любой ровный шаг резал их поперёк
+   — та самая ошибка, из-за которой поблочную прокрутку с главной сняли:
+   «приходится крутить ещё раз, чтобы прочитать две строки». Порядок
+   правильный обратный: сначала блоки СДЕЛАНЫ ростом в экран, и только
+   потом скрипт идёт по их границам.
+
+   Разрез у каждого раздела один и тот же и читается как замысел:
+   экран с чертежом (как узел устроен) и экран с товарами (что продаём).
+
+   Всё под [data-blockscroll] — атрибут стоит только на этой странице,
+   остальной каталог правила не видит. Порог слово в слово тот же, что
+   в section-snap.js: ниже него единицы НЕ растянуты, и листать по ним
+   значит снова резать содержимое.
+   ═══════════════════════════════════════════════════════════════════ */
+@media (min-width: 1025px) and (min-height: 800px) {
+  [data-blockscroll] { --snap-nav: 60px; }
+
+  /* Отступы раздела уезжают внутрь единиц. Иначе первый и последний
+     экран раздела выше остальных ровно на 64px сверху и снизу. */
+  [data-blockscroll] .sec { padding-block: 0; }
+
+  [data-blockscroll] .snap-unit {
+    min-height: calc(100vh - var(--snap-nav));
+    box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: clamp(0.5rem, 1.6vh, 1.6rem);
+  }
+
+  /* Чертёж — самая крупная деталь экрана, он и решает, влезет ли
+     единица. Пропорцию держит aspect-ratio, поэтому ограничиваем не
+     высоту, а ШИРИНУ по бюджету высоты: схема не перерастает окно и
+     при этом остаётся собой, без сплющивания. */
+  [data-blockscroll] .izko-bp {
+    --bp-h: clamp(290px, 48vh, 620px);
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+  /* Ширину режем у ХОЛСТА, а не у всего блока. Когда ограничение стояло
+     на обёртке, вместе с холстом сужалась и легенда: семь фишек на 384px
+     складывались в пять строк, и блок терял на подписях ровно столько,
+     сколько выигрывал на чертеже (замер: 519px против 531px при вдвое
+     меньшем холсте — то есть лечение не работало вовсе). Теперь фишки
+     идут во всю ширину раздела и укладываются в одну-две строки. */
+  [data-blockscroll] .izko-bp .bp__stage,
+  [data-blockscroll] .izko-bp .bp__views,
+  [data-blockscroll] .izko-bp .bp__photo {
+    width: min(100%, calc(var(--bp-h) * 480 / 340));
+  }
+  /* У «доп. оборудования» чертёж делит экран с полосой-призывом, а не
+     стоит на нём один: бюджет высоты меньше. */
+  [data-blockscroll] #dop-oborudovanie .izko-bp {
+    --bp-h: clamp(240px, 34vh, 420px);
+    margin-bottom: clamp(0.8rem, 2.4vh, 2rem);
+  }
+
+  /* Вертикальный ритм — от высоты окна, а не в фиксированных пикселях:
+     на ноутбуке 1366×768 и на мониторе 1440×1080 одни и те же 32px
+     значат разное. */
+  [data-blockscroll] .sec__head { margin-bottom: clamp(0.7rem, 2.2vh, 2rem); }
+  [data-blockscroll] .sec__lede { margin-bottom: clamp(0.7rem, 2.2vh, 2rem); }
+
+  /* ── экран товаров ── */
+  [data-blockscroll] .srow + .srow { margin-top: clamp(16px, 3vh, 56px); }
+  /* Высота фотографии тоже от окна. Пропорцию 4:3 отпускаем сознательно:
+     кадр обрезается object-fit, а не сплющивается. */
+  [data-blockscroll] .srow__media {
+    aspect-ratio: auto; height: clamp(200px, 38vh, 460px);
+  }
+  /* Один товар на экране — ему можно и колонку пошире, и кадр покрупнее;
+     двум нельзя, иначе пара не уложится. :only-of-type считает за нас.
+     Колонка меняется вместе с высотой: если растить только высоту,
+     из кадра 4:3 получается вертикальная щель, и у изделия срезает бока. */
+  [data-blockscroll] .srow:only-of-type {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  [data-blockscroll] .srow:only-of-type .srow__media {
+    height: clamp(320px, 56vh, 640px);
+  }
+  /* Полоса «металлоконструкции»: снимок цеха вместо панорамной ленты —
+     на отдельном экране 13:3 читается как обрезок. */
+  [data-blockscroll] .sec-band--mk .sec-band__pic {
+    aspect-ratio: auto; height: clamp(260px, 42vh, 540px);
+  }
+
+  /* Четыре карточки в ряд. В две строки они дают 1288px — полтора
+     экрана, и нижняя пара всегда оставалась за краем. */
+  [data-blockscroll] .sec-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.2vw, 20px);
+  }
+  [data-blockscroll] .sec-grid .scard__body { padding: clamp(12px, 2vh, 20px) 18px clamp(14px, 2.2vh, 22px); }
+  [data-blockscroll] .sec-grid .scard__body h3 { font-size: clamp(.95rem, 2vh, 1.1rem); margin-bottom: clamp(6px, 1.1vh, 10px); }
+  [data-blockscroll] .sec-grid .scard__body p { font-size: clamp(.79rem, 1.7vh, .88rem); }
+  [data-blockscroll] .sec-grid .scard__body .srow__cta { padding-top: clamp(10px, 1.6vh, 16px); }
+
+  /* ── полосы ── */
+  [data-blockscroll] .sec-band__inner { padding-block: clamp(18px, 3vh, 30px); }
+  [data-blockscroll] .sec-band--dop { padding: clamp(16px, 2.6vh, 26px) 24px; }
+
+  /* Последний экран — призыв. Он короче прочих по содержанию, и это
+     нормально: на выходе из страницы пустота вокруг одной фразы читается
+     как точка, а не как недосмотр. */
+  [data-blockscroll] .cta-band.snap-unit { padding-block: clamp(1.5rem, 7vh, 6rem); }
+}
+
 /* ═══ ОДИН ПРИЗЫВ ВМЕСТО ДВУХ (03.08.2026) ══════════════════════════════
    Было: у каждого товара «Уточнить цену» и «Заказать» рядом, одинакового
    веса. Обе вели к разговору с человеком, но обещали разное — первая цену,
