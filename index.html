@@ -4898,6 +4898,10 @@
   }());
 
   /* ── Form submit ─────────────────────────────────────── */
+  /* Момент, когда страница открылась. От него считается, сколько человек
+     провёл на странице до отправки, — см. ловушку по времени ниже. */
+  var pageOpened = Date.now();
+
   function doSubmit(e) {
     e.preventDefault();
     // Posts to /lead.php on this VPS — own backend, own SQLite, own Postfix.
@@ -4936,7 +4940,10 @@
     /* Показываем отказ вместо того, чтобы прятать его. Человек уже
        потратил время на форму — он заслуживает знать, что она не ушла,
        и получить два пути, которые работают наверняка. */
-    function showFailure(form){
+    /* text — своя формулировка причины; без неё берётся общая «сервер не
+       ответил». Врать про причину нельзя: человек уже потратил время на
+       форму и заслуживает знать, что именно произошло. */
+    function showFailure(form, text){
       var old = document.getElementById('leadFail');
       if (old) old.remove();
 
@@ -4947,7 +4954,7 @@
 
       var head = document.createElement('p');
       head.className = 'lead-fail__head';
-      head.textContent = 'Заявка не ушла — сервер не ответил. Ничего не потеряно: свяжитесь напрямую или попробуйте ещё раз.';
+      head.textContent = text || 'Заявка не ушла — сервер не ответил. Ничего не потеряно: свяжитесь напрямую или попробуйте ещё раз.';
       box.appendChild(head);
 
       var row = document.createElement('div');
@@ -4992,27 +4999,65 @@
     }
 
     var ctl = ('AbortController' in window) ? new AbortController() : null;
-    var killer = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
-    fetch('/lead.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: ctl ? ctl.signal : undefined
-    })
-    .then(function(r){ clearTimeout(killer); return r.json().catch(function(){ return null; }); })
-    .then(function(d){
-      if (d && d.success === true) {
-        set('✓ Заявка отправлена!', '#3D8B5E');
-        e.target.reset();
-      } else { throw new Error(d && d.error ? d.error : 'server error'); }
-    })
-    .catch(function(){
-      set('Не отправилось', '#8C3A3A');
-      showFailure(e.target);
-    })
-    .finally(function(){
-      setTimeout(function(){ btn.innerHTML=orig; btn.style.background=''; btn.disabled=false; }, 3800);
-    });
+    /* ── ЛОВУШКА ПО ВРЕМЕНИ ─────────────────────────────────────
+       Сервер отвергает заявку, отправленную быстрее чем через две
+       секунды после открытия страницы: человек столько времени тратит
+       на одну прокрутку, а простой бот отправляет мгновенно.
+
+       Живого человека это задеть НЕ должно, поэтому проверку здесь и
+       там разводят по ролям: сервер решает, клиент подстраховывает.
+       Если форму отправили слишком быстро (автозаполнение, переход по
+       кнопке «Рассчитать стоимость» с уже готовым текстом), мы просто
+       ДОЖИДАЕМСЯ недостающих миллисекунд и отправляем следом. Человек
+       видит обычное «Отправляем…» на треть секунды дольше и ничего не
+       замечает; отказа он не получает никогда.
+
+       Честно о пределах: значение считает браузер, и подделать его
+       ничего не стоит. Ловушка ловит простого бота, который шлёт запрос
+       напрямую, — а не того, кто разобрал нашу форму. Настоящий предел
+       здесь ставит ограничение частоты в nginx (6 запросов в минуту). */
+    var MIN_MS = 2000;
+
+    function send() {
+      payload.elapsed_ms = Date.now() - pageOpened;
+      var killer = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
+      fetch('/lead.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctl ? ctl.signal : undefined
+      })
+      .then(function(r){
+        clearTimeout(killer);
+        /* 429 — «слишком часто», а не поломка. Говорим об этом прямо:
+           «сервер не ответил» здесь было бы неправдой. */
+        if (r.status === 429) { var t = new Error('rate'); t.rate = true; throw t; }
+        return r.json().catch(function(){ return null; });
+      })
+      .then(function(d){
+        if (d && d.success === true) {
+          set('✓ Заявка отправлена!', '#3D8B5E');
+          e.target.reset();
+        } else { throw new Error(d && d.error ? d.error : 'server error'); }
+      })
+      .catch(function(err){
+        if (err && err.rate) {
+          set('Слишком часто', '#8C3A3A');
+          showFailure(e.target, 'Заявка уже отправлена минуту назад. Если это ошибка — '
+            + 'позвоните, ответим сразу.');
+          return;
+        }
+        set('Не отправилось', '#8C3A3A');
+        showFailure(e.target);
+      })
+      .finally(function(){
+        setTimeout(function(){ btn.innerHTML=orig; btn.style.background=''; btn.disabled=false; }, 3800);
+      });
+    }
+
+    var waited = Date.now() - pageOpened;
+    if (waited < MIN_MS) setTimeout(send, MIN_MS - waited + 60);
+    else send();
   }
 
   /* ── Hamburger mobile nav ────────────────────────────── */
